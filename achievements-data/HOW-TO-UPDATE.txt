@@ -1,0 +1,24 @@
+PERFECT EDULINK PVT. LTD. — LIVE ACHIEVEMENTS & STUDENT COUNT GUIDE
+========================================================================
+
+Is folder me "achievements.json" file ko Notepad ya VS Code me open karke
+aap bina kisi coding ke website par Student Count aur Awards live update
+kar sakte hain:
+
+1. Student Count Badalne Ke Liye:
+   "studentsAssistedCount": "500+"
+   (Apna verified number yahan likhein aur file Save karein — Ctrl+S)
+
+2. Awards Add / Edit Karne Ke Liye:
+   "awards" ke andar har award ka:
+   - "title": Award ka naam
+   - "issuer": Kisne diya (organization)
+   - "year": Saal (jaise "2026")
+   - "description": Short detail
+   update karke Save karein.
+
+3. Save karne ke baad browser me website refresh karein (ya Achievements
+   section me Sync button dabayein) — naya data turant live dikh jayega!
+
+Note: Aap chahe "perfect-pvt-ltd\achievements-data" edit karein ya
+"perfect-pvt-ltd\code\achievements-data", dono linked hain.

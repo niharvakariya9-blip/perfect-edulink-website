@@ -1,0 +1,130 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Quote, Info } from "lucide-react";
+import { TESTIMONIALS_DEMO } from "@/data/siteContent";
+import { SectionHeading } from "@/components/SectionHeading";
+
+export function TestimonialsSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = TESTIMONIALS_DEMO.length;
+  const current = TESTIMONIALS_DEMO[activeIndex];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total);
+  };
+
+  return (
+    <section
+      id="testimonials"
+      aria-labelledby="testimonials-heading"
+      className="py-16 sm:py-24 bg-white"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Client Stories (Demo)"
+          title="Customer Feedback Showcase"
+          subtitle="Structured placeholder layout ready to feature verified client testimonials upon launch."
+        />
+
+        {/* Clear Editable Demo Content Notice */}
+        <div
+          id="testimonials-heading"
+          className="mt-8 rounded-2xl border border-gold/45 bg-gold-light/20 px-4 py-3 flex items-center justify-center gap-2.5 text-xs sm:text-sm text-navy-primary text-center"
+        >
+          <Info className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
+          <span>
+            <strong>Editable Demo Content:</strong> The entries below are
+            illustrative placeholders for layout preview and are{" "}
+            <em>not</em> published customer reviews.
+          </span>
+        </div>
+
+        {/* Carousel Card */}
+        <div className="mt-8 relative rounded-3xl bg-navy-primary text-white p-7 sm:p-10 lg:p-12 shadow-[0_18px_48px_rgba(9,23,43,0.14)] border border-gold/25">
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <div className="w-11 h-11 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center">
+              <Quote className="w-5 h-5 text-gold-light" aria-hidden="true" />
+            </div>
+            <span className="rounded-full border border-gold/40 bg-navy-dark/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold-light">
+              Demo Placeholder &middot; {current.loanCategory}
+            </span>
+          </div>
+
+          <div className="min-h-[140px] sm:min-h-[120px] flex items-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-6 w-full"
+              >
+                <blockquote className="font-heading text-lg sm:text-xl lg:text-2xl font-medium leading-relaxed text-slate-100">
+                  &ldquo;{current.quote}&rdquo;
+                </blockquote>
+
+                <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <p className="font-heading font-bold text-gold-light">
+                      {current.name}
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-300">
+                      {current.roleOrCity}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Controls */}
+          <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2" role="tablist" aria-label="Testimonial slides">
+              {TESTIMONIALS_DEMO.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeIndex}
+                  aria-label={`View demo testimonial ${idx + 1}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`h-2.5 rounded-full transition-all duration-200 ${
+                    idx === activeIndex
+                      ? "w-8 bg-gold"
+                      : "w-2.5 bg-white/25 hover:bg-white/45"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous demo testimonial"
+                className="w-10 h-10 rounded-xl border border-white/20 bg-white/5 flex items-center justify-center text-white hover:border-gold hover:text-gold-light transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next demo testimonial"
+                className="w-10 h-10 rounded-xl border border-white/20 bg-white/5 flex items-center justify-center text-white hover:border-gold hover:text-gold-light transition-colors"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,39 @@
+{
+  "studentsAssistedCount": "[1000]+",
+  "studentsAssistedLabel": "Student who Approved or Disbursed Loan",
+  "studentsAssistedNote": "Editable count — open achievements-data/achievements.json in Notepad and change studentsAssistedCount anytime.",
+  "awards": [
+    {
+      "id": "award-1",
+      "title": "Valued Partner — Education Loan",
+      "issuer": "Poonawalla Fincorp",
+      "year": "Education Loan",
+      "description": "Awarded to Perfect Loan Solution for exemplary partnership and driving business growth in Education Loan.",
+      "image": "/awards/award-01.jpg"
+    },
+    {
+      "id": "award-2",
+      "title": "Certificate of Excellence",
+      "issuer": "Auxilo Finserve",
+      "year": "Education Loans",
+      "description": "Presented to Yash Dhameliya for commitment and empowering education together.",
+      "image": "/awards/award-02.jpg"
+    },
+    {
+      "id": "award-3",
+      "title": "Disbursement Contribution Award",
+      "issuer": "Axis Bank",
+      "year": "Appreciation",
+      "description": "In appreciation of disbursement contribution awarded to Perfect Loan Solution.",
+      "image": "/awards/award-03.jpg"
+    },
+    {
+      "id": "award-4",
+      "title": "Trust & Partnership Recognition",
+      "issuer": "Poonawalla Fincorp",
+      "year": "Education Loan",
+      "description": "Recognition plaque for valued journey, trust, and meaningful milestones in Education Loan.",
+      "image": "/awards/award-04.jpg"
+    }
+  ]
+}
