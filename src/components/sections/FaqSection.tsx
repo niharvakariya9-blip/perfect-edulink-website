@@ -13,13 +13,14 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="scroll-mt-28 py-16 sm:py-24 bg-surface"
+      className="scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-white/10"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Frequently Asked Questions"
           title="Clear Answers Before You Apply"
           subtitle="Understand how loan consultancy works, what documents may be needed, and how final lending decisions are made."
+          theme="dark"
         />
 
         <div id="faq-heading" className="mt-10 space-y-3.5">
@@ -28,10 +29,10 @@ export function FaqSection() {
             return (
               <div
                 key={item.id}
-                className={`rounded-2xl border transition-colors duration-200 bg-white ${
+                className={`rounded-2xl border backdrop-blur-xl transition-colors duration-200 ${
                   isOpen
-                    ? "border-gold/70 shadow-[0_8px_24px_rgba(16,35,63,0.06)]"
-                    : "border-slate-200 hover:border-slate-300"
+                    ? "bg-white/[0.11] border-gold/65 shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
+                    : "bg-white/[0.07] border-white/15 hover:border-gold/40"
                 }`}
               >
                 <button
@@ -39,9 +40,9 @@ export function FaqSection() {
                   onClick={() => setOpenId(isOpen ? null : item.id)}
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
-                  className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-2xl"
+                  className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-2xl cursor-pointer"
                 >
-                  <span className="font-heading text-base sm:text-lg font-semibold text-navy-primary">
+                  <span className="font-heading text-base sm:text-lg font-semibold text-white">
                     {item.question}
                   </span>
                   <ChevronDown
@@ -62,7 +63,7 @@ export function FaqSection() {
                       transition={{ duration: 0.22, ease: "easeOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="px-5 sm:px-6 pb-5 pt-1 text-sm sm:text-base leading-relaxed text-ink-muted border-t border-slate-100">
+                      <div className="px-5 sm:px-6 pb-5 pt-2 text-sm sm:text-base leading-relaxed text-slate-300 border-t border-white/10">
                         {item.answer}
                       </div>
                     </motion.div>

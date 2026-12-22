@@ -10,7 +10,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import { HeroFinancialIllustration } from "@/components/FinancialIllustrations";
-import { WorldMapBackdrop } from "@/components/WorldMapBackdrop";
 
 const TRUST_HIGHLIGHTS = [
   "Personalized Loan Guidance",
@@ -23,10 +22,8 @@ export function HeroSection() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-navy-dark pt-32 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
+      className="relative overflow-hidden bg-transparent pt-32 pb-16 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
     >
-      {/* Navy & Gold World Map Background */}
-      <WorldMapBackdrop />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">

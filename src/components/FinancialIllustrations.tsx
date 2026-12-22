@@ -124,7 +124,7 @@ export function HeroFinancialIllustration() {
 
 export function AboutAdvisoryIllustration() {
   return (
-    <div className="relative rounded-3xl bg-navy-primary p-6 sm:p-8 border border-gold/30 shadow-xl overflow-hidden">
+    <div className="relative rounded-3xl bg-white/[0.07] backdrop-blur-xl p-6 sm:p-8 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.32)] overflow-hidden">
       <div
         className="absolute top-0 right-0 w-44 h-44 bg-gold/10 rounded-full blur-2xl pointer-events-none"
         aria-hidden="true"
@@ -137,7 +137,7 @@ export function AboutAdvisoryIllustration() {
         aria-label="Perfect Edulink Pvt. Ltd. architectural pillars and client-first consultancy illustration"
         className="w-full h-auto relative z-10"
       >
-        <rect x="12" y="12" width="396" height="246" rx="18" fill="#09172B" stroke="rgba(214,173,96,0.35)" />
+        <rect x="12" y="12" width="396" height="246" rx="18" fill="rgba(9,23,43,0.45)" stroke="rgba(214,173,96,0.35)" />
         {/* Architectural Roof */}
         <path d="M68 92L210 38L352 92" stroke="#D6AD60" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         <rect x="64" y="92" width="292" height="12" rx="4" fill="#163056" stroke="#D6AD60" strokeWidth="1.2" />

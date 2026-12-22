@@ -9,7 +9,7 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="py-16 sm:py-24 bg-navy-primary text-white relative overflow-hidden"
+      className="py-16 sm:py-24 bg-transparent text-white relative overflow-hidden border-t border-white/10"
     >
       {/* Subtle decorative gold lines */}
       <div
@@ -48,14 +48,14 @@ export function HowItWorksSection() {
                 className="flex flex-col items-center text-center"
               >
                 {/* Step Circle */}
-                <div className="w-14 h-14 rounded-full bg-navy-dark border-2 border-gold flex items-center justify-center shadow-[0_0_0_6px_#10233F] z-10">
+                <div className="w-14 h-14 rounded-full bg-white/10 backdrop-blur-md border-2 border-gold flex items-center justify-center shadow-[0_0_24px_rgba(214,173,96,0.2)] z-10">
                   <span className="font-heading text-lg font-bold text-gold-light">
                     0{item.step}
                   </span>
                 </div>
 
                 {/* Step Card */}
-                <div className="mt-6 w-full flex-1 rounded-2xl bg-navy-dark/70 border border-white/10 p-6 hover:border-gold/45 transition-colors">
+                <div className="mt-6 w-full flex-1 rounded-2xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-6 hover:border-gold/55 hover:bg-white/[0.11] transition-all">
                   <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-gold mb-2">
                     Step {item.step} &middot; {item.detail}
                   </span>
@@ -89,13 +89,13 @@ export function HowItWorksSection() {
               className="relative"
             >
               {/* Node */}
-              <div className="absolute -left-8 sm:-left-10 top-5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-navy-dark border-2 border-gold flex items-center justify-center">
+              <div className="absolute -left-8 sm:-left-10 top-5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-navy-dark/90 backdrop-blur-md border-2 border-gold flex items-center justify-center">
                 <span className="text-xs font-bold text-gold-light">
                   {item.step}
                 </span>
               </div>
 
-              <div className="rounded-2xl bg-navy-dark/80 border border-white/10 p-5 sm:p-6">
+              <div className="rounded-2xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-5 sm:p-6">
                 <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-gold mb-1.5">
                   Step {item.step} &middot; {item.detail}
                 </span>

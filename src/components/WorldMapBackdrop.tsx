@@ -1,7 +1,9 @@
-export function WorldMapBackdrop() {
+export function WorldMapBackdrop({ fixed = false }: { fixed?: boolean }) {
   return (
     <div
-      className="absolute inset-0 pointer-events-none overflow-hidden"
+      className={`${
+        fixed ? "fixed -z-10 bg-navy-dark" : "absolute"
+      } inset-0 pointer-events-none overflow-hidden`}
       aria-hidden="true"
     >
       {/* Subtle Architectural Grid */}

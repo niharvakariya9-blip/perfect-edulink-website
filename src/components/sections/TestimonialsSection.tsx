@@ -23,30 +23,31 @@ export function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="py-16 sm:py-24 bg-white"
+      className="py-16 sm:py-24 bg-transparent border-t border-white/10"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Client Stories (Demo)"
           title="Customer Feedback Showcase"
           subtitle="Structured placeholder layout ready to feature verified client testimonials upon launch."
+          theme="dark"
         />
 
         {/* Clear Editable Demo Content Notice */}
         <div
           id="testimonials-heading"
-          className="mt-8 rounded-2xl border border-gold/45 bg-gold-light/20 px-4 py-3 flex items-center justify-center gap-2.5 text-xs sm:text-sm text-navy-primary text-center"
+          className="mt-8 rounded-2xl border border-gold/40 bg-gold/10 backdrop-blur-md px-4 py-3 flex items-center justify-center gap-2.5 text-xs sm:text-sm text-slate-200 text-center"
         >
-          <Info className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
+          <Info className="w-4 h-4 text-gold-light shrink-0" aria-hidden="true" />
           <span>
-            <strong>Editable Demo Content:</strong> The entries below are
-            illustrative placeholders for layout preview and are{" "}
-            <em>not</em> published customer reviews.
+            <strong className="text-gold-light">Editable Demo Content:</strong>{" "}
+            The entries below are illustrative placeholders for layout preview
+            and are <em>not</em> published customer reviews.
           </span>
         </div>
 
         {/* Carousel Card */}
-        <div className="mt-8 relative rounded-3xl bg-navy-primary text-white p-7 sm:p-10 lg:p-12 shadow-[0_18px_48px_rgba(9,23,43,0.14)] border border-gold/25">
+        <div className="mt-8 relative rounded-3xl bg-white/[0.08] backdrop-blur-xl text-white p-7 sm:p-10 lg:p-12 shadow-[0_18px_48px_rgba(0,0,0,0.3)] border border-white/20">
           <div className="flex items-center justify-between gap-4 mb-6">
             <div className="w-11 h-11 rounded-xl bg-gold/15 border border-gold/35 flex items-center justify-center">
               <Quote className="w-5 h-5 text-gold-light" aria-hidden="true" />

@@ -11,7 +11,7 @@ export function SectionHeading({
   title,
   subtitle,
   align = "center",
-  theme = "light",
+  theme = "dark",
 }: SectionHeadingProps) {
   const isCenter = align === "center";
   const isDark = theme === "dark";

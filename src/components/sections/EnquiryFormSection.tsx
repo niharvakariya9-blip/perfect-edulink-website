@@ -311,29 +311,30 @@ export function EnquiryFormSection({
   };
 
   const inputBaseClass = (hasError: boolean) =>
-    `w-full rounded-xl border bg-white px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
+    `w-full rounded-xl border bg-navy-dark/55 backdrop-blur-md px-4 py-2.5 text-sm text-white placeholder:text-slate-400 [&>option]:bg-navy-dark [&>option]:text-white focus:outline-none focus:ring-2 transition-colors ${
       hasError
-        ? "border-red-500 focus:border-red-500 focus:ring-red-200"
-        : "border-slate-300 focus:border-navy-primary focus:ring-navy-primary/15"
+        ? "border-rose-400 focus:border-rose-400 focus:ring-rose-400/25"
+        : "border-white/20 focus:border-gold focus:ring-gold/25"
     }`;
 
   return (
     <section
       id="apply-now"
       aria-labelledby="apply-now-heading"
-      className="scroll-mt-28 py-16 sm:py-24 bg-surface"
+      className="scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-white/10"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Apply Now"
           title="Loan Consultancy Enquiry Form"
           subtitle="Fill in your loan requirements below and send them directly to our WhatsApp desk for quick consultation."
+          theme="dark"
         />
 
         {/* Sensitive Information Guard Notice */}
         <div
           id="apply-now-heading"
-          className="mt-8 rounded-2xl border border-gold/40 bg-navy-primary text-white p-4 sm:p-5 flex items-start gap-3 shadow-sm"
+          className="mt-8 rounded-2xl border border-gold/40 bg-gold/10 backdrop-blur-xl text-white p-4 sm:p-5 flex items-start gap-3 shadow-sm"
         >
           <Lock
             className="w-5 h-5 text-gold-light shrink-0 mt-0.5"
@@ -354,25 +355,25 @@ export function EnquiryFormSection({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
           transition={{ duration: 0.45 }}
-          className="mt-6 rounded-3xl bg-white border border-slate-200/90 shadow-[0_12px_40px_rgba(16,35,63,0.06)] p-6 sm:p-10"
+          className="mt-6 rounded-3xl bg-white/[0.07] backdrop-blur-xl border border-white/15 shadow-[0_20px_55px_rgba(0,0,0,0.35)] p-6 sm:p-10"
         >
           {submittedData ? (
             <div role="status" aria-live="polite" className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-slate-100 pb-6">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-white/15 pb-6">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shrink-0">
                   <CheckCircle2
-                    className="w-6 h-6 text-emerald-600"
+                    className="w-6 h-6 text-emerald-400"
                     aria-hidden="true"
                   />
                 </div>
                 <div>
-                  <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy-primary">
+                  <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">
                     Ready to Send on WhatsApp
                   </h3>
-                  <p className="text-sm text-ink-muted mt-1">
+                  <p className="text-sm text-slate-300 mt-1">
                     Thank you, {submittedData.fullName}. WhatsApp has been
                     opened with your pre-filled enquiry for{" "}
-                    <strong>
+                    <strong className="text-white">
                       {suratHq.label} ({suratHq.phoneDisplay})
                     </strong>{" "}
                     (tap Send inside WhatsApp to deliver).
@@ -386,7 +387,7 @@ export function EnquiryFormSection({
                   href={buildWhatsAppLink(suratHq.whatsappDigits, submittedData)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 text-white px-5 py-3 text-sm font-semibold hover:bg-emerald-700 shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600/90 hover:bg-emerald-600 text-white px-5 py-3 text-sm font-semibold shadow-sm transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>
@@ -396,121 +397,121 @@ export function EnquiryFormSection({
               </div>
 
               {/* Structured Summary */}
-              <div className="rounded-2xl border border-slate-200 bg-surface p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div className="rounded-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-xs text-ink-muted block">Full Name</span>
-                  <span className="font-semibold text-navy-primary">
+                  <span className="text-xs text-slate-300 block">Full Name</span>
+                  <span className="font-semibold text-white">
                     {submittedData.fullName}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-ink-muted block">
+                  <span className="text-xs text-slate-300 block">
                     Mobile Number
                   </span>
-                  <span className="font-semibold text-navy-primary">
+                  <span className="font-semibold text-white">
                     +91 {normalizeIndianMobile(submittedData.mobileNumber)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-ink-muted block">
+                  <span className="text-xs text-slate-300 block">
                     Email Address
                   </span>
-                  <span className="font-semibold text-navy-primary break-all">
+                  <span className="font-semibold text-white break-all">
                     {submittedData.email}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-ink-muted block">Location</span>
-                  <span className="font-semibold text-navy-primary">
+                  <span className="text-xs text-slate-300 block">Location</span>
+                  <span className="font-semibold text-white">
                     {submittedData.city}, {submittedData.state}
                   </span>
                 </div>
 
                 {submittedData.loanType === "Education Loan" && (
                   <>
-                    <div className="sm:col-span-2 pt-2 border-t border-slate-200">
+                    <div className="sm:col-span-2 pt-2 border-t border-white/15">
                       <span className="text-xs font-bold uppercase tracking-wider text-gold">
                         Guardian / Co-Applicant Details
                       </span>
                     </div>
                     <div>
-                      <span className="text-xs text-ink-muted block">
+                      <span className="text-xs text-slate-300 block">
                         Guardian Name &amp; Relation
                       </span>
-                      <span className="font-semibold text-navy-primary">
+                      <span className="font-semibold text-white">
                         {submittedData.guardianName} (
                         {submittedData.guardianRelation})
                       </span>
                     </div>
                     <div>
-                      <span className="text-xs text-ink-muted block">
+                      <span className="text-xs text-slate-300 block">
                         Guardian Mobile
                       </span>
-                      <span className="font-semibold text-navy-primary">
+                      <span className="font-semibold text-white">
                         +91 {normalizeIndianMobile(submittedData.guardianMobile)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-xs text-ink-muted block">
+                      <span className="text-xs text-slate-300 block">
                         Guardian Occupation
                       </span>
-                      <span className="font-semibold text-navy-primary">
+                      <span className="font-semibold text-white">
                         {submittedData.guardianOccupation}
                       </span>
                     </div>
                     <div>
-                      <span className="text-xs text-ink-muted block">
+                      <span className="text-xs text-slate-300 block">
                         Guardian Monthly Income
                       </span>
-                      <span className="font-semibold text-navy-primary">
+                      <span className="font-semibold text-white">
                         {formatINR(Number(submittedData.guardianMonthlyIncome))}
                       </span>
                     </div>
                   </>
                 )}
 
-                <div className="sm:col-span-2 pt-2 border-t border-slate-200">
+                <div className="sm:col-span-2 pt-2 border-t border-white/15">
                   <span className="text-xs font-bold uppercase tracking-wider text-gold">
                     Loan Details
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-ink-muted block">Loan Type</span>
-                  <span className="font-semibold text-navy-primary">
+                  <span className="text-xs text-slate-300 block">Loan Type</span>
+                  <span className="font-semibold text-white">
                     {submittedData.loanType}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-ink-muted block">
+                  <span className="text-xs text-slate-300 block">
                     Required Loan Amount
                   </span>
-                  <span className="font-semibold text-navy-primary">
+                  <span className="font-semibold text-white">
                     {formatINR(Number(submittedData.requiredAmount))}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-ink-muted block">
+                  <span className="text-xs text-slate-300 block">
                     Employment Type
                   </span>
-                  <span className="font-semibold text-navy-primary">
+                  <span className="font-semibold text-white">
                     {submittedData.employmentType}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-ink-muted block">
+                  <span className="text-xs text-slate-300 block">
                     Monthly Income &amp; Contact
                   </span>
-                  <span className="font-semibold text-navy-primary">
+                  <span className="font-semibold text-white">
                     {formatINR(Number(submittedData.monthlyIncome))} &middot;{" "}
                     {submittedData.preferredContactMethod}
                   </span>
                 </div>
                 {submittedData.message.trim() && (
-                  <div className="sm:col-span-2 pt-2 border-t border-slate-200">
-                    <span className="text-xs text-ink-muted block">
+                  <div className="sm:col-span-2 pt-2 border-t border-white/15">
+                    <span className="text-xs text-slate-300 block">
                       Additional Message
                     </span>
-                    <span className="text-ink">{submittedData.message}</span>
+                    <span className="text-slate-100">{submittedData.message}</span>
                   </div>
                 )}
               </div>
@@ -519,12 +520,12 @@ export function EnquiryFormSection({
                 <button
                   type="button"
                   onClick={handleCopySummary}
-                  className="inline-flex items-center gap-2 rounded-xl bg-navy-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-dark transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gold/85 hover:bg-gold px-5 py-2.5 text-sm font-semibold text-navy-dark transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
                       <Check
-                        className="w-4 h-4 text-gold-light"
+                        className="w-4 h-4"
                         aria-hidden="true"
                       />
                       <span>Summary Copied</span>
@@ -532,7 +533,7 @@ export function EnquiryFormSection({
                   ) : (
                     <>
                       <Copy
-                        className="w-4 h-4 text-gold-light"
+                        className="w-4 h-4"
                         aria-hidden="true"
                       />
                       <span>Copy Enquiry Summary</span>
@@ -542,7 +543,7 @@ export function EnquiryFormSection({
                 <button
                   type="button"
                   onClick={handleResetForm}
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-navy-primary hover:bg-surface transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/15 transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" aria-hidden="true" />
                   <span>Edit / New Enquiry</span>
@@ -553,11 +554,11 @@ export function EnquiryFormSection({
             <form onSubmit={handleSubmit} noValidate className="space-y-9">
               {/* Section 1: Personal Information */}
               <div>
-                <div className="flex items-center gap-3 pb-3 border-b border-slate-200 mb-5">
-                  <span className="w-7 h-7 rounded-lg bg-navy-primary text-gold-light text-xs font-bold flex items-center justify-center">
+                <div className="flex items-center gap-3 pb-3 border-b border-white/15 mb-5">
+                  <span className="w-7 h-7 rounded-lg bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold flex items-center justify-center">
                     01
                   </span>
-                  <h3 className="font-heading text-lg font-bold text-navy-primary">
+                  <h3 className="font-heading text-lg font-bold text-white">
                     Personal Information
                   </h3>
                 </div>
@@ -566,9 +567,9 @@ export function EnquiryFormSection({
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="enquiry-fullName"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
-                      Full Name <span className="text-red-600">*</span>
+                      Full Name <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="enquiry-fullName"
@@ -589,7 +590,7 @@ export function EnquiryFormSection({
                     {errors.fullName && (
                       <p
                         id="err-fullName"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.fullName}
                       </p>
@@ -599,9 +600,9 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-mobile"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
-                      Mobile Number <span className="text-red-600">*</span>
+                      Mobile Number <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="enquiry-mobile"
@@ -622,7 +623,7 @@ export function EnquiryFormSection({
                     {errors.mobileNumber && (
                       <p
                         id="err-mobile"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.mobileNumber}
                       </p>
@@ -632,9 +633,9 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-email"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
-                      Email Address <span className="text-red-600">*</span>
+                      Email Address <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="enquiry-email"
@@ -653,7 +654,7 @@ export function EnquiryFormSection({
                     {errors.email && (
                       <p
                         id="err-email"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.email}
                       </p>
@@ -663,9 +664,9 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-state"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
-                      State <span className="text-red-600">*</span>
+                      State <span className="text-rose-400">*</span>
                     </label>
                     <select
                       id="enquiry-state"
@@ -689,7 +690,7 @@ export function EnquiryFormSection({
                     {errors.state && (
                       <p
                         id="err-state"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.state}
                       </p>
@@ -699,9 +700,9 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-city"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
-                      City <span className="text-red-600">*</span>
+                      City <span className="text-rose-400">*</span>
                     </label>
                     <select
                       id="enquiry-city"
@@ -713,7 +714,7 @@ export function EnquiryFormSection({
                       aria-invalid={Boolean(errors.city)}
                       aria-describedby={errors.city ? "err-city" : undefined}
                       className={`${inputBaseClass(Boolean(errors.city))} ${
-                        !formData.state ? "bg-slate-100 cursor-not-allowed" : ""
+                        !formData.state ? "opacity-55 cursor-not-allowed" : ""
                       }`}
                     >
                       <option value="">
@@ -750,7 +751,7 @@ export function EnquiryFormSection({
                     {errors.city && (
                       <p
                         id="err-city"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.city}
                       </p>
@@ -761,11 +762,11 @@ export function EnquiryFormSection({
 
               {/* Section 2: Loan Information */}
               <div>
-                <div className="flex items-center gap-3 pb-3 border-b border-slate-200 mb-5">
-                  <span className="w-7 h-7 rounded-lg bg-navy-primary text-gold-light text-xs font-bold flex items-center justify-center">
+                <div className="flex items-center gap-3 pb-3 border-b border-white/15 mb-5">
+                  <span className="w-7 h-7 rounded-lg bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold flex items-center justify-center">
                     02
                   </span>
-                  <h3 className="font-heading text-lg font-bold text-navy-primary">
+                  <h3 className="font-heading text-lg font-bold text-white">
                     Loan Information
                   </h3>
                 </div>
@@ -774,9 +775,9 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-loanType"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
-                      Loan Type <span className="text-red-600">*</span>
+                      Loan Type <span className="text-rose-400">*</span>
                     </label>
                     <select
                       id="enquiry-loanType"
@@ -801,7 +802,7 @@ export function EnquiryFormSection({
                     {errors.loanType && (
                       <p
                         id="err-loanType"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.loanType}
                       </p>
@@ -811,10 +812,10 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-requiredAmount"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
                       Required Loan Amount (₹){" "}
-                      <span className="text-red-600">*</span>
+                      <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="enquiry-requiredAmount"
@@ -835,7 +836,7 @@ export function EnquiryFormSection({
                     {errors.requiredAmount && (
                       <p
                         id="err-requiredAmount"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.requiredAmount}
                       </p>
@@ -845,9 +846,9 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-employmentType"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
-                      Employment Type <span className="text-red-600">*</span>
+                      Employment Type <span className="text-rose-400">*</span>
                     </label>
                     <select
                       id="enquiry-employmentType"
@@ -872,7 +873,7 @@ export function EnquiryFormSection({
                     {errors.employmentType && (
                       <p
                         id="err-employmentType"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.employmentType}
                       </p>
@@ -882,10 +883,10 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-monthlyIncome"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
                       Monthly Income (₹){" "}
-                      <span className="text-red-600">*</span>
+                      <span className="text-rose-400">*</span>
                     </label>
                     <input
                       id="enquiry-monthlyIncome"
@@ -906,7 +907,7 @@ export function EnquiryFormSection({
                     {errors.monthlyIncome && (
                       <p
                         id="err-monthlyIncome"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.monthlyIncome}
                       </p>
@@ -916,10 +917,10 @@ export function EnquiryFormSection({
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="enquiry-contactMethod"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
                       Preferred Contact Method{" "}
-                      <span className="text-red-600">*</span>
+                      <span className="text-rose-400">*</span>
                     </label>
                     <select
                       id="enquiry-contactMethod"
@@ -951,7 +952,7 @@ export function EnquiryFormSection({
                     {errors.preferredContactMethod && (
                       <p
                         id="err-contactMethod"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.preferredContactMethod}
                       </p>
@@ -971,17 +972,17 @@ export function EnquiryFormSection({
                     transition={{ duration: 0.25, ease: "easeOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="rounded-2xl border border-gold/45 bg-surface p-5 sm:p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 mb-5">
+                    <div className="rounded-2xl border border-gold/45 bg-white/[0.06] backdrop-blur-md p-5 sm:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15 mb-5">
                         <div className="flex items-center gap-3">
                           <span className="w-7 h-7 rounded-lg bg-gold text-navy-dark text-xs font-bold flex items-center justify-center">
                             ED
                           </span>
-                          <h3 className="font-heading text-lg font-bold text-navy-primary">
+                          <h3 className="font-heading text-lg font-bold text-white">
                             Guardian / Co-Applicant Details
                           </h3>
                         </div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-gold bg-navy-primary px-2.5 py-1 rounded-full">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-light bg-gold/15 border border-gold/40 px-2.5 py-1 rounded-full">
                           Required for Education Loan
                         </span>
                       </div>
@@ -990,10 +991,10 @@ export function EnquiryFormSection({
                         <div className="sm:col-span-2">
                           <label
                             htmlFor="enquiry-guardianName"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
+                            className="block text-sm font-semibold text-slate-100 mb-1.5"
                           >
                             Guardian / Parent Full Name{" "}
-                            <span className="text-red-600">*</span>
+                            <span className="text-rose-400">*</span>
                           </label>
                           <input
                             id="enquiry-guardianName"
@@ -1015,7 +1016,7 @@ export function EnquiryFormSection({
                           {errors.guardianName && (
                             <p
                               id="err-guardianName"
-                              className="mt-1.5 text-xs font-medium text-red-600"
+                              className="mt-1.5 text-xs font-medium text-rose-300"
                             >
                               {errors.guardianName}
                             </p>
@@ -1025,10 +1026,10 @@ export function EnquiryFormSection({
                         <div>
                           <label
                             htmlFor="enquiry-guardianRelation"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
+                            className="block text-sm font-semibold text-slate-100 mb-1.5"
                           >
                             Relationship with Student{" "}
-                            <span className="text-red-600">*</span>
+                            <span className="text-rose-400">*</span>
                           </label>
                           <select
                             id="enquiry-guardianRelation"
@@ -1060,7 +1061,7 @@ export function EnquiryFormSection({
                           {errors.guardianRelation && (
                             <p
                               id="err-guardianRelation"
-                              className="mt-1.5 text-xs font-medium text-red-600"
+                              className="mt-1.5 text-xs font-medium text-rose-300"
                             >
                               {errors.guardianRelation}
                             </p>
@@ -1070,10 +1071,10 @@ export function EnquiryFormSection({
                         <div>
                           <label
                             htmlFor="enquiry-guardianMobile"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
+                            className="block text-sm font-semibold text-slate-100 mb-1.5"
                           >
                             Guardian Mobile Number{" "}
-                            <span className="text-red-600">*</span>
+                            <span className="text-rose-400">*</span>
                           </label>
                           <input
                             id="enquiry-guardianMobile"
@@ -1100,7 +1101,7 @@ export function EnquiryFormSection({
                           {errors.guardianMobile && (
                             <p
                               id="err-guardianMobile"
-                              className="mt-1.5 text-xs font-medium text-red-600"
+                              className="mt-1.5 text-xs font-medium text-rose-300"
                             >
                               {errors.guardianMobile}
                             </p>
@@ -1110,10 +1111,10 @@ export function EnquiryFormSection({
                         <div>
                           <label
                             htmlFor="enquiry-guardianOccupation"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
+                            className="block text-sm font-semibold text-slate-100 mb-1.5"
                           >
                             Guardian Occupation{" "}
-                            <span className="text-red-600">*</span>
+                            <span className="text-rose-400">*</span>
                           </label>
                           <select
                             id="enquiry-guardianOccupation"
@@ -1145,7 +1146,7 @@ export function EnquiryFormSection({
                           {errors.guardianOccupation && (
                             <p
                               id="err-guardianOccupation"
-                              className="mt-1.5 text-xs font-medium text-red-600"
+                              className="mt-1.5 text-xs font-medium text-rose-300"
                             >
                               {errors.guardianOccupation}
                             </p>
@@ -1155,10 +1156,10 @@ export function EnquiryFormSection({
                         <div>
                           <label
                             htmlFor="enquiry-guardianIncome"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
+                            className="block text-sm font-semibold text-slate-100 mb-1.5"
                           >
                             Guardian Monthly Income (₹){" "}
-                            <span className="text-red-600">*</span>
+                            <span className="text-rose-400">*</span>
                           </label>
                           <input
                             id="enquiry-guardianIncome"
@@ -1186,7 +1187,7 @@ export function EnquiryFormSection({
                           {errors.guardianMonthlyIncome && (
                             <p
                               id="err-guardianIncome"
-                              className="mt-1.5 text-xs font-medium text-red-600"
+                              className="mt-1.5 text-xs font-medium text-rose-300"
                             >
                               {errors.guardianMonthlyIncome}
                             </p>
@@ -1200,11 +1201,11 @@ export function EnquiryFormSection({
 
               {/* Section 3: Additional Details */}
               <div>
-                <div className="flex items-center gap-3 pb-3 border-b border-slate-200 mb-5">
-                  <span className="w-7 h-7 rounded-lg bg-navy-primary text-gold-light text-xs font-bold flex items-center justify-center">
+                <div className="flex items-center gap-3 pb-3 border-b border-white/15 mb-5">
+                  <span className="w-7 h-7 rounded-lg bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold flex items-center justify-center">
                     03
                   </span>
-                  <h3 className="font-heading text-lg font-bold text-navy-primary">
+                  <h3 className="font-heading text-lg font-bold text-white">
                     Additional Information
                   </h3>
                 </div>
@@ -1213,7 +1214,7 @@ export function EnquiryFormSection({
                   <div>
                     <label
                       htmlFor="enquiry-message"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
+                      className="block text-sm font-semibold text-slate-100 mb-1.5"
                     >
                       Message (Optional)
                     </label>
@@ -1243,24 +1244,24 @@ export function EnquiryFormSection({
                         aria-describedby={
                           errors.consent ? "err-consent" : undefined
                         }
-                        className="mt-1 h-4 w-4 rounded border-slate-300 text-navy-primary focus:ring-gold"
+                        className="mt-1 h-4 w-4 rounded border-white/30 bg-navy-dark/60 accent-gold focus:ring-gold"
                       />
-                      <span className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                      <span className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                         I understand that{" "}
-                        <strong className="text-navy-primary">
+                        <strong className="text-white">
                           Perfect Edulink Pvt. Ltd.
                         </strong>{" "}
                         provides loan consultancy and application assistance,
                         that final loan approval and terms are decided by the
                         respective lender, and that submitting will open
                         WhatsApp with my enquiry summary.{" "}
-                        <span className="text-red-600">*</span>
+                        <span className="text-rose-400">*</span>
                       </span>
                     </label>
                     {errors.consent && (
                       <p
                         id="err-consent"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                        className="mt-1.5 text-xs font-medium text-rose-300"
                       >
                         {errors.consent}
                       </p>
@@ -1270,18 +1271,18 @@ export function EnquiryFormSection({
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <p className="text-xs text-ink-muted">
-                  Fields marked with <span className="text-red-600">*</span> are
+                <p className="text-xs text-slate-300">
+                  Fields marked with <span className="text-rose-400">*</span> are
                   required. Sends directly to Surat HQ WhatsApp (
                   {suratHq.phoneDisplay}).
                 </p>
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary px-7 py-3.5 text-sm sm:text-base font-semibold text-white hover:bg-navy-dark shadow-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold/85 hover:bg-gold px-7 py-3.5 text-sm sm:text-base font-semibold text-navy-dark shadow-[0_10px_28px_rgba(214,173,96,0.25)] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
                 >
                   <MessageCircle
-                    className="w-4 h-4 text-gold-light"
+                    className="w-4 h-4"
                     aria-hidden="true"
                   />
                   <span>Submit &amp; Send on WhatsApp</span>

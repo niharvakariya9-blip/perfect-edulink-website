@@ -5,10 +5,10 @@
   --navy-dark: #09172b;
   --gold: #d6ad60;
   --gold-light: #f0d9a5;
-  --bg-page: #f7f8fa;
+  --bg-page: #09172b;
   --bg-white: #ffffff;
-  --text-primary: #202b3c;
-  --text-muted: #687386;
+  --text-primary: #f8fafc;
+  --text-muted: #cbd5e1;
 }
 
 @theme inline {

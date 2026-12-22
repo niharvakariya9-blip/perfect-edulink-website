@@ -19,7 +19,7 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-navy-dark text-slate-300 border-t border-gold/25">
+    <footer className="relative z-10 bg-navy-dark/70 backdrop-blur-xl text-slate-300 border-t border-gold/25">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         {/* Main Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
@@ -29,7 +29,7 @@ export function Footer() {
             <p className="text-sm leading-relaxed text-slate-300 max-w-sm">
               {COMPANY_INFO.shortDescription}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-navy-primary/70 px-3.5 py-2 text-xs text-gold-light">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-gold/30 bg-white/[0.07] backdrop-blur-md px-3.5 py-2 text-xs text-gold-light">
               <span>Loan Consultancy &amp; Application Assistance</span>
             </div>
           </div>

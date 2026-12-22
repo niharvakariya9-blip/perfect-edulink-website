@@ -51,31 +51,22 @@ export default async function ServiceDetailPage({
   const mappedFormType = service.title;
 
   return (
-    <div className="pt-26 sm:pt-28">
-      {/* Hero Banner */}
-      <section className="bg-navy-dark text-white py-14 sm:py-20 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.05] pointer-events-none"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #D6AD60 1px, transparent 1px), linear-gradient(to bottom, #D6AD60 1px, transparent 1px)",
-            backgroundSize: "56px 56px",
-          }}
-          aria-hidden="true"
-        />
+    <div className="pt-26 sm:pt-28 bg-transparent">
+      {/* Glass Hero Banner */}
+      <section className="bg-transparent text-white py-12 sm:py-16 relative overflow-hidden">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-gold-light hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-4 py-1.5 text-xs sm:text-sm font-medium text-gold-light hover:text-white hover:border-gold/50 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to All Loan Services</span>
           </Link>
 
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="rounded-3xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-7 sm:p-10 shadow-[0_18px_48px_rgba(0,0,0,0.3)] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-navy-primary border border-gold/40 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-white/10 border border-gold/40 flex items-center justify-center">
                   <ServiceIcon
                     icon={service.icon}
                     className="w-6 h-6 text-gold-light"
@@ -86,7 +77,7 @@ export default async function ServiceDetailPage({
                 </span>
               </div>
 
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
                 {service.title}
               </h1>
               <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
@@ -97,7 +88,7 @@ export default async function ServiceDetailPage({
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
                 href="#apply-now"
-                className="inline-flex items-center gap-2 rounded-xl bg-gold px-6 py-3.5 text-sm font-semibold text-navy-dark hover:bg-gold-light transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-gold/85 backdrop-blur-md border border-gold-light/60 px-6 py-3.5 text-sm font-semibold text-navy-dark hover:bg-gold transition-colors shadow-sm"
               >
                 <span>Enquire for {service.shortTitle}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -108,15 +99,15 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Detail Grid */}
-      <section className="py-14 sm:py-20 bg-white">
+      <section className="py-12 sm:py-16 bg-transparent border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Who It Helps */}
-          <div className="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8 space-y-4">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-[0_14px_38px_rgba(0,0,0,0.28)]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-navy-primary flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center">
                 <Users className="w-5 h-5 text-gold-light" aria-hidden="true" />
               </div>
-              <h2 className="font-heading text-xl font-bold text-navy-primary">
+              <h2 className="font-heading text-xl font-bold text-white">
                 Who This Service Assists
               </h2>
             </div>
@@ -124,7 +115,7 @@ export default async function ServiceDetailPage({
               {service.whoItHelps.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm sm:text-base text-ink"
+                  className="flex items-start gap-2.5 text-sm sm:text-base text-slate-200"
                 >
                   <CheckCircle2
                     className="w-5 h-5 text-gold shrink-0 mt-0.5"
@@ -137,15 +128,15 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Consultancy Support */}
-          <div className="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8 space-y-4">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-[0_14px_38px_rgba(0,0,0,0.28)]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-navy-primary flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center">
                 <Sparkles
                   className="w-5 h-5 text-gold-light"
                   aria-hidden="true"
                 />
               </div>
-              <h2 className="font-heading text-xl font-bold text-navy-primary">
+              <h2 className="font-heading text-xl font-bold text-white">
                 How Perfect Edulink Pvt. Ltd. Supports You
               </h2>
             </div>
@@ -153,7 +144,7 @@ export default async function ServiceDetailPage({
               {service.consultancySupport.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-sm sm:text-base text-ink"
+                  className="flex items-start gap-2.5 text-sm sm:text-base text-slate-200"
                 >
                   <CheckCircle2
                     className="w-5 h-5 text-gold shrink-0 mt-0.5"
@@ -166,15 +157,15 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Typical Use Cases */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4 shadow-sm">
-            <h2 className="font-heading text-xl font-bold text-navy-primary">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-[0_14px_38px_rgba(0,0,0,0.28)]">
+            <h2 className="font-heading text-xl font-bold text-white">
               Common Financing Purposes
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {service.typicalUseCases.map((useCase) => (
                 <div
                   key={useCase}
-                  className="rounded-xl bg-surface border border-slate-200/80 px-4 py-3 text-sm font-medium text-navy-primary"
+                  className="rounded-xl bg-white/[0.06] border border-white/15 px-4 py-3 text-sm font-medium text-slate-100"
                 >
                   {useCase}
                 </div>
@@ -183,24 +174,24 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Indicative Document Checklist */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-4 shadow-sm">
+          <div className="rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-[0_14px_38px_rgba(0,0,0,0.28)]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-navy-primary/5 border border-navy-primary/15 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center">
                 <FileText
-                  className="w-5 h-5 text-navy-primary"
+                  className="w-5 h-5 text-gold-light"
                   aria-hidden="true"
                 />
               </div>
               <div>
-                <h2 className="font-heading text-xl font-bold text-navy-primary">
+                <h2 className="font-heading text-xl font-bold text-white">
                   Indicative Document Checklist
                 </h2>
-                <p className="text-xs text-ink-muted">
+                <p className="text-xs text-slate-300">
                   Actual document requests vary by lender policy
                 </p>
               </div>
             </div>
-            <ul className="space-y-2.5 text-sm text-ink-muted">
+            <ul className="space-y-2.5 text-sm text-slate-300">
               {service.indicativeDocuments.map((doc) => (
                 <li key={doc} className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
@@ -213,7 +204,7 @@ export default async function ServiceDetailPage({
 
         {/* Disclaimer Box */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-          <div className="rounded-2xl border border-gold/40 bg-navy-primary text-white p-5 flex items-start gap-3">
+          <div className="rounded-2xl border border-gold/40 bg-gold/10 backdrop-blur-xl text-white p-5 flex items-start gap-3">
             <ShieldAlert
               className="w-5 h-5 text-gold-light shrink-0 mt-0.5"
               aria-hidden="true"
@@ -226,12 +217,12 @@ export default async function ServiceDetailPage({
       </section>
 
       {/* Pre-configured EMI Calculator for this category */}
-      <section className="bg-surface border-t border-slate-200 py-8">
+      <section className="bg-transparent border-t border-white/10 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
             Indicative Estimator
           </span>
-          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-navy-primary mt-2">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mt-2">
             Estimate {service.title} EMI
           </h2>
         </div>
