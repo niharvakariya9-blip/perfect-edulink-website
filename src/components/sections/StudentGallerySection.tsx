@@ -125,7 +125,7 @@ export function StudentGallerySection() {
     <section
       id="gallery"
       aria-labelledby="gallery-heading"
-      className="scroll-mt-28 py-14 sm:py-20 bg-transparent border-t border-white/10"
+      className="scroll-mt-28 py-14 sm:py-20 bg-transparent border-t border-navy-primary/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header + Horizontal Scroll Controls */}
@@ -135,7 +135,7 @@ export function StudentGallerySection() {
             title="Education Loan Milestones"
             subtitle="Swipe or scroll horizontally and click any photo to inspect it in full view."
             align="left"
-            theme="dark"
+            theme="light"
           />
 
           <div
@@ -147,7 +147,7 @@ export function StudentGallerySection() {
               onClick={() => void handleManualRefresh()}
               aria-label="Refresh gallery photos"
               title="Sync photos from public/gallery folder"
-              className="h-10 px-3 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md text-white hover:border-gold hover:bg-gold/20 hover:text-gold-light inline-flex items-center gap-1.5 text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+              className="h-10 px-3 rounded-xl border border-white/80 bg-white/70 backdrop-blur-md text-navy-primary hover:border-gold hover:bg-navy-primary hover:text-gold-light inline-flex items-center gap-1.5 text-xs font-semibold shadow-sm transition-colors cursor-pointer"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -159,7 +159,7 @@ export function StudentGallerySection() {
               type="button"
               onClick={() => scrollTrack("left")}
               aria-label="Scroll gallery left"
-              className="w-10 h-10 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md text-white hover:border-gold hover:bg-gold/20 hover:text-gold-light flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl border border-white/80 bg-white/70 backdrop-blur-md text-navy-primary hover:border-gold hover:bg-navy-primary hover:text-gold-light flex items-center justify-center shadow-sm transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -167,7 +167,7 @@ export function StudentGallerySection() {
               type="button"
               onClick={() => scrollTrack("right")}
               aria-label="Scroll gallery right"
-              className="w-10 h-10 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md text-white hover:border-gold hover:bg-gold/20 hover:text-gold-light flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl border border-white/80 bg-white/70 backdrop-blur-md text-navy-primary hover:border-gold hover:bg-navy-primary hover:text-gold-light flex items-center justify-center shadow-sm transition-colors cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -176,7 +176,7 @@ export function StudentGallerySection() {
 
         {/* Horizontal Scrollable Photo Track */}
         {photos.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-white/25 bg-white/[0.06] backdrop-blur-xl p-8 text-center text-sm text-slate-300">
+          <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white/65 backdrop-blur-xl p-8 text-center text-sm text-ink-muted">
             No images found in <code className="font-mono">public/gallery</code>.
             Add `.jpg`, `.jpeg`, `.png`, or `.webp` files there and click Sync.
           </div>
@@ -197,10 +197,10 @@ export function StudentGallerySection() {
                   duration: 0.35,
                   delay: Math.min(index * 0.03, 0.25),
                 }}
-                className="group relative shrink-0 w-64 sm:w-72 snap-start rounded-2xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-2.5 shadow-[0_10px_28px_rgba(0,0,0,0.28)] hover:border-gold/70 hover:bg-white/[0.11] transition-all duration-300 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+                className="group relative shrink-0 w-64 sm:w-72 snap-start rounded-2xl bg-white/70 backdrop-blur-xl border border-white/80 p-2.5 shadow-[0_10px_28px_rgba(16,35,63,0.07)] hover:border-gold hover:bg-white/85 hover:shadow-[0_14px_34px_rgba(16,35,63,0.12)] transition-all duration-300 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
                 aria-label={`View photo of ${photo.studentName} (${photo.destination})`}
               >
-                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-navy-dark/50 border border-white/10">
+                <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-white/90 border border-slate-200/70">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
@@ -220,14 +220,14 @@ export function StudentGallerySection() {
 
                 <div className="mt-2.5 px-1 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="font-heading text-sm font-bold text-white truncate">
+                    <p className="font-heading text-sm font-bold text-navy-primary truncate">
                       {photo.studentName}
                     </p>
-                    <p className="text-xs text-slate-300 truncate">
+                    <p className="text-xs text-ink-muted truncate">
                       {photo.destination}
                     </p>
                   </div>
-                  <span className="shrink-0 text-[11px] font-semibold text-gold-light bg-gold/15 border border-gold/30 rounded-md px-2 py-0.5">
+                  <span className="shrink-0 text-[11px] font-semibold text-[#9E7424] bg-gold/15 border border-gold/35 rounded-md px-2 py-0.5">
                     #{index + 1}
                   </span>
                 </div>
@@ -249,7 +249,7 @@ export function StudentGallerySection() {
             role="dialog"
             aria-modal="true"
             aria-label={`${selectedPhoto.studentName} — ${selectedPhoto.destination}`}
-            className="fixed inset-0 z-50 bg-navy-dark/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-navy-dark/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -257,10 +257,10 @@ export function StudentGallerySection() {
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl rounded-3xl bg-navy-dark/90 backdrop-blur-xl border border-gold/45 shadow-2xl overflow-hidden"
+              className="relative w-full max-w-2xl rounded-3xl bg-white/95 backdrop-blur-xl border border-gold/45 shadow-2xl overflow-hidden"
             >
               {/* Modal Top Bar */}
-              <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-white/[0.06] text-white border-b border-white/15">
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-navy-primary text-white border-b border-gold/25">
                 <div className="min-w-0">
                   <p className="font-heading text-sm sm:text-base font-bold truncate">
                     {selectedPhoto.studentName}
@@ -282,7 +282,7 @@ export function StudentGallerySection() {
               </div>
 
               {/* Full Photo Area */}
-              <div className="relative bg-navy-dark/40 p-3 sm:p-5 flex items-center justify-center">
+              <div className="relative bg-white p-3 sm:p-5 flex items-center justify-center">
                 <div className="relative w-full max-w-[540px] aspect-square mx-auto">
                   <Image
                     src={selectedPhoto.src}

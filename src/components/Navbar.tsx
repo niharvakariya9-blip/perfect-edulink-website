@@ -67,16 +67,16 @@ export function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 ${
         mobileOpen
-          ? "bg-navy-dark/95 backdrop-blur-xl border-b border-gold/25 shadow-[0_12px_36px_rgba(0,0,0,0.45)]"
+          ? "bg-white/92 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_12px_36px_rgba(16,35,63,0.12)]"
           : scrolled
-          ? "bg-navy-dark/80 backdrop-blur-xl border-b border-gold/25 shadow-[0_10px_35px_rgba(0,0,0,0.4)]"
-          : "bg-navy-dark/30 backdrop-blur-md border-b border-white/15"
+          ? "bg-white/78 backdrop-blur-xl border-b border-slate-200/80 shadow-[0_8px_30px_rgba(16,35,63,0.08)]"
+          : "bg-white/55 backdrop-blur-md border-b border-white/70"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-18">
           {/* Left: Company Logo */}
-          <BrandLogo variant="light" />
+          <BrandLogo variant="dark" />
 
           {/* Center: Navigation Links (Desktop) */}
           <nav
@@ -119,14 +119,14 @@ export function Navbar() {
                       onClick={() => setServicesOpen(false)}
                       className={`relative inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 py-2 group ${
                         isActive || servicesOpen
-                          ? "text-gold-light font-semibold"
-                          : "text-slate-200 hover:text-white"
+                          ? "text-navy-primary font-semibold"
+                          : "text-ink hover:text-navy-primary"
                       }`}
                     >
                       <span>{item.label}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          servicesOpen ? "rotate-180 text-gold" : "text-gold/80"
+                          servicesOpen ? "rotate-180 text-[#9E7424]" : "text-[#9E7424]"
                         }`}
                         aria-hidden="true"
                       />
@@ -139,7 +139,7 @@ export function Navbar() {
                       />
                     </Link>
 
-                    {/* Hover Suggestion Dropdown for All Loan Services */}
+                    {/* Light Glass Hover Suggestion Dropdown for All Loan Services */}
                     <AnimatePresence>
                       {servicesOpen && (
                         <motion.div
@@ -151,12 +151,12 @@ export function Navbar() {
                           transition={{ duration: 0.16, ease: "easeOut" }}
                           className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[360px] z-50"
                         >
-                          <div className="rounded-2xl bg-navy-dark/92 backdrop-blur-xl border border-gold/35 shadow-[0_24px_55px_rgba(0,0,0,0.55)] p-2.5 overflow-hidden">
-                            <div className="px-3 py-1.5 flex items-center justify-between border-b border-white/10 mb-1.5">
-                              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
+                          <div className="rounded-2xl bg-white/90 backdrop-blur-xl border border-white shadow-[0_24px_55px_rgba(16,35,63,0.16)] ring-1 ring-gold/30 p-2.5 overflow-hidden">
+                            <div className="px-3 py-1.5 flex items-center justify-between border-b border-slate-200/80 mb-1.5">
+                              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9E7424]">
                                 Loan Consultancy Services
                               </span>
-                              <span className="text-[10px] text-slate-400">
+                              <span className="text-[10px] font-medium text-ink-muted">
                                 {LOAN_SERVICES.length} Categories
                               </span>
                             </div>
@@ -173,26 +173,26 @@ export function Navbar() {
                                     onClick={() => setServicesOpen(false)}
                                     className={`group/item flex items-center gap-3 rounded-xl px-3 py-2.5 transition-all duration-150 ${
                                       isCurrentService
-                                        ? "bg-gold/20 border border-gold/45"
-                                        : "border border-transparent hover:bg-white/10 hover:border-gold/30"
+                                        ? "bg-gold/20 border border-gold/50"
+                                        : "border border-transparent hover:bg-navy-primary/[0.05] hover:border-gold/35"
                                     }`}
                                   >
-                                    <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/15 group-hover/item:border-gold/50 group-hover/item:bg-gold/15 flex items-center justify-center shrink-0 transition-colors">
+                                    <div className="w-9 h-9 rounded-lg bg-navy-primary text-gold-light flex items-center justify-center shrink-0 shadow-sm">
                                       <ServiceIcon
                                         icon={service.icon}
                                         className="w-4 h-4 text-gold-light"
                                       />
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                      <p className="font-heading text-sm font-semibold text-white group-hover/item:text-gold-light transition-colors truncate">
+                                      <p className="font-heading text-sm font-bold text-navy-primary group-hover/item:text-[#9E7424] transition-colors truncate">
                                         {service.title}
                                       </p>
-                                      <p className="text-[11px] text-slate-300 truncate">
+                                      <p className="text-[11px] text-ink-muted truncate">
                                         {service.tagline}
                                       </p>
                                     </div>
                                     <ArrowRight
-                                      className="w-3.5 h-3.5 text-gold/70 opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all shrink-0"
+                                      className="w-3.5 h-3.5 text-[#9E7424] opacity-0 -translate-x-1 group-hover/item:opacity-100 group-hover/item:translate-x-0 transition-all shrink-0"
                                       aria-hidden="true"
                                     />
                                   </Link>
@@ -200,16 +200,16 @@ export function Navbar() {
                               })}
                             </div>
 
-                            <div className="mt-2 pt-2 border-t border-white/10">
+                            <div className="mt-2 pt-2 border-t border-slate-200/80">
                               <Link
                                 role="menuitem"
                                 href="/services"
                                 onClick={() => setServicesOpen(false)}
-                                className="flex items-center justify-between rounded-xl bg-white/[0.06] hover:bg-gold/20 border border-white/10 hover:border-gold/40 px-3 py-2 text-xs font-semibold text-gold-light transition-colors"
+                                className="flex items-center justify-between rounded-xl bg-navy-primary/5 hover:bg-gold/20 border border-slate-200/80 hover:border-gold/50 px-3 py-2 text-xs font-semibold text-navy-primary transition-colors"
                               >
                                 <span>View All Loan Services</span>
                                 <ArrowRight
-                                  className="w-3.5 h-3.5"
+                                  className="w-3.5 h-3.5 text-[#9E7424]"
                                   aria-hidden="true"
                                 />
                               </Link>
@@ -228,8 +228,8 @@ export function Navbar() {
                   href={item.href}
                   className={`relative text-sm font-medium transition-colors duration-200 py-1 group ${
                     isActive
-                      ? "text-gold-light font-semibold"
-                      : "text-slate-200 hover:text-white"
+                      ? "text-navy-primary font-semibold"
+                      : "text-ink hover:text-navy-primary"
                   }`}
                 >
                   {item.label}
@@ -247,10 +247,10 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/#apply-now"
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gold/80 hover:bg-gold/95 backdrop-blur-md border border-gold-light/60 px-5 py-2.5 text-sm font-semibold text-navy-dark shadow-[0_8px_22px_rgba(214,173,96,0.25)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-navy-primary/90 hover:bg-navy-dark backdrop-blur-md border border-gold/40 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(16,35,63,0.16)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span>Apply Now</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-gold-light" aria-hidden="true" />
             </Link>
 
             <button
@@ -259,7 +259,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 hover:border-gold/50 transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-300/80 bg-white/70 backdrop-blur-md text-navy-primary hover:bg-white hover:border-gold transition-colors"
             >
               {mobileOpen ? (
                 <X className="w-5 h-5" aria-hidden="true" />
@@ -291,7 +291,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="lg:hidden overflow-hidden bg-navy-dark/95 backdrop-blur-xl border-t border-white/15 shadow-2xl"
+            className="lg:hidden overflow-hidden bg-white/92 backdrop-blur-xl border-t border-slate-200/80 shadow-xl"
           >
             <nav
               aria-label="Mobile Navigation"
@@ -307,11 +307,11 @@ export function Navbar() {
                           setMobileServicesOpen((prev) => !prev)
                         }
                         aria-expanded={mobileServicesOpen}
-                        className="w-full px-3 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-white/10 hover:text-gold-light flex items-center justify-between transition-colors"
+                        className="w-full px-3 py-3 rounded-xl text-base font-medium text-navy-primary hover:bg-navy-primary/5 flex items-center justify-between transition-colors"
                       >
                         <span>Services</span>
                         <ChevronDown
-                          className={`w-4 h-4 text-gold transition-transform duration-200 ${
+                          className={`w-4 h-4 text-[#9E7424] transition-transform duration-200 ${
                             mobileServicesOpen ? "rotate-180" : ""
                           }`}
                           aria-hidden="true"
@@ -325,11 +325,11 @@ export function Navbar() {
                               key={service.slug}
                               href={`/services/${service.slug}`}
                               onClick={() => setMobileOpen(false)}
-                              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-200 bg-white/[0.05] hover:bg-white/10 hover:text-gold-light border border-white/10 transition-colors"
+                              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-navy-primary bg-white/75 hover:bg-white border border-slate-200/80 transition-colors"
                             >
                               <ServiceIcon
                                 icon={service.icon}
-                                className="w-4 h-4 text-gold-light shrink-0"
+                                className="w-4 h-4 text-[#9E7424] shrink-0"
                               />
                               <span>{service.title}</span>
                             </Link>
@@ -337,10 +337,10 @@ export function Navbar() {
                           <Link
                             href="/services"
                             onClick={() => setMobileOpen(false)}
-                            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-gold-light bg-gold/10 border border-gold/30 hover:bg-gold/20 transition-colors"
+                            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-navy-primary bg-gold/20 border border-gold/45 hover:bg-gold/30 transition-colors"
                           >
                             <span>All Loan Services</span>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ArrowRight className="w-3.5 h-3.5 text-[#9E7424]" aria-hidden="true" />
                           </Link>
                         </div>
                       )}
@@ -353,21 +353,21 @@ export function Navbar() {
                     key={item.label}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="px-3 py-3 rounded-xl text-base font-medium text-slate-100 hover:bg-white/10 hover:text-gold-light transition-colors"
+                    className="px-3 py-3 rounded-xl text-base font-medium text-navy-primary hover:bg-navy-primary/5 transition-colors"
                   >
                     {item.label}
                   </Link>
                 );
               })}
 
-              <div className="pt-3 mt-2 border-t border-white/15">
+              <div className="pt-3 mt-2 border-t border-slate-200/80">
                 <Link
                   href="/#apply-now"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold/85 hover:bg-gold px-5 py-3 text-sm font-semibold text-navy-dark transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark px-5 py-3 text-sm font-semibold text-white transition-colors"
                 >
                   <span>Apply Now</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-gold-light" aria-hidden="true" />
                 </Link>
               </div>
             </nav>

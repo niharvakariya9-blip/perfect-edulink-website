@@ -60,7 +60,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-navy-dark text-slate-100">
+      <body className="min-h-full flex flex-col bg-[#eef2f8] text-ink">
         <MotionProvider>
           <PageBackdrop />
           <Navbar />

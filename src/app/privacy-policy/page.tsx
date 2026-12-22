@@ -10,16 +10,16 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <div className="pt-26 sm:pt-28 bg-transparent">
-      <section className="bg-transparent text-white py-10 sm:py-12">
+      <section className="bg-transparent text-navy-primary py-10 sm:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-7 sm:p-9 shadow-[0_18px_48px_rgba(0,0,0,0.3)]">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          <div className="rounded-3xl bg-white/65 backdrop-blur-xl border border-white/80 p-7 sm:p-9 shadow-[0_18px_48px_rgba(16,35,63,0.08)]">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9E7424]">
               Legal &amp; Governance
             </span>
-            <h1 className="font-heading text-3xl sm:text-4xl font-extrabold mt-2 text-white">
+            <h1 className="font-heading text-3xl sm:text-4xl font-extrabold mt-2 text-navy-primary">
               Privacy Policy
             </h1>
-            <p className="text-sm text-slate-300 mt-2">
+            <p className="text-sm text-ink-muted mt-2">
               {COMPANY_INFO.fullName} &middot; Template Policy (Update with final
               legal counsel review before production launch)
             </p>
@@ -29,9 +29,9 @@ export default function PrivacyPolicyPage() {
 
       <section className="pb-16 pt-2 bg-transparent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-7 sm:p-10 shadow-[0_18px_48px_rgba(0,0,0,0.3)] space-y-8 text-sm sm:text-base leading-relaxed text-slate-300">
+          <div className="rounded-3xl bg-white/65 backdrop-blur-xl border border-white/80 p-7 sm:p-10 shadow-[0_18px_48px_rgba(16,35,63,0.08)] space-y-8 text-sm sm:text-base leading-relaxed text-ink-muted">
             <div>
-              <h2 className="font-heading text-xl font-bold text-white mb-2">
+              <h2 className="font-heading text-xl font-bold text-navy-primary mb-2">
                 1. Overview
               </h2>
               <p>
@@ -42,7 +42,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-xl font-bold text-white mb-2">
+              <h2 className="font-heading text-xl font-bold text-navy-primary mb-2">
                 2. Initial Enquiry Information &amp; Sensitive Data Notice
               </h2>
               <p>
@@ -50,14 +50,14 @@ export default function PrivacyPolicyPage() {
                 basic contact details (such as name, mobile number, email address,
                 city, state) and general loan preferences (category, approximate
                 amount, employment type, monthly income). We explicitly advise
-                users <strong className="text-gold-light">not</strong> to enter Aadhaar numbers, PAN numbers,
+                users <strong className="text-navy-primary">not</strong> to enter Aadhaar numbers, PAN numbers,
                 bank account credentials, card details, or passwords on initial
                 website forms.
               </p>
             </div>
 
             <div>
-              <h2 className="font-heading text-xl font-bold text-white mb-2">
+              <h2 className="font-heading text-xl font-bold text-navy-primary mb-2">
                 3. Frontend Demonstration Status
               </h2>
               <p>
@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-xl font-bold text-white mb-2">
+              <h2 className="font-heading text-xl font-bold text-navy-primary mb-2">
                 4. Purpose of Consultation Data (When Connected)
               </h2>
               <p>
@@ -81,13 +81,13 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div>
-              <h2 className="font-heading text-xl font-bold text-white mb-2">
+              <h2 className="font-heading text-xl font-bold text-navy-primary mb-2">
                 5. Contact
               </h2>
               <p>
                 For privacy-related queries, please reach out using the official
                 contact details listed on our Contact section:{" "}
-                <span className="text-gold-light">
+                <span className="font-semibold text-navy-primary">
                   {COMPANY_INFO.contact.emailDisplay}
                 </span>
                 .

@@ -11,7 +11,7 @@ export function SectionHeading({
   title,
   subtitle,
   align = "center",
-  theme = "dark",
+  theme = "light",
 }: SectionHeadingProps) {
   const isCenter = align === "center";
   const isDark = theme === "dark";
@@ -29,7 +29,11 @@ export function SectionHeading({
           }`}
         >
           <span className="h-px w-6 bg-gold" aria-hidden="true" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          <span
+            className={`text-xs font-semibold uppercase tracking-[0.2em] ${
+              isDark ? "text-gold" : "text-[#9E7424]"
+            }`}
+          >
             {eyebrow}
           </span>
           <span className="h-px w-6 bg-gold" aria-hidden="true" />

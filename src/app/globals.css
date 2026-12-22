@@ -4,21 +4,23 @@
   --navy-primary: #10233f;
   --navy-dark: #09172b;
   --gold: #d6ad60;
+  --gold-deep: #9e7424;
   --gold-light: #f0d9a5;
-  --bg-page: #09172b;
+  --bg-page: #eef2f8;
   --bg-white: #ffffff;
-  --text-primary: #f8fafc;
-  --text-muted: #cbd5e1;
+  --text-primary: #10233f;
+  --text-muted: #4b5a70;
 }
 
 @theme inline {
   --color-navy-primary: #10233f;
   --color-navy-dark: #09172b;
   --color-gold: #d6ad60;
+  --color-gold-deep: #9e7424;
   --color-gold-light: #f0d9a5;
-  --color-surface: #f7f8fa;
-  --color-ink: #202b3c;
-  --color-ink-muted: #687386;
+  --color-surface: #eef2f8;
+  --color-ink: #10233f;
+  --color-ink-muted: #4b5a70;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;

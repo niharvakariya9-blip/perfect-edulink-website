@@ -13,18 +13,18 @@ export const metadata: Metadata = {
 export default function AchievementsPage() {
   return (
     <div className="pt-26 sm:pt-28 bg-transparent">
-      <section className="bg-transparent text-white py-12 sm:py-16">
+      <section className="bg-transparent text-navy-primary py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-3xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-7 sm:p-10 shadow-[0_18px_48px_rgba(0,0,0,0.3)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="rounded-3xl bg-white/65 backdrop-blur-xl border border-white/80 p-7 sm:p-10 shadow-[0_18px_48px_rgba(16,35,63,0.08)] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-3xl space-y-4">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9E7424]">
                 Milestones &amp; Recognition
               </span>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy-primary">
                 Student Journeys &amp;{" "}
-                <span className="text-gold-light">Company Achievements</span>
+                <span className="text-[#9E7424]">Company Achievements</span>
               </h1>
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+              <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
                 Celebrating student education loan milestones alongside editable
                 placeholders for verified company awards and student counts.
               </p>
@@ -32,10 +32,10 @@ export default function AchievementsPage() {
 
             <Link
               href="/#apply-now"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold/85 backdrop-blur-md border border-gold-light/60 px-6 py-3.5 text-sm font-semibold text-navy-dark hover:bg-gold transition-colors shrink-0 shadow-sm"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark backdrop-blur-md border border-gold/45 px-6 py-3.5 text-sm font-semibold text-white transition-colors shrink-0 shadow-sm"
             >
               <span>Start Your Loan Enquiry</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 text-gold-light" aria-hidden="true" />
             </Link>
           </div>
         </div>

@@ -81,14 +81,14 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-white/10"
+      className="scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-navy-primary/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Contact Us"
           title="Connect With Perfect Edulink Pvt. Ltd."
           subtitle="Reach out with your questions about loan categories, documentation checklists, or consultation scheduling."
-          theme="dark"
+          theme="light"
         />
 
         <div
@@ -103,7 +103,7 @@ export function ContactSection() {
             transition={{ duration: 0.45 }}
             className="lg:col-span-5 space-y-6"
           >
-            <div className="rounded-3xl bg-white/[0.07] backdrop-blur-xl text-white p-6 sm:p-8 border border-white/15 shadow-[0_16px_44px_rgba(0,0,0,0.3)] space-y-6">
+            <div className="rounded-3xl bg-navy-primary/92 backdrop-blur-xl text-white p-6 sm:p-8 border border-gold/30 shadow-[0_18px_48px_rgba(16,35,63,0.14)] space-y-6">
               <div>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
                   Headquarters &amp; Branch Offices
@@ -269,17 +269,17 @@ export function ContactSection() {
             </div>
 
             {/* Office Directions / Google Maps Card */}
-            <div className="rounded-3xl border border-white/15 bg-white/[0.07] backdrop-blur-xl p-6 text-center space-y-3.5 shadow-[0_14px_38px_rgba(0,0,0,0.28)]">
-              <div className="w-11 h-11 rounded-full bg-white/10 border border-gold/35 mx-auto flex items-center justify-center">
+            <div className="rounded-3xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 text-center space-y-3.5 shadow-[0_14px_38px_rgba(16,35,63,0.07)]">
+              <div className="w-11 h-11 rounded-full bg-navy-primary/5 border border-navy-primary/15 mx-auto flex items-center justify-center">
                 <MapPin
-                  className="w-5 h-5 text-gold-light"
+                  className="w-5 h-5 text-navy-primary"
                   aria-hidden="true"
                 />
               </div>
-              <p className="font-heading text-sm font-bold text-white">
+              <p className="font-heading text-sm font-bold text-navy-primary">
                 Office Directions on Google Maps
               </p>
-              <p className="text-xs text-slate-300 max-w-sm mx-auto leading-relaxed">
+              <p className="text-xs text-ink-muted max-w-sm mx-auto leading-relaxed">
                 {COMPANY_INFO.contact.mapLabel}
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
@@ -289,7 +289,7 @@ export function ContactSection() {
                     href={branch.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:border-gold hover:bg-gold/20 hover:text-gold-light transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300/80 bg-white/80 px-3.5 py-2 text-xs font-semibold text-navy-primary hover:border-gold hover:bg-navy-primary hover:text-gold-light transition-colors"
                   >
                     <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>{branch.city} Map</span>
@@ -305,16 +305,16 @@ export function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="lg:col-span-7 rounded-3xl border border-white/15 bg-white/[0.07] backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.32)]"
+            className="lg:col-span-7 rounded-3xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_20px_50px_rgba(16,35,63,0.09)]"
           >
-            <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">
+            <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy-primary">
               Send a General Message
             </h3>
-            <p className="text-sm text-slate-300 mt-1.5 mb-6">
+            <p className="text-sm text-ink-muted mt-1.5 mb-6">
               For detailed loan requests, you may also use the structured{" "}
               <a
                 href="#apply-now"
-                className="font-semibold text-gold-light underline decoration-gold underline-offset-4"
+                className="font-semibold text-navy-primary underline decoration-gold underline-offset-4"
               >
                 Apply Now Enquiry Form
               </a>
@@ -325,18 +325,18 @@ export function ContactSection() {
               <div
                 role="status"
                 aria-live="polite"
-                className="rounded-2xl bg-white/[0.06] border border-white/15 p-6 space-y-4"
+                className="rounded-2xl bg-white/80 border border-slate-200/80 p-6 space-y-4"
               >
                 <div className="flex items-center gap-3">
                   <CheckCircle2
-                    className="w-6 h-6 text-emerald-400 shrink-0"
+                    className="w-6 h-6 text-emerald-600 shrink-0"
                     aria-hidden="true"
                   />
-                  <h4 className="font-heading text-lg font-bold text-white">
+                  <h4 className="font-heading text-lg font-bold text-navy-primary">
                     Ready to Send on WhatsApp
                   </h4>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                   WhatsApp has been opened with your pre-filled message for
                   Surat Head Office ({COMPANY_INFO.branches[0].phoneDisplay}).
                 </p>
@@ -348,7 +348,7 @@ export function ContactSection() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600/90 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-600 transition-colors"
+                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>
@@ -362,7 +362,7 @@ export function ContactSection() {
                     setForm(INITIAL_CONTACT);
                     setSubmitted(false);
                   }}
-                  className="rounded-xl border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
+                  className="rounded-xl bg-navy-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-dark transition-colors cursor-pointer"
                 >
                   Write Another Message
                 </button>
@@ -373,9 +373,9 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-sm font-semibold text-slate-100 mb-1.5"
+                      className="block text-sm font-semibold text-navy-primary mb-1.5"
                     >
-                      Your Name <span className="text-rose-400">*</span>
+                      Your Name <span className="text-red-600">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -386,10 +386,10 @@ export function ContactSection() {
                         setForm((p) => ({ ...p, name: e.target.value }));
                         setErrors((p) => ({ ...p, name: undefined }));
                       }}
-                      className="w-full rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
+                      className="w-full rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-4 py-2.5 text-sm text-navy-primary placeholder:text-slate-400 focus:border-navy-primary focus:outline-none focus:ring-2 focus:ring-navy-primary/15"
                     />
                     {errors.name && (
-                      <p className="mt-1 text-xs font-medium text-rose-300">
+                      <p className="mt-1 text-xs font-medium text-red-600">
                         {errors.name}
                       </p>
                     )}
@@ -398,9 +398,9 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-sm font-semibold text-slate-100 mb-1.5"
+                      className="block text-sm font-semibold text-navy-primary mb-1.5"
                     >
-                      Email Address <span className="text-rose-400">*</span>
+                      Email Address <span className="text-red-600">*</span>
                     </label>
                     <input
                       id="contact-email"
@@ -411,10 +411,10 @@ export function ContactSection() {
                         setForm((p) => ({ ...p, email: e.target.value }));
                         setErrors((p) => ({ ...p, email: undefined }));
                       }}
-                      className="w-full rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
+                      className="w-full rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-4 py-2.5 text-sm text-navy-primary placeholder:text-slate-400 focus:border-navy-primary focus:outline-none focus:ring-2 focus:ring-navy-primary/15"
                     />
                     {errors.email && (
-                      <p className="mt-1 text-xs font-medium text-rose-300">
+                      <p className="mt-1 text-xs font-medium text-red-600">
                         {errors.email}
                       </p>
                     )}
@@ -425,7 +425,7 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-sm font-semibold text-slate-100 mb-1.5"
+                      className="block text-sm font-semibold text-navy-primary mb-1.5"
                     >
                       Phone Number (Optional)
                     </label>
@@ -437,16 +437,16 @@ export function ContactSection() {
                       onChange={(e) =>
                         setForm((p) => ({ ...p, phone: e.target.value }))
                       }
-                      className="w-full rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
+                      className="w-full rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-4 py-2.5 text-sm text-navy-primary placeholder:text-slate-400 focus:border-navy-primary focus:outline-none focus:ring-2 focus:ring-navy-primary/15"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block text-sm font-semibold text-slate-100 mb-1.5"
+                      className="block text-sm font-semibold text-navy-primary mb-1.5"
                     >
-                      Subject <span className="text-rose-400">*</span>
+                      Subject <span className="text-red-600">*</span>
                     </label>
                     <input
                       id="contact-subject"
@@ -457,10 +457,10 @@ export function ContactSection() {
                         setForm((p) => ({ ...p, subject: e.target.value }));
                         setErrors((p) => ({ ...p, subject: undefined }));
                       }}
-                      className="w-full rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
+                      className="w-full rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-4 py-2.5 text-sm text-navy-primary placeholder:text-slate-400 focus:border-navy-primary focus:outline-none focus:ring-2 focus:ring-navy-primary/15"
                     />
                     {errors.subject && (
-                      <p className="mt-1 text-xs font-medium text-rose-300">
+                      <p className="mt-1 text-xs font-medium text-red-600">
                         {errors.subject}
                       </p>
                     )}
@@ -470,9 +470,9 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-sm font-semibold text-slate-100 mb-1.5"
+                    className="block text-sm font-semibold text-navy-primary mb-1.5"
                   >
-                    Message <span className="text-rose-400">*</span>
+                    Message <span className="text-red-600">*</span>
                   </label>
                   <textarea
                     id="contact-message"
@@ -483,10 +483,10 @@ export function ContactSection() {
                       setForm((p) => ({ ...p, message: e.target.value }));
                       setErrors((p) => ({ ...p, message: undefined }));
                     }}
-                    className="w-full rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
+                    className="w-full rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-4 py-2.5 text-sm text-navy-primary placeholder:text-slate-400 focus:border-navy-primary focus:outline-none focus:ring-2 focus:ring-navy-primary/15"
                   />
                   {errors.message && (
-                    <p className="mt-1 text-xs font-medium text-rose-300">
+                    <p className="mt-1 text-xs font-medium text-red-600">
                       {errors.message}
                     </p>
                   )}
@@ -494,9 +494,9 @@ export function ContactSection() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold/85 hover:bg-gold px-6 py-3 text-sm font-semibold text-navy-dark shadow-[0_8px_22px_rgba(214,173,96,0.22)] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(16,35,63,0.16)] transition-colors cursor-pointer"
                 >
-                  <Send className="w-4 h-4" aria-hidden="true" />
+                  <Send className="w-4 h-4 text-gold-light" aria-hidden="true" />
                   <span>Send Message on WhatsApp</span>
                 </button>
               </form>

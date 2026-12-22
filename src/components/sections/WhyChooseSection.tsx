@@ -36,14 +36,14 @@ export function WhyChooseSection() {
     <section
       id="why-choose"
       aria-labelledby="why-choose-heading"
-      className="py-16 sm:py-24 bg-transparent border-t border-white/10"
+      className="py-16 sm:py-24 bg-transparent border-t border-navy-primary/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Why Choose Us"
           title="Why Choose Perfect Edulink Pvt. Ltd."
           subtitle="Built around clarity, organized paperwork, and respectful customer support—so you can make informed borrowing decisions."
-          theme="dark"
+          theme="light"
         />
 
         <div
@@ -57,15 +57,15 @@ export function WhyChooseSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.4, delay: idx * 0.05 }}
-              className="rounded-2xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-6 sm:p-7 shadow-[0_12px_34px_rgba(0,0,0,0.22)] hover:border-gold/55 hover:bg-white/[0.11] transition-all duration-300"
+              className="rounded-2xl bg-white/65 backdrop-blur-xl border border-white/80 p-6 sm:p-7 shadow-[0_12px_34px_rgba(16,35,63,0.06)] hover:border-gold/70 hover:bg-white/80 transition-all duration-300"
             >
-              <div className="w-12 h-12 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center mb-5 shadow-sm">
+              <div className="w-12 h-12 rounded-xl bg-navy-primary flex items-center justify-center mb-5 shadow-sm">
                 <BenefitIcon name={item.iconName} />
               </div>
-              <h3 className="font-heading text-lg font-bold text-white">
+              <h3 className="font-heading text-lg font-bold text-navy-primary">
                 {item.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
                 {item.description}
               </p>
             </motion.div>

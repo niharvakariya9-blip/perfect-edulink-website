@@ -100,7 +100,7 @@ export function AchievementsSection({
       className={
         standalone
           ? "py-14 sm:py-20 bg-transparent"
-          : "scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-white/10"
+          : "scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-navy-primary/10"
       }
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -111,14 +111,14 @@ export function AchievementsSection({
               title="Student Loans & Company Achievements"
               subtitle="Live student loan count and company awards across our Surat Head Office and Ahmedabad Branch."
               align="left"
-              theme="dark"
+              theme="light"
             />
             <button
               type="button"
               onClick={() => void handleManualRefresh()}
               aria-label="Sync achievements and student count"
               title="Sync live count from achievements-data/achievements.json"
-              className="self-start md:self-end h-10 px-3.5 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md text-white hover:border-gold hover:bg-gold/20 hover:text-gold-light inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              className="self-start md:self-end h-10 px-3.5 rounded-xl border border-white/80 bg-white/70 backdrop-blur-md text-navy-primary hover:border-gold hover:bg-navy-primary hover:text-gold-light inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer shrink-0 shadow-sm"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -143,10 +143,10 @@ export function AchievementsSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className={`rounded-2xl border backdrop-blur-xl p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(0,0,0,0.22)] ${
+              className={`rounded-2xl border backdrop-blur-xl p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(16,35,63,0.07)] ${
                 stat.id === "students-assisted"
-                  ? "bg-gold/15 text-white border-gold/50"
-                  : "bg-white/[0.07] text-white border-white/15"
+                  ? "bg-navy-primary/90 text-white border-gold/60"
+                  : "bg-white/65 text-navy-primary border-white/80"
               }`}
             >
               <div>
@@ -155,26 +155,44 @@ export function AchievementsSection({
                     className={`w-5 h-5 ${
                       stat.id === "students-assisted"
                         ? "text-gold-light"
-                        : "text-gold"
+                        : "text-[#9E7424]"
                     }`}
                     aria-hidden="true"
                   />
                   {stat.isPlaceholder && (
-                    <span className="rounded-full border border-gold/40 bg-navy-dark/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-light">
+                    <span className="rounded-full border border-gold/40 bg-navy-dark/70 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-light">
                       Editable Count
                     </span>
                   )}
                 </div>
 
-                <p className="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-gold-light">
+                <p
+                  className={`font-heading text-2xl sm:text-3xl font-extrabold tracking-tight ${
+                    stat.id === "students-assisted"
+                      ? "text-gold-light"
+                      : "text-navy-primary"
+                  }`}
+                >
                   {stat.value}
                 </p>
-                <h3 className="mt-1.5 font-heading text-sm font-bold text-white">
+                <h3
+                  className={`mt-1.5 font-heading text-sm font-bold ${
+                    stat.id === "students-assisted"
+                      ? "text-white"
+                      : "text-navy-primary"
+                  }`}
+                >
                   {stat.label}
                 </h3>
               </div>
 
-              <p className="mt-3 text-xs leading-relaxed text-slate-300">
+              <p
+                className={`mt-3 text-xs leading-relaxed ${
+                  stat.id === "students-assisted"
+                    ? "text-slate-300"
+                    : "text-ink-muted"
+                }`}
+              >
                 {stat.note}
               </p>
             </motion.div>
@@ -185,10 +203,10 @@ export function AchievementsSection({
         <div className="mt-14">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
             <div>
-              <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">
+              <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy-primary">
                 Company Awards &amp; Recognitions
               </h3>
-              <p className="text-sm text-slate-300 mt-1">
+              <p className="text-sm text-ink-muted mt-1">
                 Trophies, appreciation awards, and certificates of excellence
                 received — click any award to view full photo.
               </p>
@@ -197,7 +215,7 @@ export function AchievementsSection({
             {!standalone && (
               <Link
                 href="/achievements"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-light hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-primary hover:text-[#9E7424] transition-colors"
               >
                 <span>Open Achievements Page</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -213,14 +231,14 @@ export function AchievementsSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
-                className="group rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-xl overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.24)] hover:border-gold/65 hover:bg-white/[0.11] transition-all duration-300 flex flex-col"
+                className="group rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl overflow-hidden shadow-[0_12px_32px_rgba(16,35,63,0.07)] hover:border-gold hover:bg-white/80 transition-all duration-300 flex flex-col"
               >
                 {award.image ? (
                   <button
                     type="button"
                     onClick={() => setSelectedAward(award)}
                     aria-label={`View full photo of ${award.title}`}
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-navy-dark/70 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="relative aspect-[4/3] w-full overflow-hidden bg-navy-dark/90 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     <Image
                       src={award.image}
@@ -242,22 +260,22 @@ export function AchievementsSection({
                 <div className="p-5 space-y-2.5 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-gold">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#9E7424]">
                         <Award className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{award.issuer}</span>
                       </span>
                       {award.year && (
-                        <span className="text-[11px] font-medium text-slate-400">
+                        <span className="text-[11px] font-medium text-ink-muted">
                           {award.year}
                         </span>
                       )}
                     </div>
 
-                    <h4 className="font-heading text-base font-bold text-white leading-snug">
+                    <h4 className="font-heading text-base font-bold text-navy-primary leading-snug">
                       {award.title}
                     </h4>
 
-                    <p className="text-xs sm:text-sm leading-relaxed text-slate-300">
+                    <p className="text-xs sm:text-sm leading-relaxed text-ink-muted">
                       {award.description}
                     </p>
                   </div>
@@ -280,7 +298,7 @@ export function AchievementsSection({
             role="dialog"
             aria-modal="true"
             aria-label={selectedAward.title}
-            className="fixed inset-0 z-50 bg-navy-dark/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-50 bg-navy-dark/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -288,9 +306,9 @@ export function AchievementsSection({
               exit={{ opacity: 0, scale: 0.96 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl rounded-3xl bg-navy-dark/90 backdrop-blur-xl border border-gold/45 shadow-2xl overflow-hidden"
+              className="relative w-full max-w-2xl rounded-3xl bg-white/95 backdrop-blur-xl border border-gold/45 shadow-2xl overflow-hidden"
             >
-              <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-white/[0.06] text-white border-b border-white/15">
+              <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-navy-primary text-white border-b border-gold/25">
                 <div className="min-w-0">
                   <p className="font-heading text-sm sm:text-base font-bold truncate">
                     {selectedAward.title}
@@ -309,7 +327,7 @@ export function AchievementsSection({
                 </button>
               </div>
 
-              <div className="bg-navy-dark/40 p-3 sm:p-5 flex flex-col items-center gap-3">
+              <div className="bg-surface/60 p-3 sm:p-5 flex flex-col items-center gap-3">
                 <Image
                   src={selectedAward.image}
                   alt={`${selectedAward.title} — ${selectedAward.issuer}`}
@@ -318,7 +336,7 @@ export function AchievementsSection({
                   unoptimized
                   className="max-h-[70vh] w-auto object-contain rounded-xl"
                 />
-                <p className="text-xs sm:text-sm text-slate-300 text-center max-w-lg">
+                <p className="text-xs sm:text-sm text-ink-muted text-center max-w-lg">
                   {selectedAward.description}
                 </p>
               </div>

@@ -165,7 +165,7 @@ export function EmiCalculatorSection({
       className={
         compact
           ? "scroll-mt-28 py-12 bg-transparent"
-          : "scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-white/10"
+          : "scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-navy-primary/10"
       }
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -174,7 +174,7 @@ export function EmiCalculatorSection({
             eyebrow="Financial Planning Tool"
             title="Interactive EMI & Moratorium Calculator"
             subtitle="Estimate your monthly repayment, optional moratorium period interest, and total commitment using the standard reducing-balance EMI formula."
-            theme="dark"
+            theme="light"
           />
         )}
 
@@ -186,24 +186,24 @@ export function EmiCalculatorSection({
           transition={{ duration: 0.45 }}
           className={`${
             compact ? "" : "mt-12"
-          } rounded-3xl bg-white/[0.07] backdrop-blur-xl border border-white/15 shadow-[0_20px_55px_rgba(0,0,0,0.35)] overflow-hidden`}
+          } rounded-3xl bg-white/65 backdrop-blur-xl border border-white/80 shadow-[0_20px_50px_rgba(16,35,63,0.09)] overflow-hidden`}
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Side: Interactive Controls */}
-            <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-7 border-b lg:border-b-0 lg:border-r border-white/15">
+            <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-7 border-b lg:border-b-0 lg:border-r border-slate-200/80">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 border border-gold/30 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-navy-primary/5 border border-navy-primary/15 flex items-center justify-center">
                     <Calculator
-                      className="w-5 h-5 text-gold-light"
+                      className="w-5 h-5 text-navy-primary"
                       aria-hidden="true"
                     />
                   </div>
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-white">
+                    <h3 className="font-heading text-lg font-bold text-navy-primary">
                       Configure Loan Parameters
                     </h3>
-                    <p className="text-xs text-slate-300">
+                    <p className="text-xs text-ink-muted">
                       Adjust sliders or type exact values
                     </p>
                   </div>
@@ -212,7 +212,7 @@ export function EmiCalculatorSection({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-light hover:text-white transition-colors rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-primary hover:text-[#9E7424] transition-colors rounded-lg border border-slate-300/80 bg-white/75 px-3 py-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Reset</span>
@@ -224,12 +224,12 @@ export function EmiCalculatorSection({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="emi-loan-amount"
-                    className="text-sm font-semibold text-slate-100"
+                    className="text-sm font-semibold text-navy-primary"
                   >
                     Loan Amount (₹)
                   </label>
-                  <div className="flex items-center rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-3 py-1.5 focus-within:border-gold focus-within:ring-2 focus-within:ring-gold/25">
-                    <span className="text-sm font-semibold text-gold-light mr-1.5">
+                  <div className="flex items-center rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-3 py-1.5 focus-within:border-navy-primary focus-within:ring-2 focus-within:ring-navy-primary/15">
+                    <span className="text-sm font-semibold text-ink-muted mr-1.5">
                       ₹
                     </span>
                     <input
@@ -240,7 +240,7 @@ export function EmiCalculatorSection({
                       step={25000}
                       value={amountInput}
                       onChange={(e) => setAmountInput(e.target.value)}
-                      className="w-32 sm:w-36 bg-transparent text-right font-heading text-sm sm:text-base font-bold text-white focus:outline-none"
+                      className="w-32 sm:w-36 bg-transparent text-right font-heading text-sm sm:text-base font-bold text-navy-primary focus:outline-none"
                     />
                   </div>
                 </div>
@@ -255,11 +255,11 @@ export function EmiCalculatorSection({
                   onChange={(e) => setAmountInput(e.target.value)}
                   className="emi-slider w-full"
                   style={{
-                    background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${amountPercent}%, rgba(255,255,255,0.16) ${amountPercent}%, rgba(255,255,255,0.16) 100%)`,
+                    background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${amountPercent}%, #CBD5E1 ${amountPercent}%, #CBD5E1 100%)`,
                   }}
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
                   <span>{formatIndianCompact(MIN_AMOUNT)}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {[500000, 1500000, 3500000, 7500000].map((preset) => (
@@ -269,8 +269,8 @@ export function EmiCalculatorSection({
                         onClick={() => setAmountInput(String(preset))}
                         className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                           Number(amountInput) === preset
-                            ? "bg-gold text-navy-dark font-semibold"
-                            : "bg-white/10 text-slate-200 border border-white/10 hover:bg-white/20"
+                            ? "bg-navy-primary text-gold-light font-semibold"
+                            : "bg-white/75 text-ink-muted border border-slate-200 hover:bg-white hover:text-navy-primary"
                         }`}
                       >
                         {formatIndianCompact(preset)}
@@ -281,7 +281,7 @@ export function EmiCalculatorSection({
                 </div>
 
                 {!amountValid && (
-                  <p className="text-xs font-medium text-rose-300" role="alert">
+                  <p className="text-xs font-medium text-red-600" role="alert">
                     Enter a valid loan amount between {formatINR(MIN_AMOUNT)} and{" "}
                     {formatINR(MAX_AMOUNT)}.
                   </p>
@@ -293,11 +293,11 @@ export function EmiCalculatorSection({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="emi-interest-rate"
-                    className="text-sm font-semibold text-slate-100"
+                    className="text-sm font-semibold text-navy-primary"
                   >
                     Annual Interest Rate (%)
                   </label>
-                  <div className="flex items-center rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-3 py-1.5 focus-within:border-gold focus-within:ring-2 focus-within:ring-gold/25">
+                  <div className="flex items-center rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-3 py-1.5 focus-within:border-navy-primary focus-within:ring-2 focus-within:ring-navy-primary/15">
                     <input
                       id="emi-interest-rate"
                       type="number"
@@ -306,9 +306,9 @@ export function EmiCalculatorSection({
                       step={0.1}
                       value={rateInput}
                       onChange={(e) => setRateInput(e.target.value)}
-                      className="w-20 bg-transparent text-right font-heading text-sm sm:text-base font-bold text-white focus:outline-none"
+                      className="w-20 bg-transparent text-right font-heading text-sm sm:text-base font-bold text-navy-primary focus:outline-none"
                     />
-                    <span className="text-sm font-semibold text-gold-light ml-1.5">
+                    <span className="text-sm font-semibold text-ink-muted ml-1.5">
                       %
                     </span>
                   </div>
@@ -324,18 +324,18 @@ export function EmiCalculatorSection({
                   onChange={(e) => setRateInput(e.target.value)}
                   className="emi-slider w-full"
                   style={{
-                    background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${ratePercent}%, rgba(255,255,255,0.16) ${ratePercent}%, rgba(255,255,255,0.16) 100%)`,
+                    background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${ratePercent}%, #CBD5E1 ${ratePercent}%, #CBD5E1 100%)`,
                   }}
                 />
 
-                <div className="flex justify-between text-xs text-slate-300">
+                <div className="flex justify-between text-xs text-ink-muted">
                   <span>0% (Zero Interest)</span>
                   <span>12%</span>
                   <span>24%</span>
                 </div>
 
                 {!rateValid && (
-                  <p className="text-xs font-medium text-rose-300" role="alert">
+                  <p className="text-xs font-medium text-red-600" role="alert">
                     Enter an interest rate between {MIN_RATE}% and {MAX_RATE}%.
                   </p>
                 )}
@@ -347,12 +347,12 @@ export function EmiCalculatorSection({
                   <div className="flex items-center gap-3">
                     <label
                       htmlFor="emi-tenure"
-                      className="text-sm font-semibold text-slate-100"
+                      className="text-sm font-semibold text-navy-primary"
                     >
                       Repayment Tenure
                     </label>
                     <div
-                      className="inline-flex rounded-lg bg-navy-dark/60 border border-white/15 p-0.5"
+                      className="inline-flex rounded-lg bg-white/75 border border-slate-200 p-0.5"
                       role="group"
                       aria-label="Tenure unit"
                     >
@@ -361,8 +361,8 @@ export function EmiCalculatorSection({
                         onClick={() => handleUnitSwitch("years")}
                         className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                           tenureUnit === "years"
-                            ? "bg-gold text-navy-dark"
-                            : "text-slate-300 hover:text-white"
+                            ? "bg-navy-primary text-white"
+                            : "text-ink-muted hover:text-navy-primary"
                         }`}
                       >
                         Years
@@ -372,8 +372,8 @@ export function EmiCalculatorSection({
                         onClick={() => handleUnitSwitch("months")}
                         className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                           tenureUnit === "months"
-                            ? "bg-gold text-navy-dark"
-                            : "text-slate-300 hover:text-white"
+                            ? "bg-navy-primary text-white"
+                            : "text-ink-muted hover:text-navy-primary"
                         }`}
                       >
                         Months
@@ -381,7 +381,7 @@ export function EmiCalculatorSection({
                     </div>
                   </div>
 
-                  <div className="flex items-center rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-3 py-1.5 focus-within:border-gold focus-within:ring-2 focus-within:ring-gold/25">
+                  <div className="flex items-center rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-3 py-1.5 focus-within:border-navy-primary focus-within:ring-2 focus-within:ring-navy-primary/15">
                     <input
                       id="emi-tenure"
                       type="number"
@@ -390,9 +390,9 @@ export function EmiCalculatorSection({
                       step={tenureUnit === "years" ? 0.5 : 1}
                       value={tenureInput}
                       onChange={(e) => setTenureInput(e.target.value)}
-                      className="w-20 bg-transparent text-right font-heading text-sm sm:text-base font-bold text-white focus:outline-none"
+                      className="w-20 bg-transparent text-right font-heading text-sm sm:text-base font-bold text-navy-primary focus:outline-none"
                     />
-                    <span className="text-xs font-semibold text-gold-light ml-1.5 uppercase">
+                    <span className="text-xs font-semibold text-ink-muted ml-1.5 uppercase">
                       {tenureUnit === "years" ? "Yrs" : "Mos"}
                     </span>
                   </div>
@@ -408,11 +408,11 @@ export function EmiCalculatorSection({
                   onChange={(e) => setTenureInput(e.target.value)}
                   className="emi-slider w-full"
                   style={{
-                    background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${tenurePercent}%, rgba(255,255,255,0.16) ${tenurePercent}%, rgba(255,255,255,0.16) 100%)`,
+                    background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${tenurePercent}%, #CBD5E1 ${tenurePercent}%, #CBD5E1 100%)`,
                   }}
                 />
 
-                <div className="flex justify-between text-xs text-slate-300">
+                <div className="flex justify-between text-xs text-ink-muted">
                   <span>{tenureUnit === "years" ? "1 Year" : "6 Months"}</span>
                   <span>
                     {tenureUnit === "years" ? "15 Years" : "180 Months"}
@@ -423,7 +423,7 @@ export function EmiCalculatorSection({
                 </div>
 
                 {!tenureValid && (
-                  <p className="text-xs font-medium text-rose-300" role="alert">
+                  <p className="text-xs font-medium text-red-600" role="alert">
                     Tenure must be equivalent to between {MIN_MONTHS} months and{" "}
                     {MAX_MONTHS} months (30 years).
                   </p>
@@ -431,21 +431,21 @@ export function EmiCalculatorSection({
               </div>
 
               {/* Moratorium Period Control */}
-              <div className="space-y-3 pt-4 border-t border-white/10">
+              <div className="space-y-3 pt-4 border-t border-slate-200/70">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <label
                       htmlFor="emi-moratorium"
-                      className="text-sm font-semibold text-slate-100"
+                      className="text-sm font-semibold text-navy-primary"
                     >
                       Moratorium Period (Months)
                     </label>
-                    <p className="text-[11px] text-slate-300">
+                    <p className="text-[11px] text-ink-muted">
                       Optional study / grace period before full EMI starts
                     </p>
                   </div>
 
-                  <div className="flex items-center rounded-xl border border-white/20 bg-navy-dark/55 backdrop-blur-md px-3 py-1.5 focus-within:border-gold focus-within:ring-2 focus-within:ring-gold/25">
+                  <div className="flex items-center rounded-xl border border-slate-300/90 bg-white/85 backdrop-blur-md px-3 py-1.5 focus-within:border-navy-primary focus-within:ring-2 focus-within:ring-navy-primary/15">
                     <input
                       id="emi-moratorium"
                       type="number"
@@ -454,9 +454,9 @@ export function EmiCalculatorSection({
                       step={1}
                       value={moratoriumInput}
                       onChange={(e) => setMoratoriumInput(e.target.value)}
-                      className="w-20 bg-transparent text-right font-heading text-sm sm:text-base font-bold text-white focus:outline-none"
+                      className="w-20 bg-transparent text-right font-heading text-sm sm:text-base font-bold text-navy-primary focus:outline-none"
                     />
-                    <span className="text-xs font-semibold text-gold-light ml-1.5 uppercase">
+                    <span className="text-xs font-semibold text-ink-muted ml-1.5 uppercase">
                       Mos
                     </span>
                   </div>
@@ -472,11 +472,11 @@ export function EmiCalculatorSection({
                   onChange={(e) => setMoratoriumInput(e.target.value)}
                   className="emi-slider w-full"
                   style={{
-                    background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${moratoriumPercent}%, rgba(255,255,255,0.16) ${moratoriumPercent}%, rgba(255,255,255,0.16) 100%)`,
+                    background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${moratoriumPercent}%, #CBD5E1 ${moratoriumPercent}%, #CBD5E1 100%)`,
                   }}
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
                   <span>0 Mos (None)</span>
                   <div className="flex flex-wrap gap-1.5">
                     {[0, 6, 12, 24, 36].map((preset) => (
@@ -486,8 +486,8 @@ export function EmiCalculatorSection({
                         onClick={() => setMoratoriumInput(String(preset))}
                         className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors cursor-pointer ${
                           Number(moratoriumInput) === preset
-                            ? "bg-gold text-navy-dark font-semibold"
-                            : "bg-white/10 text-slate-200 border border-white/10 hover:bg-white/20"
+                            ? "bg-navy-primary text-gold-light font-semibold"
+                            : "bg-white/75 text-ink-muted border border-slate-200 hover:bg-white hover:text-navy-primary"
                         }`}
                       >
                         {preset}m
@@ -499,8 +499,8 @@ export function EmiCalculatorSection({
 
                 {/* Moratorium Interest Handling Toggle */}
                 {activeMoratorium && (
-                  <div className="rounded-2xl bg-white/[0.06] border border-white/15 p-3.5 space-y-2">
-                    <p className="text-xs font-semibold text-gold-light">
+                  <div className="rounded-2xl bg-white/70 border border-slate-200 p-3.5 space-y-2">
+                    <p className="text-xs font-semibold text-navy-primary">
                       Interest During Moratorium
                     </p>
                     <div
@@ -513,8 +513,8 @@ export function EmiCalculatorSection({
                         onClick={() => setMoratoriumMode("capitalize")}
                         className={`rounded-xl px-3 py-2 text-xs font-semibold text-left border transition-colors cursor-pointer ${
                           moratoriumMode === "capitalize"
-                            ? "bg-gold/20 text-white border-gold"
-                            : "bg-white/[0.05] text-slate-200 border-white/15 hover:border-gold/50"
+                            ? "bg-navy-primary text-white border-navy-primary"
+                            : "bg-white/80 text-navy-primary border-slate-200 hover:border-gold"
                         }`}
                       >
                         <span className="block">Add to Principal</span>
@@ -522,7 +522,7 @@ export function EmiCalculatorSection({
                           className={`text-[10px] font-normal ${
                             moratoriumMode === "capitalize"
                               ? "text-gold-light"
-                              : "text-slate-300"
+                              : "text-ink-muted"
                           }`}
                         >
                           No payment during moratorium
@@ -534,8 +534,8 @@ export function EmiCalculatorSection({
                         onClick={() => setMoratoriumMode("pay_monthly")}
                         className={`rounded-xl px-3 py-2 text-xs font-semibold text-left border transition-colors cursor-pointer ${
                           moratoriumMode === "pay_monthly"
-                            ? "bg-gold/20 text-white border-gold"
-                            : "bg-white/[0.05] text-slate-200 border-white/15 hover:border-gold/50"
+                            ? "bg-navy-primary text-white border-navy-primary"
+                            : "bg-white/80 text-navy-primary border-slate-200 hover:border-gold"
                         }`}
                       >
                         <span className="block">Pay Interest Monthly</span>
@@ -543,7 +543,7 @@ export function EmiCalculatorSection({
                           className={`text-[10px] font-normal ${
                             moratoriumMode === "pay_monthly"
                               ? "text-gold-light"
-                              : "text-slate-300"
+                              : "text-ink-muted"
                           }`}
                         >
                           Keep principal unchanged
@@ -554,7 +554,7 @@ export function EmiCalculatorSection({
                 )}
 
                 {!moratoriumValid && (
-                  <p className="text-xs font-medium text-rose-300" role="alert">
+                  <p className="text-xs font-medium text-red-600" role="alert">
                     Enter a moratorium period between {MIN_MORATORIUM} and{" "}
                     {MAX_MORATORIUM} months.
                   </p>
@@ -563,14 +563,14 @@ export function EmiCalculatorSection({
             </div>
 
             {/* Right Side: Live Results & Principal vs Interest Donut */}
-            <div className="lg:col-span-5 bg-navy-dark/45 backdrop-blur-md text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-5 bg-navy-dark/92 backdrop-blur-xl text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
                   Estimated Repayment Summary
                 </p>
 
                 {/* Monthly EMI Highlight */}
-                <div className="mt-4 rounded-2xl bg-white/[0.07] backdrop-blur-md border border-gold/35 p-5">
+                <div className="mt-4 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-gold/35 p-5">
                   <p className="text-xs text-slate-300">
                     {activeMoratorium
                       ? "Monthly EMI (After Moratorium)"

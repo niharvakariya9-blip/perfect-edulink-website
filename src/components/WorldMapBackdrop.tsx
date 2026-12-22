@@ -2,21 +2,23 @@ export function WorldMapBackdrop({ fixed = false }: { fixed?: boolean }) {
   return (
     <div
       className={`${
-        fixed ? "fixed -z-10 bg-navy-dark" : "absolute"
+        fixed
+          ? "fixed -z-10 bg-gradient-to-br from-[#f7f9fc] via-[#eef3fa] to-[#e4ecf7]"
+          : "absolute"
       } inset-0 pointer-events-none overflow-hidden`}
       aria-hidden="true"
     >
       {/* Subtle Architectural Grid */}
       <div
-        className="absolute inset-0 opacity-[0.04]"
+        className="absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #D6AD60 1px, transparent 1px), linear-gradient(to bottom, #D6AD60 1px, transparent 1px)",
+            "linear-gradient(to right, #10233F 1px, transparent 1px), linear-gradient(to bottom, #10233F 1px, transparent 1px)",
           backgroundSize: "64px 64px",
         }}
       />
 
-      {/* Detailed Natural Earth World Map Silhouette in Navy & Gold */}
+      {/* Detailed Natural Earth World Map Silhouette in Light Navy & Gold */}
       <svg
         viewBox="0 0 1200 580"
         fill="none"
@@ -25,18 +27,18 @@ export function WorldMapBackdrop({ fixed = false }: { fixed?: boolean }) {
         className="absolute inset-0 w-full h-full opacity-95"
       >
         <defs>
-          <radialGradient id="worldGlow" cx="60%" cy="48%" r="58%">
-            <stop offset="0%" stopColor="#D6AD60" stopOpacity="0.22" />
-            <stop offset="55%" stopColor="#10233F" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#09172B" stopOpacity="0" />
+          <radialGradient id="worldGlow" cx="58%" cy="48%" r="60%">
+            <stop offset="0%" stopColor="#D6AD60" stopOpacity="0.24" />
+            <stop offset="55%" stopColor="#10233F" stopOpacity="0.06" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="landFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#214880" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#15325C" stopOpacity="0.78" />
+            <stop offset="0%" stopColor="#10233F" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#1D3D6E" stopOpacity="0.11" />
           </linearGradient>
           <linearGradient id="routeArc" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#F0D9A5" stopOpacity="0.92" />
-            <stop offset="100%" stopColor="#D6AD60" stopOpacity="0.5" />
+            <stop offset="0%" stopColor="#9E7424" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#D6AD60" stopOpacity="0.55" />
           </linearGradient>
         </defs>
 
@@ -106,16 +108,16 @@ export function WorldMapBackdrop({ fixed = false }: { fixed?: boolean }) {
         <circle cx="302.9" cy="185.5" r="2.4" fill="#D6AD60" />
       </svg>
 
-      {/* Soft Readability Overlay (subtle so World Map shines through glass cards & buttons) */}
+      {/* Soft Readability Overlay (light glass wash so World Map shines clearly through) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(9,23,43,0.46) 0%, rgba(9,23,43,0.2) 52%, rgba(9,23,43,0.08) 100%)",
+            "linear-gradient(90deg, rgba(247,249,252,0.45) 0%, rgba(238,243,250,0.22) 55%, rgba(230,237,247,0.12) 100%)",
         }}
       />
-      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl" />
-      <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-navy-primary/90 blur-3xl" />
+      <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl" />
+      <div className="absolute -bottom-32 -left-24 w-96 h-96 rounded-full bg-navy-primary/10 blur-3xl" />
     </div>
   );
 }
