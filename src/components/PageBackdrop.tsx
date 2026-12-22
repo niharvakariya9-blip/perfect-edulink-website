@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { withBasePath } from "@/lib/basePath";
 import { WorldMapBackdrop } from "./WorldMapBackdrop";
 
 export function PageBackdrop() {
@@ -49,7 +50,7 @@ export function PageBackdrop() {
           {/* Official Emblem with mix-blend-multiply so white JPEG box dissolves cleanly */}
           <div className="relative w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] lg:w-[540px] lg:h-[540px] opacity-[0.22]">
             <Image
-              src="/logo.jpg"
+              src={withBasePath("/logo.jpg")}
               alt=""
               fill
               unoptimized

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { withBasePath } from "@/lib/basePath";
 
 interface BrandLogoProps {
   variant?: "light" | "dark";
@@ -25,7 +26,7 @@ export function BrandLogo({
         }`}
       >
         <Image
-          src="/logo.jpg"
+          src={withBasePath("/logo.jpg")}
           alt="Perfect Edulink Pvt. Ltd. Logo"
           width={44}
           height={44}

@@ -5,6 +5,7 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { PageBackdrop } from "@/components/PageBackdrop";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { withBasePath } from "@/lib/basePath";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -22,8 +23,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   icons: {
-    icon: "/logo.jpg",
-    apple: "/logo.jpg",
+    icon: withBasePath("/logo.jpg"),
+    apple: withBasePath("/logo.jpg"),
   },
   title: {
     default: "Perfect Edulink Pvt. Ltd. | Premium Loan Consultancy & Application Assistance",

@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/basePath";
+
 export interface AchievementStat {
   id: string;
   label: string;
@@ -45,7 +47,7 @@ export const ACHIEVEMENT_STATS: AchievementStat[] = [
   {
     id: "featured-gallery",
     label: "Featured Student Posters",
-    value: "9",
+    value: "13",
     note: "Live count synced from your gallery photos folder",
     isPlaceholder: false,
   },
@@ -59,7 +61,7 @@ export const COMPANY_AWARDS: CompanyAward[] = [
     year: "Education Loan",
     description:
       "Awarded to Perfect Loan Solution for exemplary partnership and driving business growth in Education Loan.",
-    image: "/awards/award-01.jpg",
+    image: withBasePath("/awards/award-01.jpg"),
     isPlaceholder: false,
   },
   {
@@ -69,7 +71,7 @@ export const COMPANY_AWARDS: CompanyAward[] = [
     year: "Education Loans",
     description:
       "Presented to Yash Dhameliya for commitment and empowering education together.",
-    image: "/awards/award-02.jpg",
+    image: withBasePath("/awards/award-02.jpg"),
     isPlaceholder: false,
   },
   {
@@ -79,7 +81,7 @@ export const COMPANY_AWARDS: CompanyAward[] = [
     year: "Appreciation",
     description:
       "In appreciation of disbursement contribution awarded to Perfect Loan Solution.",
-    image: "/awards/award-03.jpg",
+    image: withBasePath("/awards/award-03.jpg"),
     isPlaceholder: false,
   },
   {
@@ -89,7 +91,7 @@ export const COMPANY_AWARDS: CompanyAward[] = [
     year: "Education Loan",
     description:
       "Recognition plaque for valued journey, trust, and meaningful milestones in Education Loan.",
-    image: "/awards/award-04.jpg",
+    image: withBasePath("/awards/award-04.jpg"),
     isPlaceholder: false,
   },
 ];
