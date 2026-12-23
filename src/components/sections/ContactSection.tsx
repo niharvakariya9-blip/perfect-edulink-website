@@ -45,7 +45,7 @@ const INITIAL_CONTACT: ContactFormState = {
   message: "",
 };
 
-export function ContactSection() {
+export function ContactSection({ standalone = false }: { standalone?: boolean }) {
   const [form, setForm] = useState<ContactFormState>(INITIAL_CONTACT);
   const [errors, setErrors] = useState<Partial<ContactFormState>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -123,7 +123,11 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-navy-primary/10"
+      className={
+        standalone
+          ? "py-12 sm:py-16 bg-transparent"
+          : "scroll-mt-28 py-16 sm:py-24 bg-transparent border-t border-navy-primary/10"
+      }
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading

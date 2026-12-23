@@ -13,7 +13,7 @@ const QUICK_LINKS = [
   { label: "EMI Calculator", href: "/#emi-calculator" },
   { label: "Apply Now", href: "/#apply-now" },
   { label: "FAQ", href: "/about#faq" },
-  { label: "Contact Us", href: "/#contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export function Footer() {

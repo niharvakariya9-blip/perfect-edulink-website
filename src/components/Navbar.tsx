@@ -17,7 +17,7 @@ const NAV_LINKS = [
   { label: "Achievements", href: "/achievements" },
   { label: "EMI Calculator", href: "/#emi-calculator" },
   { label: "Career", href: "/career" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
@@ -94,6 +94,8 @@ export function Navbar() {
                   ? pathname === "/achievements"
                   : item.href === "/career"
                   ? pathname === "/career"
+                  : item.href === "/contact"
+                  ? pathname === "/contact"
                   : item.hasDropdown
                   ? pathname.startsWith("/services")
                   : false;
