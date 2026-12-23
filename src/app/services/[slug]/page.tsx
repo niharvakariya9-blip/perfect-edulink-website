@@ -13,6 +13,7 @@ import {
 import { LOAN_SERVICES, getServiceBySlug } from "@/data/services";
 import { COMPANY_INFO } from "@/data/company";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { EducationLoanSections } from "@/components/EducationLoanSections";
 import { EmiCalculatorSection } from "@/components/sections/EmiCalculatorSection";
 import { EnquiryFormSection } from "@/components/sections/EnquiryFormSection";
 
@@ -49,6 +50,7 @@ export default async function ServiceDetailPage({
   }
 
   const mappedFormType = service.title;
+  const isEducationLoan = service.slug === "education-loan";
 
   return (
     <div className="pt-26 sm:pt-28 bg-transparent">
@@ -97,6 +99,8 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      {isEducationLoan && <EducationLoanSections />}
 
       {/* Detail Grid */}
       <section className="py-12 sm:py-16 bg-transparent border-t border-navy-primary/10">
@@ -157,11 +161,19 @@ export default async function ServiceDetailPage({
           </div>
 
           {/* Typical Use Cases */}
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-[0_14px_38px_rgba(16,35,63,0.07)]">
+          <div
+            className={`rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-[0_14px_38px_rgba(16,35,63,0.07)] ${
+              isEducationLoan ? "lg:col-span-2" : ""
+            }`}
+          >
             <h2 className="font-heading text-xl font-bold text-navy-primary">
               Common Financing Purposes
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div
+              className={`grid grid-cols-1 gap-3 ${
+                isEducationLoan ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-2"
+              }`}
+            >
               {service.typicalUseCases.map((useCase) => (
                 <div
                   key={useCase}
@@ -173,33 +185,35 @@ export default async function ServiceDetailPage({
             </div>
           </div>
 
-          {/* Indicative Document Checklist */}
-          <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-[0_14px_38px_rgba(16,35,63,0.07)]">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-navy-primary/5 border border-navy-primary/15 flex items-center justify-center">
-                <FileText
-                  className="w-5 h-5 text-navy-primary"
-                  aria-hidden="true"
-                />
+          {/* Indicative Document Checklist (other categories; Education Loan uses interactive buttons above) */}
+          {!isEducationLoan && (
+            <div className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 sm:p-8 space-y-4 shadow-[0_14px_38px_rgba(16,35,63,0.07)]">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-navy-primary/5 border border-navy-primary/15 flex items-center justify-center">
+                  <FileText
+                    className="w-5 h-5 text-navy-primary"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div>
+                  <h2 className="font-heading text-xl font-bold text-navy-primary">
+                    Indicative Document Checklist
+                  </h2>
+                  <p className="text-xs text-ink-muted">
+                    Actual document requests vary by lender policy
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="font-heading text-xl font-bold text-navy-primary">
-                  Indicative Document Checklist
-                </h2>
-                <p className="text-xs text-ink-muted">
-                  Actual document requests vary by lender policy
-                </p>
-              </div>
+              <ul className="space-y-2.5 text-sm text-ink-muted">
+                {service.indicativeDocuments.map((doc) => (
+                  <li key={doc} className="flex items-start gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="space-y-2.5 text-sm text-ink-muted">
-              {service.indicativeDocuments.map((doc) => (
-                <li key={doc} className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0" />
-                  <span>{doc}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          )}
         </div>
 
         {/* Disclaimer Box */}
