@@ -128,12 +128,12 @@ export async function downloadRepaymentSchedulePdf({
     doc.setFontSize(8.5);
     doc.setTextColor(100, 116, 139);
     doc.text(k1, 18, yPos);
-    doc.text(k2, 112, yPos);
+    doc.text(k2, 108, yPos);
 
     doc.setFont("helvetica", "bold");
     doc.setTextColor(16, 35, 63);
-    doc.text(v1, 52, yPos);
-    doc.text(v2, 152, yPos);
+    doc.text(v1, 50, yPos);
+    doc.text(v2, pageWidth - 18, yPos, { align: "right" });
     yPos += 7;
   });
 
