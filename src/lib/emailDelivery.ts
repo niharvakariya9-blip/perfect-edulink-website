@@ -33,7 +33,7 @@ export function buildMailtoUrl(
 async function fetchWithTimeout(
   url: string,
   init: RequestInit,
-  timeoutMs = 8000
+  timeoutMs = 5000
 ): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -47,16 +47,18 @@ async function fetchWithTimeout(
 export async function sendEnquiryDirectToEmail(
   payload: EmailDispatchPayload
 ): Promise<EmailDeliveryResult> {
-  // 1. Try server-side email API route first (when running on Node/Vercel with RESEND_API_KEY)
+  // 1. Try server-side email API route first (SMTP / Resend / Web3Forms on Node/Vercel)
+  const serverEndpoint =
+    process.env.NEXT_PUBLIC_EMAIL_API_URL?.trim() || "/api/email-enquiry";
   try {
     const apiRes = await fetchWithTimeout(
-      "/api/email-enquiry",
+      serverEndpoint,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       },
-      5000
+      4500
     );
 
     const contentType = apiRes.headers.get("content-type") || "";
@@ -92,10 +94,49 @@ export async function sendEnquiryDirectToEmail(
       }
     }
   } catch {
-    // Fall through to direct FormSubmit AJAX endpoint (used on static hosts or unconfigured local servers)
+    // Fall through to client-side static email providers
   }
 
-  // 2. Direct static-compatible email submission to loans@perfectedulinkpvtltd.com via FormSubmit AJAX
+  // 2. If NEXT_PUBLIC_WEB3FORMS_KEY is configured, send cleanly on any static or dynamic host
+  const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+  if (web3Key) {
+    try {
+      const web3Res = await fetchWithTimeout(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: payload.subject,
+            from_name: payload.senderName,
+            replyto: payload.senderEmail,
+            ...payload.fields,
+          }),
+        },
+        6000
+      );
+      const web3Data = (await web3Res.json().catch(() => null)) as {
+        success?: boolean;
+        message?: string;
+      } | null;
+
+      if (web3Res.ok && web3Data?.success) {
+        return {
+          status: "sent",
+          recipient: TARGET_ENQUIRY_EMAIL,
+          provider: "web3forms",
+        };
+      }
+    } catch {
+      // Fall through to FormSubmit attempt below
+    }
+  }
+
+  // 3. Direct static fallback via FormSubmit AJAX (short 3s timeout so UI never hangs)
   try {
     const formSubmitRes = await fetchWithTimeout(
       `https://formsubmit.co/ajax/${TARGET_ENQUIRY_EMAIL}`,
@@ -113,7 +154,7 @@ export async function sendEnquiryDirectToEmail(
           ...payload.fields,
         }),
       },
-      8000
+      3000
     );
 
     const data = (await formSubmitRes.json().catch(() => null)) as {
@@ -153,14 +194,14 @@ export async function sendEnquiryDirectToEmail(
       recipient: TARGET_ENQUIRY_EMAIL,
       errorMessage:
         msg ||
-        `Email service returned HTTP ${formSubmitRes.status}. Please use the email button below.`,
+        "Direct email credentials (SMTP / Web3Forms / Resend) are not configured on this host yet.",
     };
   } catch {
     return {
       status: "failed",
       recipient: TARGET_ENQUIRY_EMAIL,
       errorMessage:
-        "Unable to reach the direct email service right now. Please use the email fallback below.",
+        "Email server credentials (SMTP / Web3Forms / Resend) are not configured yet, and the public relay timed out.",
     };
   }
 }

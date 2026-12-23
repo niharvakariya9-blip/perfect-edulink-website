@@ -22,40 +22,71 @@ import { withBasePath } from "@/lib/basePath";
 
 type DocTabKey = "student" | "coapplicant" | "admission";
 
+interface DocumentSubSection {
+  id: "salaried" | "business";
+  title: string;
+  subtitle: string;
+  items: string[];
+}
+
 interface DocumentCategory {
   key: DocTabKey;
   label: string;
   subtitle: string;
   items: string[];
+  subSections?: DocumentSubSection[];
 }
 
 const DOCUMENT_CATEGORIES: DocumentCategory[] = [
   {
     key: "student",
     label: "Student Documents",
-    subtitle: "KYC, academic history & entrance scorecards (editable checklist)",
+    subtitle: "KYC, academic history & entrance scorecards",
     items: [
-      "Academic mark sheets & passing certificates (10th, 12th, and graduation if applicable)",
-      "Entrance / language test scorecards (IELTS, TOEFL, GRE, GMAT, SAT, NEET, etc.)",
-      "Passport copy (for overseas education enquiries) & basic identity / address KYC per lender process",
-      "Passport-size photographs & updated academic resume (if requested by lender)",
+      "Passport-size photo & basic identity / residence KYC copy (PAN & Aadhaar per lender process)",
+      "10th & 12th standard mark sheets and passing certificates",
+      "All degree mark sheets / transcripts with degree certificate (if applicable)",
+      "Passport copy & ownership proof copy (electricity bill / property tax bill)",
+      "Entrance / language exam scorecards (PTE, IELTS, Duolingo, TOEFL, GRE, etc.)",
+      "Updated student Resume / CV",
     ],
   },
   {
     key: "coapplicant",
     label: "Co-applicant Documents",
-    subtitle: "Income, banking & financial profile of parent / guardian (editable checklist)",
-    items: [
-      "Co-applicant identity & residence KYC (submitted directly during lender verification)",
-      "Income proof: latest salary slips & Form 16 (salaried) OR ITRs with computation & financials (self-employed)",
-      "Recent bank account statements (typically 6–12 months as requested by lender)",
-      "Property / collateral ownership papers (applicable if opting for a Secured Loan)",
+    subtitle: "Separate checklists for Salaried & Business co-applicants (Father / Mother / Sibling / Guardian)",
+    items: [],
+    subSections: [
+      {
+        id: "salaried",
+        title: "For Salaried Person",
+        subtitle: "Father / Mother / Brother / Sister / Uncle (Salaried)",
+        items: [
+          "Photo + Clear PAN Card Copy + Clear Aadhaar Card Copy",
+          "Last 6 Months Salary Slip / Salary Certificate",
+          "Last 2 Years Form No. 16 OR Last 2 Years ITR with Computation of Income (Acknowledgement Verify Copy)",
+          "Last 6 Months Bank Statement (All Saving Bank Accounts)",
+          "Cancelled / Blank Cheque Photo",
+        ],
+      },
+      {
+        id: "business",
+        title: "For Business Person",
+        subtitle: "Father / Mother / Brother / Sister / Uncle (Business / Self-Employed)",
+        items: [
+          "Photo + Clear PAN Card Copy + Clear Aadhaar Card Copy",
+          "Business Proof (Udyam, Gumastadhara / VAT / GST / CST registration proof)",
+          "Business Address Proof & Business Photographs",
+          "Last 2 Years ITR with Computation of Income, P&L, Balance Sheet & TDS (Acknowledgement Verify Copy)",
+          "Last 6 Months Bank Statement (All Saving & Current Bank Accounts) + Cheque Photo",
+        ],
+      },
     ],
   },
   {
     key: "admission",
     label: "Admission & Fee Documents",
-    subtitle: "University offer, fee schedule & study cost breakdown (editable checklist)",
+    subtitle: "University offer, fee schedule & study cost breakdown",
     items: [
       "Official admission / conditional offer letter or I-20 / CAS from the university or institute",
       "Detailed tuition & semester fee structure issued by the institution",
@@ -618,7 +649,10 @@ const DESTINATIONS: Array<{
 ];
 
 export function EducationLoanSections() {
-  const [activeDocKey, setActiveDocKey] = useState<DocTabKey | null>("student");
+  const [activeDocKey, setActiveDocKey] = useState<DocTabKey | null>("coapplicant");
+  const [coApplicantPart, setCoApplicantPart] = useState<
+    "all" | "salaried" | "business"
+  >("all");
 
   const activeCategory =
     DOCUMENT_CATEGORIES.find((cat) => cat.key === activeDocKey) ?? null;
@@ -1027,22 +1061,97 @@ export function EducationLoanSections() {
                             {activeCategory.subtitle}
                           </p>
                         </div>
-                        <span className="rounded-full bg-gold/15 border border-gold/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9E7424]">
-                          Interactive Checklist
-                        </span>
+                        {activeCategory.subSections ? (
+                          <div
+                            className="inline-flex rounded-xl border border-slate-200 bg-surface-bg p-0.5 gap-1"
+                            role="group"
+                            aria-label="Filter Co-applicant document type"
+                          >
+                            {(
+                              [
+                                { id: "all", label: "Salaried & Business" },
+                                { id: "salaried", label: "Salaried" },
+                                { id: "business", label: "Business" },
+                              ] as const
+                            ).map((tab) => (
+                              <button
+                                key={tab.id}
+                                type="button"
+                                onClick={() => setCoApplicantPart(tab.id)}
+                                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                                  coApplicantPart === tab.id
+                                    ? "bg-navy-primary text-gold-light"
+                                    : "text-ink-muted hover:text-navy-primary"
+                                }`}
+                              >
+                                {tab.label}
+                              </button>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="rounded-full bg-gold/15 border border-gold/40 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9E7424]">
+                            Interactive Checklist
+                          </span>
+                        )}
                       </div>
 
-                      <ul className="space-y-2 text-sm text-navy-primary">
-                        {activeCategory.items.map((doc) => (
-                          <li key={doc} className="flex items-start gap-2.5">
-                            <FileCheck2
-                              className="w-4 h-4 text-[#9E7424] shrink-0 mt-1"
-                              aria-hidden="true"
-                            />
-                            <span>{doc}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      {activeCategory.subSections ? (
+                        <div
+                          className={`grid gap-4 ${
+                            coApplicantPart === "all"
+                              ? "grid-cols-1 md:grid-cols-2"
+                              : "grid-cols-1"
+                          }`}
+                        >
+                          {activeCategory.subSections
+                            .filter(
+                              (sub) =>
+                                coApplicantPart === "all" ||
+                                sub.id === coApplicantPart
+                            )
+                            .map((sub) => (
+                              <div
+                                key={sub.id}
+                                className="rounded-xl border border-slate-200/90 bg-surface-bg/65 p-4 space-y-2.5"
+                              >
+                                <div className="pb-2 border-b border-slate-200/80">
+                                  <h4 className="font-heading text-sm font-bold text-navy-primary">
+                                    {sub.title}
+                                  </h4>
+                                  <p className="text-[11px] text-ink-muted">
+                                    {sub.subtitle}
+                                  </p>
+                                </div>
+                                <ul className="space-y-2 text-xs sm:text-sm text-navy-primary">
+                                  {sub.items.map((doc) => (
+                                    <li
+                                      key={doc}
+                                      className="flex items-start gap-2"
+                                    >
+                                      <FileCheck2
+                                        className="w-4 h-4 text-[#9E7424] shrink-0 mt-0.5"
+                                        aria-hidden="true"
+                                      />
+                                      <span>{doc}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            ))}
+                        </div>
+                      ) : (
+                        <ul className="space-y-2 text-sm text-navy-primary">
+                          {activeCategory.items.map((doc) => (
+                            <li key={doc} className="flex items-start gap-2.5">
+                              <FileCheck2
+                                className="w-4 h-4 text-[#9E7424] shrink-0 mt-1"
+                                aria-hidden="true"
+                              />
+                              <span>{doc}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
