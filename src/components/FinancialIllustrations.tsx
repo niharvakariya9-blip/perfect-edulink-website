@@ -27,16 +27,13 @@ export function HeroFinancialIllustration() {
         className="relative rounded-3xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 sm:p-8 shadow-[0_24px_60px_rgba(16,35,63,0.1)]"
       >
         {/* Top Bar */}
-        <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 mb-6">
+        <div className="flex items-center border-b border-slate-200/80 pb-4 mb-6">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-gold" />
             <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9E7424]">
               Structured Loan Advisory
             </span>
           </div>
-          <span className="text-[11px] font-medium text-navy-primary border border-slate-200 bg-white/80 rounded-full px-2.5 py-0.5">
-            Consultancy Desk
-          </span>
         </div>
 
         {/* Custom Geometric Financial SVG Artwork (Frosted Navy Panel inside Light Glass Card) */}

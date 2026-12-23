@@ -7,7 +7,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Award,
   ArrowRight,
+  Building2,
   GraduationCap,
+  Images,
+  LayoutGrid,
   RefreshCw,
   X,
   ZoomIn,
@@ -19,6 +22,22 @@ import {
   type CompanyAward,
 } from "@/data/achievements";
 import { SectionHeading } from "@/components/SectionHeading";
+
+function StatIcon({ id }: { id: string }) {
+  const cls = "w-6 h-6 text-[#9E7424]";
+  switch (id) {
+    case "students-assisted":
+      return <GraduationCap className={cls} aria-hidden="true" />;
+    case "office-locations":
+      return <Building2 className={cls} aria-hidden="true" />;
+    case "loan-categories":
+      return <LayoutGrid className={cls} aria-hidden="true" />;
+    case "featured-gallery":
+      return <Images className={cls} aria-hidden="true" />;
+    default:
+      return <Award className={cls} aria-hidden="true" />;
+  }
+}
 
 export function AchievementsSection({
   standalone = false,
@@ -105,12 +124,12 @@ export function AchievementsSection({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {!standalone && (
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="relative flex flex-col items-center gap-4">
             <SectionHeading
               eyebrow="Milestones & Recognition"
               title="Student Loans & Company Achievements"
               subtitle="Live student loan count and company awards across our Surat Head Office and Ahmedabad Branch."
-              align="left"
+              align="center"
               theme="light"
             />
             <button
@@ -118,7 +137,7 @@ export function AchievementsSection({
               onClick={() => void handleManualRefresh()}
               aria-label="Sync achievements and student count"
               title="Sync live count from achievements-data/achievements.json"
-              className="self-start md:self-end h-10 px-3.5 rounded-xl border border-white/80 bg-white/70 backdrop-blur-md text-navy-primary hover:border-gold hover:bg-navy-primary hover:text-gold-light inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer shrink-0 shadow-sm"
+              className="md:absolute md:right-0 md:bottom-0 h-10 px-3.5 rounded-xl border border-white/80 bg-white/70 backdrop-blur-md text-navy-primary hover:border-gold hover:bg-navy-primary hover:text-gold-light inline-flex items-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer shrink-0 shadow-sm"
             >
               <RefreshCw
                 className={`w-3.5 h-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -143,56 +162,29 @@ export function AchievementsSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className={`rounded-2xl border backdrop-blur-xl p-6 flex flex-col justify-between shadow-[0_12px_32px_rgba(16,35,63,0.07)] ${
-                stat.id === "students-assisted"
-                  ? "bg-navy-primary/90 text-white border-gold/60"
-                  : "bg-white/65 text-navy-primary border-white/80"
-              }`}
+              className="rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 flex flex-col justify-between text-navy-primary shadow-[0_12px_32px_rgba(16,35,63,0.07)] hover:border-gold/70 hover:bg-white/80 transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <GraduationCap
-                    className={`w-5 h-5 ${
-                      stat.id === "students-assisted"
-                        ? "text-gold-light"
-                        : "text-[#9E7424]"
-                    }`}
-                    aria-hidden="true"
-                  />
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-navy-primary/5 border border-navy-primary/15 flex items-center justify-center">
+                    <StatIcon id={stat.id} />
+                  </div>
                   {stat.isPlaceholder && (
-                    <span className="rounded-full border border-gold/40 bg-navy-dark/70 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-gold-light">
+                    <span className="rounded-full border border-gold/40 bg-gold/15 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#9E7424]">
                       Editable Count
                     </span>
                   )}
                 </div>
 
-                <p
-                  className={`font-heading text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                    stat.id === "students-assisted"
-                      ? "text-gold-light"
-                      : "text-navy-primary"
-                  }`}
-                >
+                <p className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight text-[#9E7424]">
                   {stat.value}
                 </p>
-                <h3
-                  className={`mt-1.5 font-heading text-sm font-bold ${
-                    stat.id === "students-assisted"
-                      ? "text-white"
-                      : "text-navy-primary"
-                  }`}
-                >
+                <h3 className="mt-1.5 font-heading text-sm font-bold text-navy-primary">
                   {stat.label}
                 </h3>
               </div>
 
-              <p
-                className={`mt-3 text-xs leading-relaxed ${
-                  stat.id === "students-assisted"
-                    ? "text-slate-300"
-                    : "text-ink-muted"
-                }`}
-              >
+              <p className="mt-3 text-xs leading-relaxed text-ink-muted">
                 {stat.note}
               </p>
             </motion.div>

@@ -6,7 +6,8 @@ import { PROCESS_STEPS } from "@/data/siteContent";
 import type { ProcessStep } from "@/types";
 
 function StepIcon({ name }: { name: ProcessStep["iconName"] }) {
-  const cls = "w-10 h-10 text-navy-primary stroke-[1.8]";
+  const cls =
+    "w-6 h-6 text-navy-primary group-hover:text-gold-light transition-colors duration-300";
   switch (name) {
     case "userCheck":
       return <UserCheck className={cls} aria-hidden="true" />;
@@ -67,8 +68,8 @@ export function HowItWorksSection() {
                 {item.step}
               </span>
 
-              {/* Centered Icon */}
-              <div className="w-14 h-14 rounded-2xl bg-navy-primary/[0.05] border border-navy-primary/10 group-hover:border-gold/50 flex items-center justify-center mb-4 transition-colors">
+              {/* Centered Icon matching standard card icon dimensions */}
+              <div className="w-12 h-12 rounded-xl bg-navy-primary/5 border border-navy-primary/15 group-hover:bg-navy-primary group-hover:border-navy-primary flex items-center justify-center mb-4 transition-colors duration-300">
                 <StepIcon name={item.iconName} />
               </div>
 

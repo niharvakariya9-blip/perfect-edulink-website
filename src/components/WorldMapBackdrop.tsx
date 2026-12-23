@@ -10,7 +10,7 @@ export function WorldMapBackdrop({ fixed = false }: { fixed?: boolean }) {
     >
       {/* Subtle Architectural Grid */}
       <div
-        className="absolute inset-0 opacity-[0.05]"
+        className="absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage:
             "linear-gradient(to right, #10233F 1px, transparent 1px), linear-gradient(to bottom, #10233F 1px, transparent 1px)",
@@ -18,13 +18,13 @@ export function WorldMapBackdrop({ fixed = false }: { fixed?: boolean }) {
         }}
       />
 
-      {/* Detailed Natural Earth World Map Silhouette in Light Navy & Gold */}
+      {/* Detailed Natural Earth World Map Silhouette in Soft Navy & Gold */}
       <svg
         viewBox="0 0 1200 580"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 w-full h-full opacity-95"
+        className="absolute inset-0 w-full h-full opacity-45"
       >
         <defs>
           <radialGradient id="worldGlow" cx="58%" cy="48%" r="60%">
@@ -108,12 +108,12 @@ export function WorldMapBackdrop({ fixed = false }: { fixed?: boolean }) {
         <circle cx="302.9" cy="185.5" r="2.4" fill="#D6AD60" />
       </svg>
 
-      {/* Soft Readability Overlay (light glass wash so World Map shines clearly through) */}
+      {/* Soft Readability Overlay so foreground typography reads effortlessly */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(90deg, rgba(247,249,252,0.45) 0%, rgba(238,243,250,0.22) 55%, rgba(230,237,247,0.12) 100%)",
+            "linear-gradient(90deg, rgba(247,249,252,0.58) 0%, rgba(238,243,250,0.38) 55%, rgba(230,237,247,0.26) 100%)",
         }}
       />
       <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl" />

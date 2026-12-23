@@ -54,10 +54,16 @@ export function LoanServicesSection() {
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between">
+              <div className="mt-6 pt-4 border-t border-slate-200/70 flex items-center justify-between gap-3">
+                <Link
+                  href="/#apply-now"
+                  className="inline-flex items-center justify-center rounded-lg bg-navy-primary hover:bg-navy-dark px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                >
+                  Apply Now
+                </Link>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-primary group-hover:text-[#9E7424] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-primary hover:text-[#9E7424] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md"
                 >
                   <span>Learn More</span>
                   <ArrowRight
@@ -65,9 +71,6 @@ export function LoanServicesSection() {
                     aria-hidden="true"
                   />
                 </Link>
-                <span className="text-[11px] font-medium text-ink-muted">
-                  Consultancy
-                </span>
               </div>
             </motion.article>
           ))}
