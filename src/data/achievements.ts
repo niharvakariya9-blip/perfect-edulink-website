@@ -47,7 +47,7 @@ export const ACHIEVEMENT_STATS: AchievementStat[] = [
   {
     id: "featured-gallery",
     label: "Featured Student Posters",
-    value: "13",
+    value: "19",
     note: "Live count synced from your gallery photos folder",
     isPlaceholder: false,
   },

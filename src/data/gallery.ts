@@ -42,6 +42,30 @@ const KNOWN_GALLERY_META: Record<
     studentName: "Education Loan Milestone",
     destination: "Global Study",
   },
+  "WhatsApp Image 2023-08-03 at 1.44.11 PM.jpeg": {
+    studentName: "Education Loan Milestone",
+    destination: "Global Study",
+  },
+  "WhatsApp Image 2023-08-03 at 1.44.12 PM.jpeg": {
+    studentName: "Education Loan Milestone",
+    destination: "Global Study",
+  },
+  "WhatsApp Image 2023-08-03 at 1.44.12 PM (1).jpeg": {
+    studentName: "Education Loan Milestone",
+    destination: "Global Study",
+  },
+  "WhatsApp Image 2023-08-08 at 11.14.46 AM.jpeg": {
+    studentName: "Education Loan Milestone",
+    destination: "Global Study",
+  },
+  "WhatsApp Image 2023-08-08 at 11.14.46 AM (1).jpeg": {
+    studentName: "Education Loan Milestone",
+    destination: "Global Study",
+  },
+  "WhatsApp Image 2023-08-08 at 11.14.46 AM (2).jpeg": {
+    studentName: "Education Loan Milestone",
+    destination: "Global Study",
+  },
 };
 
 export function createGalleryPhotoEntry(
