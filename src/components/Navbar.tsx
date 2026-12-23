@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { label: "Services", href: "/#services", hasDropdown: true },
   { label: "Achievements", href: "/achievements" },
   { label: "EMI Calculator", href: "/#emi-calculator" },
+  { label: "Career", href: "/career" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -81,7 +82,7 @@ export function Navbar() {
           {/* Center: Navigation Links (Desktop) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-7"
+            className="hidden lg:flex items-center gap-4 xl:gap-6"
           >
             {NAV_LINKS.map((item) => {
               const isActive =
@@ -91,6 +92,8 @@ export function Navbar() {
                   ? pathname === "/about"
                   : item.href === "/achievements"
                   ? pathname === "/achievements"
+                  : item.href === "/career"
+                  ? pathname === "/career"
                   : item.hasDropdown
                   ? pathname.startsWith("/services")
                   : false;

@@ -14,6 +14,7 @@ import {
 import { COMPANY_INFO } from "@/data/company";
 import { withBasePath } from "@/lib/basePath";
 import { AboutAdvisoryIllustration } from "@/components/FinancialIllustrations";
+import { FaqSection } from "@/components/sections/FaqSection";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -341,6 +342,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Frequently Asked Questions */}
+      <FaqSection />
     </div>
   );
 }

@@ -8,7 +8,6 @@ import { EmiCalculatorSection } from "@/components/sections/EmiCalculatorSection
 import { AboutPreviewSection } from "@/components/sections/AboutPreviewSection";
 import { EnquiryFormSection } from "@/components/sections/EnquiryFormSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
-import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
@@ -24,7 +23,6 @@ export default function HomePage() {
       <AboutPreviewSection />
       <EnquiryFormSection />
       <TestimonialsSection />
-      <FaqSection />
       <ContactSection />
     </>
   );

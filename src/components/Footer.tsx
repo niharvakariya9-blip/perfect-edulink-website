@@ -9,9 +9,10 @@ const QUICK_LINKS = [
   { label: "About Us", href: "/about" },
   { label: "All Loan Services", href: "/services" },
   { label: "Achievements", href: "/achievements" },
+  { label: "Career", href: "/career" },
   { label: "EMI Calculator", href: "/#emi-calculator" },
   { label: "Apply Now", href: "/#apply-now" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "FAQ", href: "/about#faq" },
   { label: "Contact Us", href: "/#contact" },
 ];
 

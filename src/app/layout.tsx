@@ -23,7 +23,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   icons: {
-    icon: withBasePath("/logo.jpg"),
+    icon: [
+      { url: withBasePath("/logo.jpg"), type: "image/jpeg" },
+      { url: withBasePath("/favicon.ico"), type: "image/x-icon" },
+    ],
+    shortcut: withBasePath("/logo.jpg"),
     apple: withBasePath("/logo.jpg"),
   },
   title: {
