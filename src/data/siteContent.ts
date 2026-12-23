@@ -77,31 +77,31 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: 1,
-    title: "Share Your Requirements",
-    description:
-      "Submit your basic enquiry details—loan category, approximate amount, and preferred contact method—without sharing sensitive banking credentials.",
-    detail: "Quick initial enquiry",
+    title: "Profile Assessment",
+    description: "Share your education and financial details",
+    detail: "Step 1",
+    iconName: "userCheck",
   },
   {
     step: 2,
-    title: "Discuss Suitable Loan Options",
-    description:
-      "Our consultancy team connects with you to understand your goals, repayment comfort, and general eligibility considerations across relevant categories.",
-    detail: "One-on-one consultation",
+    title: "Lender & Loan Option Guidance",
+    description: "Get the best options from top lenders",
+    detail: "Step 2",
+    iconName: "landmark",
   },
   {
     step: 3,
-    title: "Documentation Assistance",
-    description:
-      "Receive a structured, category-specific document checklist and support in organizing your application file accurately prior to lender submission.",
-    detail: "Organized paperwork",
+    title: "Documentation Support",
+    description: "We help you prepare the right documents",
+    detail: "Step 3",
+    iconName: "fileCheck",
   },
   {
     step: 4,
-    title: "Application Follow-Up",
-    description:
-      "We assist with tracking your application progress and keeping communication clear while the respective lender completes verification and final review.",
-    detail: "Dedicated coordination",
+    title: "Application Follow-up",
+    description: "Stay updated till approval",
+    detail: "Step 4",
+    iconName: "handshake",
   },
 ];
 

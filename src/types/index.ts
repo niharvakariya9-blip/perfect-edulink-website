@@ -39,6 +39,7 @@ export interface ProcessStep {
   title: string;
   description: string;
   detail: string;
+  iconName: "userCheck" | "landmark" | "fileCheck" | "handshake";
 }
 
 export interface TestimonialItem {
