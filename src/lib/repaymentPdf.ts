@@ -10,6 +10,7 @@ interface RepaymentPdfInput {
   tenureMonths: number;
   moratoriumMonths: number;
   moratoriumMode: MoratoriumMode;
+  moratoriumMonthlyPaymentInput?: number;
   result: EmiCalculationResult;
 }
 
@@ -27,6 +28,7 @@ export async function downloadRepaymentSchedulePdf({
   tenureMonths,
   moratoriumMonths,
   moratoriumMode,
+  moratoriumMonthlyPaymentInput,
   result,
 }: RepaymentPdfInput): Promise<void> {
   if (!result.isValid) return;
@@ -36,7 +38,8 @@ export async function downloadRepaymentSchedulePdf({
     annualRatePercent,
     tenureMonths,
     moratoriumMonths,
-    moratoriumMode
+    moratoriumMode,
+    moratoriumMonthlyPaymentInput ?? result.moratoriumMonthlyPayment
   );
   if (schedule.length === 0) return;
 
@@ -84,10 +87,20 @@ export async function downloadRepaymentSchedulePdf({
   );
 
   // Loan Summary Card
+  const summaryBoxHeight = morRounded > 0 ? 41 : 34;
   doc.setFillColor(247, 249, 252);
   doc.setDrawColor(214, 173, 96);
   doc.setLineWidth(0.35);
-  doc.roundedRect(14, 36, pageWidth - 28, 34, 2.5, 2.5, "FD");
+  doc.roundedRect(14, 36, pageWidth - 28, summaryBoxHeight, 2.5, 2.5, "FD");
+
+  const moratoriumLabel =
+    morRounded === 0
+      ? "None (0 Months)"
+      : moratoriumMode === "capitalize"
+      ? `${morRounded} Mos (Add to Principal)`
+      : moratoriumMode === "pay_monthly"
+      ? `${morRounded} Mos (Pay Full Interest)`
+      : `${morRounded} Mos (Pay Partial Interest)`;
 
   const summaryRows: Array<[string, string, string, string]> = [
     [
@@ -108,19 +121,17 @@ export async function downloadRepaymentSchedulePdf({
       "Total Repayment:",
       formatPdfINR(result.totalPayment),
     ],
-    [
-      "Moratorium Period:",
-      morRounded > 0
-        ? `${morRounded} Mos (${
-            moratoriumMode === "capitalize"
-              ? "Add to Principal"
-              : "Pay Interest Monthly"
-          })`
-        : "None (0 Months)",
-      "Email:",
-      "loans@perfectedulinkpvtltd.com",
-    ],
+    ["Moratorium Period:", moratoriumLabel, "Email:", "loans@perfectedulinkpvtltd.com"],
   ];
+
+  if (morRounded > 0) {
+    summaryRows.push([
+      "Moratorium Pay/Mo:",
+      formatPdfINR(result.moratoriumMonthlyPayment),
+      "Added to Principal:",
+      formatPdfINR(result.moratoriumCapitalizedInterest),
+    ]);
+  }
 
   let yPos = 43.5;
   summaryRows.forEach(([k1, v1, k2, v2]) => {
@@ -139,7 +150,7 @@ export async function downloadRepaymentSchedulePdf({
 
   // Month-by-Month Schedule Table
   autoTable(doc, {
-    startY: 75,
+    startY: morRounded > 0 ? 82 : 75,
     head: [
       [
         "Month",

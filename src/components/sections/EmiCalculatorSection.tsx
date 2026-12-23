@@ -43,12 +43,14 @@ export function EmiCalculatorSection({
   const [moratoriumInput, setMoratoriumInput] = useState<string>("0");
   const [moratoriumMode, setMoratoriumMode] =
     useState<MoratoriumMode>("capitalize");
+  const [partialPayInput, setPartialPayInput] = useState<string>("0");
   const [downloadingPdf, setDownloadingPdf] = useState(false);
 
   const parsedAmount = Number(amountInput);
   const parsedRate = Number(rateInput);
   const parsedTenure = Number(tenureInput);
   const parsedMoratorium = Number(moratoriumInput);
+  const parsedPartialPay = Number(partialPayInput);
 
   const tenureMonths =
     tenureUnit === "years" ? parsedTenure * 12 : parsedTenure;
@@ -77,18 +79,36 @@ export function EmiCalculatorSection({
     parsedMoratorium >= MIN_MORATORIUM &&
     parsedMoratorium <= MAX_MORATORIUM;
 
-  const allValid = amountValid && rateValid && tenureValid && moratoriumValid;
+  const maxMoratoriumMonthlyInterest =
+    amountValid && rateValid ? (parsedAmount * (parsedRate / 12)) / 100 : 0;
+
+  const maxPartialRounded = Math.round(maxMoratoriumMonthlyInterest);
+
+  const partialPayValid =
+    moratoriumMode !== "partial" ||
+    (partialPayInput.trim() !== "" &&
+      Number.isFinite(parsedPartialPay) &&
+      parsedPartialPay >= 0 &&
+      parsedPartialPay <= Math.ceil(maxMoratoriumMonthlyInterest));
+
+  const allValid =
+    amountValid &&
+    rateValid &&
+    tenureValid &&
+    moratoriumValid &&
+    partialPayValid;
 
   const result = useMemo(() => {
     if (!allValid) {
-      return calculateReducingBalanceEmi(0, 0, 0, 0, moratoriumMode);
+      return calculateReducingBalanceEmi(0, 0, 0, 0, moratoriumMode, 0);
     }
     return calculateReducingBalanceEmi(
       parsedAmount,
       parsedRate,
       tenureMonths,
       parsedMoratorium,
-      moratoriumMode
+      moratoriumMode,
+      moratoriumMode === "partial" ? parsedPartialPay : 0
     );
   }, [
     allValid,
@@ -97,6 +117,7 @@ export function EmiCalculatorSection({
     tenureMonths,
     parsedMoratorium,
     moratoriumMode,
+    parsedPartialPay,
   ]);
 
   const radius = 72;
@@ -119,6 +140,23 @@ export function EmiCalculatorSection({
     setTenureUnit(nextUnit);
   };
 
+  const handleMoratoriumModeChange = (nextMode: MoratoriumMode) => {
+    setMoratoriumMode(nextMode);
+    if (nextMode === "partial") {
+      const current = Number(partialPayInput);
+      if (
+        partialPayInput.trim() === "" ||
+        !Number.isFinite(current) ||
+        current <= 0 ||
+        current > Math.ceil(maxMoratoriumMonthlyInterest)
+      ) {
+        setPartialPayInput(
+          String(Math.round(maxMoratoriumMonthlyInterest * 0.5))
+        );
+      }
+    }
+  };
+
   const handleDownloadSchedulePdf = async () => {
     if (!result.isValid || downloadingPdf) return;
     setDownloadingPdf(true);
@@ -129,6 +167,8 @@ export function EmiCalculatorSection({
         tenureMonths,
         moratoriumMonths: parsedMoratorium,
         moratoriumMode,
+        moratoriumMonthlyPaymentInput:
+          moratoriumMode === "partial" ? parsedPartialPay : 0,
         result,
       });
     } finally {
@@ -143,6 +183,7 @@ export function EmiCalculatorSection({
     setTenureInput(String(initialTenureYears));
     setMoratoriumInput("0");
     setMoratoriumMode("capitalize");
+    setPartialPayInput("0");
   };
 
   const sliderAmount = Number.isFinite(parsedAmount)
@@ -173,6 +214,14 @@ export function EmiCalculatorSection({
   const moratoriumPercent =
     ((sliderMoratorium - MIN_MORATORIUM) / (MAX_MORATORIUM - MIN_MORATORIUM)) *
     100;
+  const sliderPartialMax = Math.max(1, maxPartialRounded);
+  const sliderPartialValue = Number.isFinite(parsedPartialPay)
+    ? Math.min(sliderPartialMax, Math.max(0, parsedPartialPay))
+    : 0;
+  const partialPayPercent =
+    maxPartialRounded > 0
+      ? (sliderPartialValue / sliderPartialMax) * 100
+      : 0;
 
   const activeMoratorium = moratoriumValid && parsedMoratorium > 0;
 
@@ -515,61 +564,198 @@ export function EmiCalculatorSection({
                   <span>48 Mos</span>
                 </div>
 
-                {/* Moratorium Interest Handling Toggle */}
-                {activeMoratorium && (
-                  <div className="rounded-2xl bg-white/70 border border-slate-200 p-3.5 space-y-2">
+                {/* Moratorium Interest Payment Options (Always visible below Moratorium Period) */}
+                <div className="rounded-2xl bg-white/75 border border-slate-200 p-3.5 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-semibold text-navy-primary">
-                      Interest During Moratorium
+                      Interest Payment During Moratorium
                     </p>
-                    <div
-                      className="grid grid-cols-1 sm:grid-cols-2 gap-2"
-                      role="group"
-                      aria-label="Moratorium interest treatment"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setMoratoriumMode("capitalize")}
-                        className={`rounded-xl px-3 py-2 text-xs font-semibold text-left border transition-colors cursor-pointer ${
-                          moratoriumMode === "capitalize"
-                            ? "bg-navy-primary text-white border-navy-primary"
-                            : "bg-white/80 text-navy-primary border-slate-200 hover:border-gold"
-                        }`}
-                      >
-                        <span className="block">Add to Principal</span>
-                        <span
-                          className={`text-[10px] font-normal ${
-                            moratoriumMode === "capitalize"
-                              ? "text-gold-light"
-                              : "text-ink-muted"
-                          }`}
-                        >
-                          No payment during moratorium
-                        </span>
-                      </button>
+                    {maxPartialRounded > 0 && (
+                      <span className="text-[11px] font-medium text-ink-muted">
+                        Full monthly interest: {formatINR(maxPartialRounded)}/mo
+                      </span>
+                    )}
+                  </div>
 
-                      <button
-                        type="button"
-                        onClick={() => setMoratoriumMode("pay_monthly")}
-                        className={`rounded-xl px-3 py-2 text-xs font-semibold text-left border transition-colors cursor-pointer ${
-                          moratoriumMode === "pay_monthly"
-                            ? "bg-navy-primary text-white border-navy-primary"
-                            : "bg-white/80 text-navy-primary border-slate-200 hover:border-gold"
+                  <div
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-2"
+                    role="group"
+                    aria-label="Moratorium interest treatment"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleMoratoriumModeChange("capitalize")}
+                      className={`rounded-xl px-3 py-2 text-xs font-semibold text-left border transition-colors cursor-pointer ${
+                        moratoriumMode === "capitalize"
+                          ? "bg-navy-primary text-white border-navy-primary"
+                          : "bg-white/80 text-navy-primary border-slate-200 hover:border-gold"
+                      }`}
+                    >
+                      <span className="block">Add to Principal</span>
+                      <span
+                        className={`text-[10px] font-normal ${
+                          moratoriumMode === "capitalize"
+                            ? "text-gold-light"
+                            : "text-ink-muted"
                         }`}
                       >
-                        <span className="block">Pay Interest Monthly</span>
-                        <span
-                          className={`text-[10px] font-normal ${
-                            moratoriumMode === "pay_monthly"
-                              ? "text-gold-light"
-                              : "text-ink-muted"
-                          }`}
+                        Pay ₹0 during moratorium
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleMoratoriumModeChange("pay_monthly")}
+                      className={`rounded-xl px-3 py-2 text-xs font-semibold text-left border transition-colors cursor-pointer ${
+                        moratoriumMode === "pay_monthly"
+                          ? "bg-navy-primary text-white border-navy-primary"
+                          : "bg-white/80 text-navy-primary border-slate-200 hover:border-gold"
+                      }`}
+                    >
+                      <span className="block">Pay Full Interest</span>
+                      <span
+                        className={`text-[10px] font-normal ${
+                          moratoriumMode === "pay_monthly"
+                            ? "text-gold-light"
+                            : "text-ink-muted"
+                        }`}
+                      >
+                        Keep principal unchanged
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleMoratoriumModeChange("partial")}
+                      className={`rounded-xl px-3 py-2 text-xs font-semibold text-left border transition-colors cursor-pointer ${
+                        moratoriumMode === "partial"
+                          ? "bg-navy-primary text-white border-navy-primary"
+                          : "bg-white/80 text-navy-primary border-slate-200 hover:border-gold"
+                      }`}
+                    >
+                      <span className="block">Pay Partial Interest</span>
+                      <span
+                        className={`text-[10px] font-normal ${
+                          moratoriumMode === "partial"
+                            ? "text-gold-light"
+                            : "text-ink-muted"
+                        }`}
+                      >
+                        Custom ₹/mo payment
+                      </span>
+                    </button>
+                  </div>
+
+                  {moratoriumMode === "partial" && (
+                    <div className="rounded-xl bg-surface-bg/90 border border-slate-200/90 p-3 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label
+                          htmlFor="emi-moratorium-partial"
+                          className="text-xs font-semibold text-navy-primary"
                         >
-                          Keep principal unchanged
+                          Monthly Interest Payment (₹)
+                        </label>
+                        <div className="flex items-center rounded-lg border border-slate-300 bg-white px-2.5 py-1 focus-within:border-navy-primary focus-within:ring-2 focus-within:ring-navy-primary/15">
+                          <span className="text-xs font-semibold text-ink-muted mr-1">
+                            ₹
+                          </span>
+                          <input
+                            id="emi-moratorium-partial"
+                            type="number"
+                            min={0}
+                            max={maxPartialRounded}
+                            step={500}
+                            value={partialPayInput}
+                            onChange={(e) => setPartialPayInput(e.target.value)}
+                            className="w-24 bg-transparent text-right font-heading text-xs sm:text-sm font-bold text-navy-primary focus:outline-none"
+                          />
+                          <span className="text-[11px] font-medium text-ink-muted ml-1">
+                            /mo
+                          </span>
+                        </div>
+                      </div>
+
+                      <input
+                        type="range"
+                        aria-label="Partial Monthly Moratorium Interest Slider"
+                        min={0}
+                        max={sliderPartialMax}
+                        step={Math.max(100, Math.round(sliderPartialMax / 50))}
+                        disabled={maxPartialRounded <= 0}
+                        value={sliderPartialValue}
+                        onChange={(e) => setPartialPayInput(e.target.value)}
+                        className="emi-slider w-full"
+                        style={{
+                          background: `linear-gradient(to right, #D6AD60 0%, #D6AD60 ${partialPayPercent}%, #CBD5E1 ${partialPayPercent}%, #CBD5E1 100%)`,
+                        }}
+                      />
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted">
+                        <div className="flex flex-wrap gap-1.5">
+                          {[25, 50, 75].map((pct) => {
+                            const presetVal = Math.round(
+                              (maxMoratoriumMonthlyInterest * pct) / 100
+                            );
+                            const isActive =
+                              Math.abs(parsedPartialPay - presetVal) <= 5;
+                            return (
+                              <button
+                                key={pct}
+                                type="button"
+                                disabled={maxPartialRounded <= 0}
+                                onClick={() =>
+                                  setPartialPayInput(String(presetVal))
+                                }
+                                className={`rounded-md px-2 py-0.5 font-medium transition-colors cursor-pointer disabled:opacity-50 ${
+                                  isActive
+                                    ? "bg-navy-primary text-gold-light font-semibold"
+                                    : "bg-white text-ink-muted border border-slate-200 hover:text-navy-primary"
+                                }`}
+                              >
+                                {pct}%
+                              </button>
+                            );
+                          })}
+                        </div>
+                        <span>
+                          Added to principal:{" "}
+                          <strong className="text-navy-primary">
+                            {formatINR(
+                              Math.max(
+                                0,
+                                maxMoratoriumMonthlyInterest - sliderPartialValue
+                              )
+                            )}
+                            /mo
+                          </strong>
                         </span>
+                      </div>
+
+                      {!partialPayValid && (
+                        <p className="text-xs font-medium text-red-600" role="alert">
+                          Enter a monthly interest payment between ₹0 and{" "}
+                          {formatINR(Math.ceil(maxMoratoriumMonthlyInterest))}.
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {!activeMoratorium && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-muted pt-0.5">
+                      <span>
+                        Moratorium is currently 0 months. Set 6m–48m above to
+                        include moratorium payments in EMI &amp; PDF schedule.
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setMoratoriumInput("12")}
+                        className="rounded-md bg-navy-primary/10 px-2 py-0.5 font-semibold text-navy-primary hover:bg-navy-primary hover:text-white transition-colors cursor-pointer"
+                      >
+                        Apply 12m
                       </button>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
 
                 {!moratoriumValid && (
                   <p className="text-xs font-medium text-red-600" role="alert">
@@ -624,14 +810,20 @@ export function EmiCalculatorSection({
                     </div>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-slate-300">
-                        {moratoriumMode === "capitalize"
-                          ? "Adjusted Principal on EMI Start"
-                          : "Monthly Interest During Moratorium"}
+                        Interest Paid During Moratorium
                       </span>
                       <span className="font-semibold text-white">
-                        {moratoriumMode === "capitalize"
-                          ? formatINR(result.adjustedPrincipal)
-                          : `${formatINR(result.moratoriumMonthlyInterest)}/mo`}
+                        {result.moratoriumMonthlyPayment > 0
+                          ? `${formatINR(result.moratoriumMonthlyPayment)}/mo`
+                          : "₹0/mo"}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-300">
+                        Adjusted Principal on EMI Start
+                      </span>
+                      <span className="font-semibold text-white">
+                        {formatINR(result.adjustedPrincipal)}
                       </span>
                     </div>
                   </div>
