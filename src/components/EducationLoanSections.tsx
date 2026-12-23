@@ -109,7 +109,8 @@ type DestinationKey =
   | "netherlands"
   | "finland"
   | "dubai"
-  | "czech_republic";
+  | "czech_republic"
+  | "france";
 
 function CountryFlag({ country }: { country: DestinationKey }) {
   switch (country) {
@@ -261,6 +262,14 @@ function CountryFlag({ country }: { country: DestinationKey }) {
           <polygon points="0,0 30,18 0,36" fill="#11457E" />
         </svg>
       );
+    case "france":
+      return (
+        <svg viewBox="0 0 60 36" className="w-full h-full" aria-hidden="true">
+          <rect width="20" height="36" fill="#0055A4" />
+          <rect x="20" width="20" height="36" fill="#FFFFFF" />
+          <rect x="40" width="20" height="36" fill="#EF4135" />
+        </svg>
+      );
   }
 }
 
@@ -377,19 +386,16 @@ function DestinationLandmark({ country }: { country: DestinationKey }) {
             </linearGradient>
           </defs>
           <rect width="220" height="170" fill="url(#skyEu)" />
-          <ellipse cx="165" cy="46" rx="30" ry="10" fill="#FFFFFF" fillOpacity="0.6" />
-          {/* Trees at base */}
-          <ellipse cx="38" cy="138" rx="34" ry="18" fill="#5D8768" />
-          <ellipse cx="182" cy="138" rx="34" ry="18" fill="#5D8768" />
-          {/* Eiffel Tower */}
-          <path
-            d="M110 20 L114 58 L128 112 L152 148 H132 Q110 124 88 148 H68 L92 112 L106 58 Z"
-            fill="#6C584C"
-          />
-          <rect x="92" y="106" width="36" height="6" fill="#4A3B32" />
-          <rect x="100" y="64" width="20" height="5" fill="#4A3B32" />
-          <line x1="110" y1="12" x2="110" y2="24" stroke="#4A3B32" strokeWidth="2.5" />
-          <rect x="0" y="146" width="220" height="24" fill="#476B53" fillOpacity="0.82" />
+          <ellipse cx="165" cy="42" rx="30" ry="10" fill="#FFFFFF" fillOpacity="0.65" />
+          {/* Classical European Arena / Colosseum Arches */}
+          <path d="M26 144 V82 Q110 70 194 82 V144 Z" fill="#D9C5A3" stroke="#9E8866" strokeWidth="1" />
+          {[38, 66, 94, 122, 150, 174].map((x) => (
+            <path key={`top-${x}`} d={`M${x} 106 V92 Q${x + 7} 86 ${x + 14} 92 V106 Z`} fill="#7A6B57" />
+          ))}
+          {[38, 66, 94, 122, 150, 174].map((x) => (
+            <path key={`bot-${x}`} d={`M${x} 138 V120 Q${x + 7} 114 ${x + 14} 120 V138 Z`} fill="#5C4F3E" />
+          ))}
+          <rect x="0" y="144" width="220" height="26" fill="#476B53" fillOpacity="0.78" />
         </svg>
       );
     case "india":
@@ -570,6 +576,30 @@ function DestinationLandmark({ country }: { country: DestinationKey }) {
           <rect x="0" y="144" width="220" height="26" fill="#2A628F" fillOpacity="0.82" />
         </svg>
       );
+    case "france":
+      return (
+        <svg viewBox="0 0 220 170" className="w-full h-full object-cover" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyFr" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#B8D5F2" />
+              <stop offset="100%" stopColor="#F5EFEB" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="170" fill="url(#skyFr)" />
+          <ellipse cx="48" cy="40" rx="26" ry="9" fill="#FFFFFF" fillOpacity="0.6" />
+          <ellipse cx="38" cy="138" rx="34" ry="18" fill="#5D8768" />
+          <ellipse cx="182" cy="138" rx="34" ry="18" fill="#5D8768" />
+          {/* Eiffel Tower */}
+          <path
+            d="M110 20 L114 58 L128 112 L152 148 H132 Q110 124 88 148 H68 L92 112 L106 58 Z"
+            fill="#6C584C"
+          />
+          <rect x="92" y="106" width="36" height="6" fill="#4A3B32" />
+          <rect x="100" y="64" width="20" height="5" fill="#4A3B32" />
+          <line x1="110" y1="12" x2="110" y2="24" stroke="#4A3B32" strokeWidth="2.5" />
+          <rect x="0" y="146" width="220" height="24" fill="#476B53" fillOpacity="0.82" />
+        </svg>
+      );
   }
 }
 
@@ -646,6 +676,7 @@ const DESTINATIONS: Array<{
   { name: "Finland", key: "finland" },
   { name: "Dubai", key: "dubai" },
   { name: "Czech Republic", key: "czech_republic" },
+  { name: "France", key: "france" },
 ];
 
 export function EducationLoanSections() {

@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Lock,
   Mail,
+  MessageSquare,
   Send,
   Copy,
   Check,
@@ -21,6 +22,13 @@ import {
   sendEnquiryDirectToEmail,
   type EmailDeliveryResult,
 } from "@/lib/emailDelivery";
+import {
+  TARGET_SMS_DIGITS,
+  TARGET_SMS_DISPLAY,
+  buildSmsHref,
+  sendEnquiryDirectToSms,
+  type SmsDeliveryResult,
+} from "@/lib/smsDelivery";
 import type { EnquiryFormData } from "@/types";
 
 const LOAN_TYPE_OPTIONS = [
@@ -269,6 +277,7 @@ export function EnquiryFormSection({
   const [submitting, setSubmitting] = useState(false);
   const [deliveryResult, setDeliveryResult] =
     useState<EmailDeliveryResult | null>(null);
+  const [smsResult, setSmsResult] = useState<SmsDeliveryResult | null>(null);
   const [submittedData, setSubmittedData] = useState<EnquiryFormData | null>(
     null
   );
@@ -336,16 +345,24 @@ export function EnquiryFormSection({
     setErrors({});
     setSubmitting(true);
     try {
-      const outcome = await sendEnquiryDirectToEmail({
-        source: "enquiry",
-        subject: `New ${resolvedData.loanType} Enquiry — ${resolvedData.fullName.trim()}`,
-        senderName: resolvedData.fullName.trim(),
-        senderEmail: resolvedData.email.trim(),
-        replyTo: resolvedData.email.trim(),
-        summaryText: buildEnquirySummary(resolvedData),
-        fields: buildEmailFields(resolvedData),
-      });
-      setDeliveryResult(outcome);
+      const summaryText = buildEnquirySummary(resolvedData);
+      const [emailOutcome, smsOutcome] = await Promise.all([
+        sendEnquiryDirectToEmail({
+          source: "enquiry",
+          subject: `New ${resolvedData.loanType} Enquiry — ${resolvedData.fullName.trim()}`,
+          senderName: resolvedData.fullName.trim(),
+          senderEmail: resolvedData.email.trim(),
+          replyTo: resolvedData.email.trim(),
+          summaryText,
+          fields: buildEmailFields(resolvedData),
+        }),
+        sendEnquiryDirectToSms({
+          source: "enquiry",
+          summaryText,
+        }),
+      ]);
+      setDeliveryResult(emailOutcome);
+      setSmsResult(smsOutcome);
       setSubmittedData(resolvedData);
     } finally {
       setSubmitting(false);
@@ -368,6 +385,7 @@ export function EnquiryFormSection({
     setCustomCity("");
     setErrors({});
     setDeliveryResult(null);
+    setSmsResult(null);
     setSubmittedData(null);
     setCopied(false);
   };
@@ -424,12 +442,14 @@ export function EnquiryFormSection({
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-slate-200/80 pb-6">
                 <div
                   className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${
-                    deliveryResult?.status === "sent"
+                    deliveryResult?.status === "sent" ||
+                    smsResult?.status === "sent"
                       ? "bg-emerald-50 border-emerald-200"
                       : "bg-amber-50 border-amber-200"
                   }`}
                 >
-                  {deliveryResult?.status === "sent" ? (
+                  {deliveryResult?.status === "sent" ||
+                  smsResult?.status === "sent" ? (
                     <CheckCircle2
                       className="w-6 h-6 text-emerald-600"
                       aria-hidden="true"
@@ -443,60 +463,77 @@ export function EnquiryFormSection({
                 </div>
                 <div>
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy-primary">
-                    {deliveryResult?.status === "sent"
-                      ? "Enquiry Submitted Successfully"
+                    {deliveryResult?.status === "sent" &&
+                    smsResult?.status === "sent"
+                      ? "Enquiry Sent via Email & SMS"
+                      : deliveryResult?.status === "sent"
+                      ? "Enquiry Sent to Email"
+                      : smsResult?.status === "sent"
+                      ? `Enquiry Sent via SMS (${TARGET_SMS_DISPLAY})`
                       : deliveryResult?.status === "activation_pending"
                       ? "One-Time Email Activation Required"
-                      : "Direct Email Delivery Pending"}
+                      : "Direct Email / SMS Delivery Pending Setup"}
                   </h3>
-                  <p className="text-sm text-ink-muted mt-1">
-                    {deliveryResult?.status === "sent" ? (
-                      <>
-                        Thank you, {submittedData.fullName}. Your enquiry details
-                        have been sent directly to{" "}
-                        <strong className="text-navy-primary">
-                          {TARGET_ENQUIRY_EMAIL}
-                        </strong>
-                        . Our consultancy desk will reach out shortly.
-                      </>
-                    ) : deliveryResult?.status === "activation_pending" ? (
-                      <>
-                        Your submission reached the email relay for{" "}
-                        <strong className="text-navy-primary">
-                          {TARGET_ENQUIRY_EMAIL}
-                        </strong>
-                        . Please check{" "}
-                        <strong className="text-navy-primary">
-                          {TARGET_ENQUIRY_EMAIL}
-                        </strong>{" "}
-                        once and click the FormSubmit activation link so all
-                        future submissions deliver straight to the inbox.
-                      </>
-                    ) : (
-                      <>
-                        {deliveryResult?.errorMessage ||
-                          `Unable to complete automated delivery to ${TARGET_ENQUIRY_EMAIL} right now.`}{" "}
-                        You can send directly using the email button below.
-                      </>
-                    )}
-                  </p>
+                  <div className="text-sm text-ink-muted mt-1 space-y-1">
+                    <p>
+                      <strong className="text-navy-primary">
+                        Email ({TARGET_ENQUIRY_EMAIL}):
+                      </strong>{" "}
+                      {deliveryResult?.status === "sent"
+                        ? "Sent automatically."
+                        : deliveryResult?.status === "activation_pending"
+                        ? "Open inbox once to click the FormSubmit activation link."
+                        : deliveryResult?.errorMessage ||
+                          "SMTP / Resend / Web3Forms key required for automatic inbox delivery."}
+                    </p>
+                    <p>
+                      <strong className="text-navy-primary">
+                        SMS ({TARGET_SMS_DISPLAY}):
+                      </strong>{" "}
+                      {smsResult?.status === "sent"
+                        ? "Text message delivered automatically."
+                        : smsResult?.errorMessage ||
+                          "SMS Gateway API key (Fast2SMS / MSG91 / Twilio) required for automatic SMS."}
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* Fallback Mailto Button only if automated email did not finish */}
-              {deliveryResult?.status !== "sent" && (
+              {/* Fallback Email & SMS Buttons when automated API keys are not active */}
+              {(deliveryResult?.status !== "sent" ||
+                smsResult?.status !== "sent") && (
                 <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={buildMailtoUrl(
-                      TARGET_ENQUIRY_EMAIL,
-                      `New ${submittedData.loanType} Enquiry — ${submittedData.fullName}`,
-                      buildEnquirySummary(submittedData)
-                    )}
-                    className="inline-flex items-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark text-white px-5 py-3 text-sm font-semibold shadow-sm transition-colors"
-                  >
-                    <Mail className="w-4 h-4 text-gold-light" aria-hidden="true" />
-                    <span>Send via Email App ({TARGET_ENQUIRY_EMAIL})</span>
-                  </a>
+                  {deliveryResult?.status !== "sent" && (
+                    <a
+                      href={buildMailtoUrl(
+                        TARGET_ENQUIRY_EMAIL,
+                        `New ${submittedData.loanType} Enquiry — ${submittedData.fullName}`,
+                        buildEnquirySummary(submittedData)
+                      )}
+                      className="inline-flex items-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark text-white px-5 py-3 text-sm font-semibold shadow-sm transition-colors"
+                    >
+                      <Mail
+                        className="w-4 h-4 text-gold-light"
+                        aria-hidden="true"
+                      />
+                      <span>Send via Email App ({TARGET_ENQUIRY_EMAIL})</span>
+                    </a>
+                  )}
+                  {smsResult?.status !== "sent" && (
+                    <a
+                      href={buildSmsHref(
+                        TARGET_SMS_DIGITS,
+                        buildEnquirySummary(submittedData)
+                      )}
+                      className="inline-flex items-center gap-2 rounded-xl border border-navy-primary/25 bg-white/85 hover:bg-white text-navy-primary px-5 py-3 text-sm font-semibold shadow-sm transition-colors"
+                    >
+                      <MessageSquare
+                        className="w-4 h-4 text-[#9E7424]"
+                        aria-hidden="true"
+                      />
+                      <span>Send SMS Fallback ({TARGET_SMS_DISPLAY})</span>
+                    </a>
+                  )}
                 </div>
               )}
 
