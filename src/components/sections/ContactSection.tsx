@@ -15,10 +15,11 @@ import {
 import { COMPANY_INFO } from "@/data/company";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
-  buildWhatsAppWebUrl,
-  sendEnquiryDirectToWhatsApp,
-  type WhatsAppDeliveryResult,
-} from "@/lib/whatsappDelivery";
+  TARGET_ENQUIRY_EMAIL,
+  buildMailtoUrl,
+  sendEnquiryDirectToEmail,
+  type EmailDeliveryResult,
+} from "@/lib/emailDelivery";
 
 interface ContactFormState {
   name: string;
@@ -41,24 +42,21 @@ export function ContactSection() {
   const [errors, setErrors] = useState<Partial<ContactFormState>>({});
   const [submitting, setSubmitting] = useState(false);
   const [deliveryResult, setDeliveryResult] =
-    useState<WhatsAppDeliveryResult | null>(null);
+    useState<EmailDeliveryResult | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const buildContactSummaryText = (state: ContactFormState) =>
     [
-      "*PERFECT EDULINK PVT. LTD. — CONTACT MESSAGE*",
+      "PERFECT EDULINK PVT. LTD. — CONTACT MESSAGE",
       "",
-      `*Name:* ${state.name.trim()}`,
-      `*Email:* ${state.email.trim()}`,
-      state.phone.trim() ? `*Phone:* ${state.phone.trim()}` : "",
-      `*Subject:* ${state.subject.trim()}`,
-      `*Message:* ${state.message.trim()}`,
+      `Name: ${state.name.trim()}`,
+      `Email: ${state.email.trim()}`,
+      state.phone.trim() ? `Phone: ${state.phone.trim()}` : "",
+      `Subject: ${state.subject.trim()}`,
+      `Message: ${state.message.trim()}`,
     ]
       .filter(Boolean)
       .join("\n");
-
-  const buildContactWhatsAppUrl = (digits: string, state: ContactFormState) =>
-    buildWhatsAppWebUrl(digits, buildContactSummaryText(state));
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -82,11 +80,20 @@ export function ContactSection() {
     setErrors({});
     setSubmitting(true);
     try {
-      const outcome = await sendEnquiryDirectToWhatsApp({
+      const outcome = await sendEnquiryDirectToEmail({
         source: "contact",
+        subject: `Contact Message: ${form.subject.trim()} — ${form.name.trim()}`,
+        senderName: form.name.trim(),
+        senderEmail: form.email.trim(),
+        replyTo: form.email.trim(),
         summaryText: buildContactSummaryText(form),
-        customerName: form.name.trim(),
-        customerPhone: form.phone.trim() || undefined,
+        fields: {
+          Name: form.name.trim(),
+          Email: form.email.trim(),
+          Phone: form.phone.trim() || "Not provided",
+          Subject: form.subject.trim(),
+          Message: form.message.trim(),
+        },
       });
       setDeliveryResult(outcome);
       setSubmitted(true);
@@ -359,45 +366,54 @@ export function ContactSection() {
                   )}
                   <h4 className="font-heading text-lg font-bold text-navy-primary">
                     {deliveryResult?.status === "sent"
-                      ? "Message Sent Directly to WhatsApp"
-                      : "Direct Auto-Send Not Configured Yet"}
+                      ? "Message Submitted Successfully"
+                      : deliveryResult?.status === "activation_pending"
+                      ? "One-Time Email Activation Required"
+                      : "Direct Email Delivery Pending"}
                   </h4>
                 </div>
                 <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
                   {deliveryResult?.status === "sent" ? (
                     <>
-                      Your message has been delivered automatically to Surat
-                      Head Office ({COMPANY_INFO.branches[0].phoneDisplay})
-                      {deliveryResult.messageId
-                        ? ` (Ref: ${deliveryResult.messageId})`
-                        : ""}
+                      Your message has been sent directly to{" "}
+                      <strong className="text-navy-primary">
+                        {TARGET_ENQUIRY_EMAIL}
+                      </strong>
                       .
+                    </>
+                  ) : deliveryResult?.status === "activation_pending" ? (
+                    <>
+                      Your message reached the email relay for{" "}
+                      <strong className="text-navy-primary">
+                        {TARGET_ENQUIRY_EMAIL}
+                      </strong>
+                      . Open{" "}
+                      <strong className="text-navy-primary">
+                        {TARGET_ENQUIRY_EMAIL}
+                      </strong>{" "}
+                      once and click FormSubmit&apos;s activation link to
+                      enable automatic inbox delivery.
                     </>
                   ) : (
                     <>
                       {deliveryResult?.errorMessage ||
-                        "WhatsApp Cloud API / Twilio server credentials are not active on this host yet."}{" "}
-                      Use the button below to send manually via WhatsApp (
-                      {COMPANY_INFO.branches[0].phoneDisplay}).
+                        `Unable to complete automated delivery to ${TARGET_ENQUIRY_EMAIL} right now.`}{" "}
+                      Use the email button below to send directly.
                     </>
                   )}
                 </p>
                 {deliveryResult?.status !== "sent" && (
                   <div className="flex flex-wrap gap-2.5">
                     <a
-                      href={buildContactWhatsAppUrl(
-                        COMPANY_INFO.branches[0].whatsappDigits,
-                        form
+                      href={buildMailtoUrl(
+                        TARGET_ENQUIRY_EMAIL,
+                        `Contact Message: ${form.subject} — ${form.name}`,
+                        buildContactSummaryText(form)
                       )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-700 transition-colors"
+                      className="inline-flex items-center gap-2 rounded-xl bg-navy-primary px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-navy-dark transition-colors"
                     >
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      <span>
-                        Open WhatsApp Fallback (
-                        {COMPANY_INFO.branches[0].phoneDisplay})
-                      </span>
+                      <Mail className="w-4 h-4 text-gold-light" aria-hidden="true" />
+                      <span>Send via Email App ({TARGET_ENQUIRY_EMAIL})</span>
                     </a>
                   </div>
                 )}
@@ -541,14 +557,10 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark disabled:opacity-60 disabled:cursor-not-allowed px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(16,35,63,0.16)] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark disabled:opacity-60 disabled:cursor-not-allowed px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_rgba(16,35,63,0.16)] transition-colors cursor-pointer"
                 >
                   <Send className="w-4 h-4 text-gold-light" aria-hidden="true" />
-                  <span>
-                    {submitting
-                      ? "Sending to WhatsApp..."
-                      : "Send Message on WhatsApp"}
-                  </span>
+                  <span>{submitting ? "Submitting..." : "Submit"}</span>
                 </button>
               </form>
             )}

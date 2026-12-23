@@ -6,7 +6,8 @@ import {
   AlertCircle,
   CheckCircle2,
   Lock,
-  MessageCircle,
+  Mail,
+  Send,
   Copy,
   Check,
   RotateCcw,
@@ -16,10 +17,11 @@ import { INDIA_STATES, INDIA_STATES_CITIES } from "@/data/indiaLocations";
 import { SectionHeading } from "@/components/SectionHeading";
 import { formatINR } from "@/lib/emi";
 import {
-  buildWhatsAppWebUrl,
-  sendEnquiryDirectToWhatsApp,
-  type WhatsAppDeliveryResult,
-} from "@/lib/whatsappDelivery";
+  TARGET_ENQUIRY_EMAIL,
+  buildMailtoUrl,
+  sendEnquiryDirectToEmail,
+  type EmailDeliveryResult,
+} from "@/lib/emailDelivery";
 import type { EnquiryFormData } from "@/types";
 
 const LOAN_TYPE_OPTIONS = [
@@ -159,13 +161,15 @@ function validateEnquiryForm(data: EnquiryFormData): FormErrors {
     errors.employmentType = "Please select your employment type.";
   }
 
-  const incomeVal = Number(data.monthlyIncome);
-  if (
-    !data.monthlyIncome.trim() ||
-    !Number.isFinite(incomeVal) ||
-    incomeVal < 0
-  ) {
-    errors.monthlyIncome = "Please enter a valid monthly income figure (₹).";
+  if (data.loanType !== "Education Loan") {
+    const incomeVal = Number(data.monthlyIncome);
+    if (
+      !data.monthlyIncome.trim() ||
+      !Number.isFinite(incomeVal) ||
+      incomeVal < 0
+    ) {
+      errors.monthlyIncome = "Please enter a valid monthly income figure (₹).";
+    }
   }
 
   if (!data.preferredContactMethod) {
@@ -183,39 +187,73 @@ function validateEnquiryForm(data: EnquiryFormData): FormErrors {
 function buildEnquirySummary(data: EnquiryFormData): string {
   const isEducation = data.loanType === "Education Loan";
   return [
-    "*PERFECT EDULINK PVT. LTD. — NEW LOAN ENQUIRY*",
+    "PERFECT EDULINK PVT. LTD. — NEW LOAN ENQUIRY",
     "",
-    `*Full Name:* ${data.fullName.trim()}`,
-    `*Mobile Number:* +91 ${normalizeIndianMobile(data.mobileNumber)}`,
-    `*Email Address:* ${data.email.trim()}`,
-    `*City / State:* ${data.city.trim()}, ${data.state.trim()}`,
+    `Full Name: ${data.fullName.trim()}`,
+    `Mobile Number: +91 ${normalizeIndianMobile(data.mobileNumber)}`,
+    `Email Address: ${data.email.trim()}`,
+    `City / State: ${data.city.trim()}, ${data.state.trim()}`,
     ...(isEducation
       ? [
           "",
-          "*Guardian / Co-Applicant Details:*",
-          `*Guardian Name:* ${data.guardianName.trim()}`,
-          `*Relationship:* ${data.guardianRelation}`,
-          `*Guardian Mobile:* +91 ${normalizeIndianMobile(data.guardianMobile)}`,
-          `*Guardian Occupation:* ${data.guardianOccupation}`,
-          `*Guardian Monthly Income:* ${formatINR(
+          "Guardian / Co-Applicant Details:",
+          `Guardian Name: ${data.guardianName.trim()}`,
+          `Relationship: ${data.guardianRelation}`,
+          `Guardian Mobile: +91 ${normalizeIndianMobile(data.guardianMobile)}`,
+          `Guardian Occupation: ${data.guardianOccupation}`,
+          `Guardian Monthly Income: ${formatINR(
             Number(data.guardianMonthlyIncome)
           )}`,
         ]
       : []),
     "",
-    `*Loan Type:* ${data.loanType}`,
-    `*Required Loan Amount:* ${formatINR(Number(data.requiredAmount))}`,
-    `*Employment Type:* ${data.employmentType}`,
-    `*Monthly Income:* ${formatINR(Number(data.monthlyIncome))}`,
-    `*Preferred Contact Method:* ${data.preferredContactMethod}`,
-    data.message.trim() ? `*Message:* ${data.message.trim()}` : "",
+    `Loan Type: ${data.loanType}`,
+    `Required Loan Amount: ${formatINR(Number(data.requiredAmount))}`,
+    `Employment Type: ${data.employmentType}`,
+    ...(!isEducation
+      ? [`Monthly Income: ${formatINR(Number(data.monthlyIncome))}`]
+      : []),
+    `Preferred Contact Method: ${data.preferredContactMethod}`,
+    data.message.trim() ? `Message: ${data.message.trim()}` : "",
   ]
     .filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""))
     .join("\n");
 }
 
-function buildWhatsAppLink(whatsappDigits: string, data: EnquiryFormData): string {
-  return buildWhatsAppWebUrl(whatsappDigits, buildEnquirySummary(data));
+function buildEmailFields(data: EnquiryFormData): Record<string, string> {
+  const isEducation = data.loanType === "Education Loan";
+  const fields: Record<string, string> = {
+    "Full Name": data.fullName.trim(),
+    "Mobile Number": `+91 ${normalizeIndianMobile(data.mobileNumber)}`,
+    "Email Address": data.email.trim(),
+    "City / State": `${data.city.trim()}, ${data.state.trim()}`,
+    "Loan Type": data.loanType,
+    "Required Loan Amount": formatINR(Number(data.requiredAmount)),
+    "Employment Type": data.employmentType,
+    "Preferred Contact Method": data.preferredContactMethod,
+  };
+
+  if (!isEducation) {
+    fields["Monthly Income"] = formatINR(Number(data.monthlyIncome));
+  }
+
+  if (isEducation) {
+    fields["Guardian Name"] = data.guardianName.trim();
+    fields["Relationship with Student"] = data.guardianRelation;
+    fields["Guardian Mobile"] = `+91 ${normalizeIndianMobile(
+      data.guardianMobile
+    )}`;
+    fields["Guardian Occupation"] = data.guardianOccupation;
+    fields["Guardian Monthly Income"] = formatINR(
+      Number(data.guardianMonthlyIncome)
+    );
+  }
+
+  if (data.message.trim()) {
+    fields["Message"] = data.message.trim();
+  }
+
+  return fields;
 }
 
 export function EnquiryFormSection({
@@ -231,13 +269,12 @@ export function EnquiryFormSection({
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [deliveryResult, setDeliveryResult] =
-    useState<WhatsAppDeliveryResult | null>(null);
+    useState<EmailDeliveryResult | null>(null);
   const [submittedData, setSubmittedData] = useState<EnquiryFormData | null>(
     null
   );
   const [copied, setCopied] = useState(false);
 
-  const suratHq = COMPANY_INFO.branches[0];
   const isEducationLoan = formData.loanType === "Education Loan";
   const availableCities = formData.state
     ? INDIA_STATES_CITIES[formData.state] ?? []
@@ -253,6 +290,9 @@ export function EnquiryFormSection({
       if (field === "state") {
         next.city = "";
       }
+      if (field === "loanType" && value === "Education Loan") {
+        next.monthlyIncome = "";
+      }
       return next;
     });
     if (field === "state") {
@@ -267,12 +307,16 @@ export function EnquiryFormSection({
       if (field === "state") {
         delete next.city;
       }
-      if (field === "loanType" && value !== "Education Loan") {
-        delete next.guardianName;
-        delete next.guardianRelation;
-        delete next.guardianMobile;
-        delete next.guardianOccupation;
-        delete next.guardianMonthlyIncome;
+      if (field === "loanType") {
+        if (value === "Education Loan") {
+          delete next.monthlyIncome;
+        } else {
+          delete next.guardianName;
+          delete next.guardianRelation;
+          delete next.guardianMobile;
+          delete next.guardianOccupation;
+          delete next.guardianMonthlyIncome;
+        }
       }
       return next;
     });
@@ -293,12 +337,14 @@ export function EnquiryFormSection({
     setErrors({});
     setSubmitting(true);
     try {
-      const outcome = await sendEnquiryDirectToWhatsApp({
+      const outcome = await sendEnquiryDirectToEmail({
         source: "enquiry",
+        subject: `New ${resolvedData.loanType} Enquiry — ${resolvedData.fullName.trim()}`,
+        senderName: resolvedData.fullName.trim(),
+        senderEmail: resolvedData.email.trim(),
+        replyTo: resolvedData.email.trim(),
         summaryText: buildEnquirySummary(resolvedData),
-        customerName: resolvedData.fullName.trim(),
-        customerPhone: `+91 ${normalizeIndianMobile(resolvedData.mobileNumber)}`,
-        loanType: resolvedData.loanType,
+        fields: buildEmailFields(resolvedData),
       });
       setDeliveryResult(outcome);
       setSubmittedData(resolvedData);
@@ -310,9 +356,7 @@ export function EnquiryFormSection({
   const handleCopySummary = async () => {
     if (!submittedData) return;
     try {
-      await navigator.clipboard.writeText(
-        buildEnquirySummary(submittedData).replace(/\*/g, "")
-      );
+      await navigator.clipboard.writeText(buildEnquirySummary(submittedData));
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -346,7 +390,7 @@ export function EnquiryFormSection({
         <SectionHeading
           eyebrow="Apply Now"
           title="Loan Consultancy Enquiry Form"
-          subtitle="Fill in your loan requirements below and send them directly to our WhatsApp desk for quick consultation."
+          subtitle={`Fill in your loan requirements below and submit directly to ${TARGET_ENQUIRY_EMAIL} for consultation.`}
           theme="light"
         />
 
@@ -401,51 +445,58 @@ export function EnquiryFormSection({
                 <div>
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy-primary">
                     {deliveryResult?.status === "sent"
-                      ? "Enquiry Sent Directly to WhatsApp"
-                      : "Direct Auto-Send Not Configured Yet"}
+                      ? "Enquiry Submitted Successfully"
+                      : deliveryResult?.status === "activation_pending"
+                      ? "One-Time Email Activation Required"
+                      : "Direct Email Delivery Pending"}
                   </h3>
                   <p className="text-sm text-ink-muted mt-1">
                     {deliveryResult?.status === "sent" ? (
                       <>
-                        Thank you, {submittedData.fullName}. Your enquiry has
-                        been delivered automatically to{" "}
+                        Thank you, {submittedData.fullName}. Your enquiry details
+                        have been sent directly to{" "}
                         <strong className="text-navy-primary">
-                          {suratHq.label} ({suratHq.phoneDisplay})
+                          {TARGET_ENQUIRY_EMAIL}
                         </strong>
-                        {deliveryResult.messageId
-                          ? ` (Ref: ${deliveryResult.messageId})`
-                          : ""}
-                        .
+                        . Our consultancy desk will reach out shortly.
+                      </>
+                    ) : deliveryResult?.status === "activation_pending" ? (
+                      <>
+                        Your submission reached the email relay for{" "}
+                        <strong className="text-navy-primary">
+                          {TARGET_ENQUIRY_EMAIL}
+                        </strong>
+                        . Please check{" "}
+                        <strong className="text-navy-primary">
+                          {TARGET_ENQUIRY_EMAIL}
+                        </strong>{" "}
+                        once and click the FormSubmit activation link so all
+                        future submissions deliver straight to the inbox.
                       </>
                     ) : (
                       <>
                         {deliveryResult?.errorMessage ||
-                          "WhatsApp Cloud API / Twilio server credentials are not active on this host yet."}{" "}
-                        Use the fallback button below to send via WhatsApp App /
-                        Web so your enquiry reaches{" "}
-                        <strong className="text-navy-primary">
-                          {suratHq.phoneDisplay}
-                        </strong>
-                        .
+                          `Unable to complete automated delivery to ${TARGET_ENQUIRY_EMAIL} right now.`}{" "}
+                        You can send directly using the email button below.
                       </>
                     )}
                   </p>
                 </div>
               </div>
 
-              {/* Fallback WhatsApp Button when direct API is not configured or failed */}
+              {/* Fallback Mailto Button only if automated email did not finish */}
               {deliveryResult?.status !== "sent" && (
                 <div className="flex flex-wrap items-center gap-3">
                   <a
-                    href={buildWhatsAppLink(suratHq.whatsappDigits, submittedData)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 text-sm font-semibold shadow-sm transition-colors"
+                    href={buildMailtoUrl(
+                      TARGET_ENQUIRY_EMAIL,
+                      `New ${submittedData.loanType} Enquiry — ${submittedData.fullName}`,
+                      buildEnquirySummary(submittedData)
+                    )}
+                    className="inline-flex items-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark text-white px-5 py-3 text-sm font-semibold shadow-sm transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                    <span>
-                      Open WhatsApp Fallback ({suratHq.phoneDisplay})
-                    </span>
+                    <Mail className="w-4 h-4 text-gold-light" aria-hidden="true" />
+                    <span>Send via Email App ({TARGET_ENQUIRY_EMAIL})</span>
                   </a>
                 </div>
               )}
@@ -553,11 +604,16 @@ export function EnquiryFormSection({
                 </div>
                 <div>
                   <span className="text-xs text-ink-muted block">
-                    Monthly Income &amp; Contact
+                    {submittedData.loanType === "Education Loan"
+                      ? "Preferred Contact Method"
+                      : "Monthly Income & Contact"}
                   </span>
                   <span className="font-semibold text-navy-primary">
-                    {formatINR(Number(submittedData.monthlyIncome))} &middot;{" "}
-                    {submittedData.preferredContactMethod}
+                    {submittedData.loanType === "Education Loan"
+                      ? submittedData.preferredContactMethod
+                      : `${formatINR(Number(submittedData.monthlyIncome))} · ${
+                          submittedData.preferredContactMethod
+                        }`}
                   </span>
                 </div>
                 {submittedData.message.trim() && (
@@ -934,41 +990,43 @@ export function EnquiryFormSection({
                     )}
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="enquiry-monthlyIncome"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
-                    >
-                      Monthly Income (₹){" "}
-                      <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      id="enquiry-monthlyIncome"
-                      name="monthlyIncome"
-                      type="number"
-                      min={0}
-                      placeholder="e.g., 75000"
-                      value={formData.monthlyIncome}
-                      onChange={(e) =>
-                        handleFieldChange("monthlyIncome", e.target.value)
-                      }
-                      aria-invalid={Boolean(errors.monthlyIncome)}
-                      aria-describedby={
-                        errors.monthlyIncome ? "err-monthlyIncome" : undefined
-                      }
-                      className={inputBaseClass(Boolean(errors.monthlyIncome))}
-                    />
-                    {errors.monthlyIncome && (
-                      <p
-                        id="err-monthlyIncome"
-                        className="mt-1.5 text-xs font-medium text-red-600"
+                  {!isEducationLoan && (
+                    <div>
+                      <label
+                        htmlFor="enquiry-monthlyIncome"
+                        className="block text-sm font-semibold text-navy-primary mb-1.5"
                       >
-                        {errors.monthlyIncome}
-                      </p>
-                    )}
-                  </div>
+                        Monthly Income (₹){" "}
+                        <span className="text-red-600">*</span>
+                      </label>
+                      <input
+                        id="enquiry-monthlyIncome"
+                        name="monthlyIncome"
+                        type="number"
+                        min={0}
+                        placeholder="e.g., 75000"
+                        value={formData.monthlyIncome}
+                        onChange={(e) =>
+                          handleFieldChange("monthlyIncome", e.target.value)
+                        }
+                        aria-invalid={Boolean(errors.monthlyIncome)}
+                        aria-describedby={
+                          errors.monthlyIncome ? "err-monthlyIncome" : undefined
+                        }
+                        className={inputBaseClass(Boolean(errors.monthlyIncome))}
+                      />
+                      {errors.monthlyIncome && (
+                        <p
+                          id="err-monthlyIncome"
+                          className="mt-1.5 text-xs font-medium text-red-600"
+                        >
+                          {errors.monthlyIncome}
+                        </p>
+                      )}
+                    </div>
+                  )}
 
-                  <div className="sm:col-span-2">
+                  <div className={isEducationLoan ? "" : "sm:col-span-2"}>
                     <label
                       htmlFor="enquiry-contactMethod"
                       className="block text-sm font-semibold text-navy-primary mb-1.5"
@@ -1308,8 +1366,11 @@ export function EnquiryFormSection({
                         provides loan consultancy and application assistance,
                         that final loan approval and terms are decided by the
                         respective lender, and that submitting will send my
-                        enquiry details to the consultancy&apos;s WhatsApp desk.{" "}
-                        <span className="text-red-600">*</span>
+                        enquiry details directly to{" "}
+                        <strong className="text-navy-primary">
+                          {TARGET_ENQUIRY_EMAIL}
+                        </strong>
+                        . <span className="text-red-600">*</span>
                       </span>
                     </label>
                     {errors.consent && (
@@ -1327,24 +1388,23 @@ export function EnquiryFormSection({
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <p className="text-xs text-ink-muted">
                   Fields marked with <span className="text-red-600">*</span> are
-                  required. Sends directly to Surat HQ WhatsApp (
-                  {suratHq.phoneDisplay}).
+                  required. Submissions are emailed directly to{" "}
+                  <strong className="text-navy-primary">
+                    {TARGET_ENQUIRY_EMAIL}
+                  </strong>
+                  .
                 </p>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark disabled:opacity-60 disabled:cursor-not-allowed px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_10px_28px_rgba(16,35,63,0.18)] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark disabled:opacity-60 disabled:cursor-not-allowed px-8 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_10px_28px_rgba(16,35,63,0.18)] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
                 >
-                  <MessageCircle
+                  <Send
                     className="w-4 h-4 text-gold-light"
                     aria-hidden="true"
                   />
-                  <span>
-                    {submitting
-                      ? "Sending to WhatsApp..."
-                      : "Submit & Send on WhatsApp"}
-                  </span>
+                  <span>{submitting ? "Submitting..." : "Submit"}</span>
                 </button>
               </div>
             </form>

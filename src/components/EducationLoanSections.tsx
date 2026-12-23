@@ -884,33 +884,33 @@ export function EducationLoanSections() {
             />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3">
             {DESTINATIONS.map((dest, idx) => (
               <motion.div
                 key={dest.key}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.35, delay: idx * 0.04 }}
-                className="group relative rounded-2xl overflow-hidden border border-white/90 bg-white/75 backdrop-blur-xl shadow-[0_12px_30px_rgba(16,35,63,0.08)] hover:border-gold hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                transition={{ duration: 0.35, delay: idx * 0.03 }}
+                className="group relative rounded-xl overflow-hidden border border-white/90 bg-white/75 backdrop-blur-xl shadow-[0_8px_22px_rgba(16,35,63,0.08)] hover:border-gold hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
               >
-                {/* Landmark Illustration + Top-Right Flag Badge */}
-                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                {/* Compact Landmark Illustration + Top-Right Flag Badge */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <DestinationLandmark country={dest.key} />
                   <div
-                    className="absolute top-2.5 right-2.5 w-8 h-5 rounded-md overflow-hidden border border-white shadow-md"
+                    className="absolute top-1.5 right-1.5 w-6 h-3.5 rounded-[4px] overflow-hidden border border-white shadow-sm"
                     title={`${dest.name} Flag`}
                   >
                     <CountryFlag country={dest.key} />
                   </div>
                 </div>
 
-                {/* Bottom Navy Caption Strip with Flag & Country Name */}
-                <div className="bg-navy-primary text-white py-2.5 px-3 flex items-center justify-center gap-2 border-t border-gold/30">
-                  <span className="w-5 h-3.5 rounded-[3px] overflow-hidden border border-white/40 shrink-0">
+                {/* Compact Bottom Navy Caption Strip with Flag & Country Name */}
+                <div className="bg-navy-primary text-white py-1.5 px-2 flex items-center justify-center gap-1.5 border-t border-gold/30">
+                  <span className="w-4 h-2.5 rounded-[2px] overflow-hidden border border-white/40 shrink-0">
                     <CountryFlag country={dest.key} />
                   </span>
-                  <span className="font-heading text-sm font-bold tracking-wide">
+                  <span className="font-heading text-[11px] sm:text-xs font-bold tracking-wide truncate">
                     {dest.name}
                   </span>
                 </div>
