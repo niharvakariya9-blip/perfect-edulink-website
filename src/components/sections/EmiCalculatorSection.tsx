@@ -1,15 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Calculator, Info, RotateCcw } from "lucide-react";
+import { Calculator, Download, Info, RotateCcw } from "lucide-react";
 import {
   calculateReducingBalanceEmi,
   formatINR,
   formatIndianCompact,
   type MoratoriumMode,
 } from "@/lib/emi";
+import { downloadRepaymentSchedulePdf } from "@/lib/repaymentPdf";
 import { SectionHeading } from "@/components/SectionHeading";
 
 interface EmiCalculatorSectionProps {
@@ -43,6 +43,7 @@ export function EmiCalculatorSection({
   const [moratoriumInput, setMoratoriumInput] = useState<string>("0");
   const [moratoriumMode, setMoratoriumMode] =
     useState<MoratoriumMode>("capitalize");
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
 
   const parsedAmount = Number(amountInput);
   const parsedRate = Number(rateInput);
@@ -116,6 +117,23 @@ export function EmiCalculatorSection({
       setTenureInput(nextUnit === "years" ? "5" : "60");
     }
     setTenureUnit(nextUnit);
+  };
+
+  const handleDownloadSchedulePdf = async () => {
+    if (!result.isValid || downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      await downloadRepaymentSchedulePdf({
+        principal: parsedAmount,
+        annualRatePercent: parsedRate,
+        tenureMonths,
+        moratoriumMonths: parsedMoratorium,
+        moratoriumMode,
+        result,
+      });
+    } finally {
+      setDownloadingPdf(false);
+    }
   };
 
   const handleReset = () => {
@@ -747,13 +765,19 @@ export function EmiCalculatorSection({
                   </span>
                 </p>
 
-                <Link
-                  href="/#apply-now"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-navy-dark hover:bg-gold-light transition-colors"
+                <button
+                  type="button"
+                  onClick={() => void handleDownloadSchedulePdf()}
+                  disabled={!result.isValid || downloadingPdf}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 text-sm font-semibold text-navy-dark hover:bg-gold-light disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
-                  <span>Discuss Loan Options</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {downloadingPdf
+                      ? "Generating PDF..."
+                      : "Download Repayment Schedule"}
+                  </span>
+                </button>
               </div>
             </div>
           </div>

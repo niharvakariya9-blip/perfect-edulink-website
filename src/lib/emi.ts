@@ -12,6 +12,16 @@ export interface EmiCalculationResult {
   isValid: boolean;
 }
 
+export interface RepaymentScheduleRow {
+  monthLabel: string;
+  phase: "Moratorium" | "EMI";
+  openingBalance: number;
+  payment: number;
+  principalPaid: number;
+  interestPaid: number;
+  closingBalance: number;
+}
+
 /**
  * Standard reducing-balance EMI calculation with optional moratorium period support.
  * - "capitalize": simple interest accrued during moratorium is added to principal before EMI begins.
@@ -143,4 +153,87 @@ export function formatIndianCompact(amount: number): string {
     return `₹${(amount / 100000).toFixed(2).replace(/\.00$/, "")} L`;
   }
   return formatINR(amount);
+}
+
+/**
+ * Generates a full month-by-month repayment schedule matching calculateReducingBalanceEmi.
+ */
+export function generateRepaymentSchedule(
+  principal: number,
+  annualRatePercent: number,
+  tenureMonths: number,
+  moratoriumMonths = 0,
+  moratoriumMode: MoratoriumMode = "capitalize"
+): RepaymentScheduleRow[] {
+  const summary = calculateReducingBalanceEmi(
+    principal,
+    annualRatePercent,
+    tenureMonths,
+    moratoriumMonths,
+    moratoriumMode
+  );
+  if (!summary.isValid) return [];
+
+  const months = Math.max(1, Math.round(tenureMonths));
+  const morMonths = Math.max(0, Math.round(moratoriumMonths));
+  const monthlyRate = annualRatePercent > 0 ? annualRatePercent / 12 / 100 : 0;
+  const rows: RepaymentScheduleRow[] = [];
+
+  let balance = principal;
+
+  // Moratorium phase rows (if any)
+  for (let m = 1; m <= morMonths; m++) {
+    const interestAccrued = principal * monthlyRate;
+    if (moratoriumMode === "capitalize") {
+      const nextBalance = balance + interestAccrued;
+      rows.push({
+        monthLabel: `M${m}`,
+        phase: "Moratorium",
+        openingBalance: balance,
+        payment: 0,
+        principalPaid: 0,
+        interestPaid: interestAccrued,
+        closingBalance: nextBalance,
+      });
+      balance = nextBalance;
+    } else {
+      rows.push({
+        monthLabel: `M${m}`,
+        phase: "Moratorium",
+        openingBalance: balance,
+        payment: interestAccrued,
+        principalPaid: 0,
+        interestPaid: interestAccrued,
+        closingBalance: balance,
+      });
+    }
+  }
+
+  // Standard EMI repayment phase rows
+  balance = summary.adjustedPrincipal;
+  for (let i = 1; i <= months; i++) {
+    const interestComponent = monthlyRate > 0 ? balance * monthlyRate : 0;
+    const isLast = i === months;
+    const principalComponent = isLast
+      ? balance
+      : Math.min(balance, Math.max(0, summary.monthlyEmi - interestComponent));
+    const payment = isLast
+      ? principalComponent + interestComponent
+      : summary.monthlyEmi;
+    const closingBalance = Math.max(0, balance - principalComponent);
+
+    rows.push({
+      monthLabel: String(i),
+      phase: "EMI",
+      openingBalance: balance,
+      payment,
+      principalPaid: principalComponent,
+      interestPaid: interestComponent,
+      closingBalance,
+    });
+
+    balance = closingBalance;
+  }
+
+  return rows;
 }
