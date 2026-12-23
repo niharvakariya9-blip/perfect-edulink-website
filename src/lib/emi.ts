@@ -26,10 +26,72 @@ export interface RepaymentScheduleRow {
 }
 
 /**
+ * Simulates the optional moratorium phase month by month.
+ * Monthly interest is always calculated on the previous month's closing balance (compounding on unpaid interest).
+ */
+function simulateMoratoriumPhase(
+  principal: number,
+  monthlyRate: number,
+  morMonths: number,
+  moratoriumMode: MoratoriumMode,
+  moratoriumMonthlyPaymentInput: number
+): {
+  rows: RepaymentScheduleRow[];
+  moratoriumTotalInterest: number;
+  moratoriumPaidTotal: number;
+  adjustedPrincipal: number;
+} {
+  let balance = principal;
+  let moratoriumTotalInterest = 0;
+  let moratoriumPaidTotal = 0;
+  const rows: RepaymentScheduleRow[] = [];
+
+  const sanitizedPartial = Number.isFinite(moratoriumMonthlyPaymentInput)
+    ? Math.max(0, moratoriumMonthlyPaymentInput)
+    : 0;
+
+  for (let m = 1; m <= morMonths; m++) {
+    const interestAccrued = monthlyRate > 0 ? balance * monthlyRate : 0;
+
+    let paidThisMonth = 0;
+    if (moratoriumMode === "pay_monthly") {
+      paidThisMonth = interestAccrued;
+    } else if (moratoriumMode === "partial") {
+      paidThisMonth = Math.min(interestAccrued, sanitizedPartial);
+    }
+
+    const unpaidAccrued = Math.max(0, interestAccrued - paidThisMonth);
+    const closingBalance = balance + unpaidAccrued;
+
+    rows.push({
+      monthLabel: `M${m}`,
+      phase: "Moratorium",
+      openingBalance: balance,
+      payment: paidThisMonth,
+      principalPaid: 0,
+      interestPaid: interestAccrued,
+      closingBalance,
+    });
+
+    moratoriumTotalInterest += interestAccrued;
+    moratoriumPaidTotal += paidThisMonth;
+    balance = closingBalance;
+  }
+
+  return {
+    rows,
+    moratoriumTotalInterest,
+    moratoriumPaidTotal,
+    adjustedPrincipal: balance,
+  };
+}
+
+/**
  * Standard reducing-balance EMI calculation with optional moratorium period support.
- * - "capitalize": simple interest accrued during moratorium is added to principal before EMI begins.
- * - "pay_monthly": full simple interest is paid monthly during moratorium, keeping repayment principal unchanged.
- * - "partial": a custom monthly interest payment is made during moratorium; only unpaid interest is added to principal.
+ * During moratorium, monthly interest accrues on each month's opening (previous closing) balance:
+ * - "capitalize": unpaid monthly interest is compounded into the balance before EMI begins.
+ * - "pay_monthly": full monthly interest is paid each month, keeping principal unchanged.
+ * - "partial": custom monthly interest payment reduces accrued interest; only unpaid interest compounds.
  * Handles zero-interest (EMI = P / n) and invalid inputs safely.
  */
 export function calculateReducingBalanceEmi(
@@ -89,26 +151,25 @@ export function calculateReducingBalanceEmi(
 
   const monthlyRate = annualRatePercent / 12 / 100;
   const moratoriumMonthlyInterest = principal * monthlyRate;
-  const moratoriumTotalInterest = moratoriumMonthlyInterest * morMonths;
 
-  let moratoriumMonthlyPayment = 0;
-  if (morMonths > 0) {
-    if (moratoriumMode === "pay_monthly") {
-      moratoriumMonthlyPayment = moratoriumMonthlyInterest;
-    } else if (moratoriumMode === "partial") {
-      const sanitized = Number.isFinite(moratoriumMonthlyPaymentInput)
-        ? Math.max(0, moratoriumMonthlyPaymentInput)
-        : 0;
-      moratoriumMonthlyPayment = Math.min(moratoriumMonthlyInterest, sanitized);
-    }
-  }
+  const {
+    moratoriumTotalInterest,
+    moratoriumPaidTotal,
+    adjustedPrincipal,
+  } = simulateMoratoriumPhase(
+    principal,
+    monthlyRate,
+    morMonths,
+    moratoriumMode,
+    moratoriumMonthlyPaymentInput
+  );
 
-  const moratoriumPaidTotal = moratoriumMonthlyPayment * morMonths;
+  const moratoriumMonthlyPayment =
+    morMonths > 0 ? moratoriumPaidTotal / morMonths : 0;
   const moratoriumCapitalizedInterest = Math.max(
     0,
-    moratoriumTotalInterest - moratoriumPaidTotal
+    adjustedPrincipal - principal
   );
-  const adjustedPrincipal = principal + moratoriumCapitalizedInterest;
 
   const factor = Math.pow(1 + monthlyRate, months);
   const denominator = factor - 1;
@@ -207,34 +268,18 @@ export function generateRepaymentSchedule(
   const months = Math.max(1, Math.round(tenureMonths));
   const morMonths = Math.max(0, Math.round(moratoriumMonths));
   const monthlyRate = annualRatePercent > 0 ? annualRatePercent / 12 / 100 : 0;
-  const rows: RepaymentScheduleRow[] = [];
 
-  let balance = principal;
-
-  // Moratorium phase rows (if any)
-  for (let m = 1; m <= morMonths; m++) {
-    const interestAccrued = monthlyRate > 0 ? principal * monthlyRate : 0;
-    const paidThisMonth = Math.min(
-      interestAccrued,
-      summary.moratoriumMonthlyPayment
-    );
-    const unpaidAccrued = Math.max(0, interestAccrued - paidThisMonth);
-    const nextBalance = balance + unpaidAccrued;
-
-    rows.push({
-      monthLabel: `M${m}`,
-      phase: "Moratorium",
-      openingBalance: balance,
-      payment: paidThisMonth,
-      principalPaid: 0,
-      interestPaid: interestAccrued,
-      closingBalance: nextBalance,
-    });
-    balance = nextBalance;
-  }
+  // Moratorium phase rows (monthly interest compounded on previous closing balance)
+  const { rows } = simulateMoratoriumPhase(
+    principal,
+    monthlyRate,
+    morMonths,
+    moratoriumMode,
+    moratoriumMonthlyPaymentInput
+  );
 
   // Standard EMI repayment phase rows
-  balance = summary.adjustedPrincipal;
+  let balance = summary.adjustedPrincipal;
   for (let i = 1; i <= months; i++) {
     const interestComponent = monthlyRate > 0 ? balance * monthlyRate : 0;
     const isLast = i === months;

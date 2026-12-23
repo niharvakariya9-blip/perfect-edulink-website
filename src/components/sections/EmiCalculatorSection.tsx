@@ -718,7 +718,7 @@ export function EmiCalculatorSection({
                           })}
                         </div>
                         <span>
-                          Added to principal:{" "}
+                          Month 1 capitalized:{" "}
                           <strong className="text-navy-primary">
                             {formatINR(
                               Math.max(
@@ -726,8 +726,8 @@ export function EmiCalculatorSection({
                                 maxMoratoriumMonthlyInterest - sliderPartialValue
                               )
                             )}
-                            /mo
-                          </strong>
+                          </strong>{" "}
+                          (compounded monthly)
                         </span>
                       </div>
 
@@ -951,9 +951,9 @@ export function EmiCalculatorSection({
                   />
                   <span>
                     Indicative estimates only using standard reducing-balance
-                    computation (with simple interest during optional moratorium).
-                    Actual EMIs, moratorium terms, and rates are determined by the
-                    respective lender.
+                    computation (with monthly compounding on unpaid balance
+                    during optional moratorium). Actual EMIs, moratorium terms,
+                    and rates are determined by the respective lender.
                   </span>
                 </p>
 
