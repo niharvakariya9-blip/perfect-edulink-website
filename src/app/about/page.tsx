@@ -9,8 +9,10 @@ import {
   Target,
   CheckCircle2,
   FileText,
+  Users,
 } from "lucide-react";
 import { COMPANY_INFO } from "@/data/company";
+import { withBasePath } from "@/lib/basePath";
 import { AboutAdvisoryIllustration } from "@/components/FinancialIllustrations";
 
 export const metadata: Metadata = {
@@ -43,6 +45,24 @@ const CORE_VALUES = [
     description:
       "We respect client confidentiality and explicitly advise against sharing sensitive KYC or banking credentials on initial enquiry forms.",
     icon: Compass,
+  },
+];
+
+const DIRECTORS = [
+  {
+    name: "Mitul Dhameliya",
+    role: "Director",
+    image: withBasePath("/directors/mitul-dhameliya.jpg"),
+  },
+  {
+    name: "Bhavik Vekariya",
+    role: "Director",
+    image: withBasePath("/directors/bhavik-vekariya.jpg"),
+  },
+  {
+    name: "Safina Siddiqui",
+    role: "Director",
+    image: withBasePath("/directors/safina-siddiqui.jpg"),
   },
 ];
 
@@ -205,6 +225,56 @@ export default function AboutPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Leadership / Directors (right after Our Core Values) */}
+      <section
+        aria-labelledby="leadership-heading"
+        className="py-16 sm:py-24 bg-transparent border-t border-navy-primary/10"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-navy-primary/15 bg-white/80 backdrop-blur-md px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9E7424] shadow-sm">
+              <Users className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Leadership</span>
+            </div>
+            <h2
+              id="leadership-heading"
+              className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-navy-primary tracking-tight"
+            >
+              Meet the people behind{" "}
+              <span className="text-[#9E7424]">Perfect Edulink</span>
+            </h2>
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Experienced directors dedicated to guiding your loan journey with
+              clarity, transparency, and personal care.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
+            {DIRECTORS.map((director) => (
+              <div
+                key={director.name}
+                className="group rounded-3xl border border-white/90 bg-white/75 backdrop-blur-xl px-6 py-9 text-center shadow-[0_14px_38px_rgba(16,35,63,0.07)] hover:border-gold/75 hover:bg-white/92 hover:-translate-y-1 transition-all duration-300 flex flex-col items-center"
+              >
+                <div className="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1.5 border border-slate-200/90 bg-white shadow-sm mb-5 overflow-hidden group-hover:border-gold/70 transition-colors">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={director.image}
+                    alt={`${director.name}, ${director.role}`}
+                    className="w-full h-full rounded-full object-cover object-top"
+                  />
+                </div>
+                <h3 className="font-heading text-lg sm:text-xl font-bold text-navy-primary">
+                  {director.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-ink-muted">
+                  {director.role}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
