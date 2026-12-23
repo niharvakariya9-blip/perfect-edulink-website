@@ -12,7 +12,6 @@ import {
   Check,
   RotateCcw,
 } from "lucide-react";
-import { COMPANY_INFO } from "@/data/company";
 import { INDIA_STATES, INDIA_STATES_CITIES } from "@/data/indiaLocations";
 import { SectionHeading } from "@/components/SectionHeading";
 import { formatINR } from "@/lib/emi";
