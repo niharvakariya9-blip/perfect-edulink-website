@@ -7,6 +7,7 @@ import {
   Building2,
   CheckCircle2,
   ChevronDown,
+  Download,
   FileCheck2,
   FileText,
   GraduationCap,
@@ -17,6 +18,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import { withBasePath } from "@/lib/basePath";
 
 type DocTabKey = "student" | "coapplicant" | "admission";
 
@@ -63,7 +65,22 @@ const DOCUMENT_CATEGORIES: DocumentCategory[] = [
   },
 ];
 
-function CountryFlag({ country }: { country: "uk" | "usa" | "canada" | "australia" | "europe" | "india" }) {
+type DestinationKey =
+  | "india"
+  | "uk"
+  | "usa"
+  | "canada"
+  | "australia"
+  | "europe"
+  | "new_zealand"
+  | "germany"
+  | "ireland"
+  | "netherlands"
+  | "finland"
+  | "dubai"
+  | "czech_republic";
+
+function CountryFlag({ country }: { country: DestinationKey }) {
   switch (country) {
     case "uk":
       return (
@@ -149,14 +166,74 @@ function CountryFlag({ country }: { country: "uk" | "usa" | "canada" | "australi
           <circle cx="30" cy="18" r="1.1" fill="#000080" />
         </svg>
       );
+    case "new_zealand":
+      return (
+        <svg viewBox="0 0 60 36" className="w-full h-full" aria-hidden="true">
+          <rect width="60" height="36" fill="#012169" />
+          <rect width="26" height="18" fill="#012169" />
+          <path d="M0 0L26 18M26 0L0 18" stroke="#FFFFFF" strokeWidth="3.5" />
+          <path d="M0 0L26 18M26 0L0 18" stroke="#C8102E" strokeWidth="1.6" />
+          <path d="M13 0V18M0 9H26" stroke="#FFFFFF" strokeWidth="5" />
+          <path d="M13 0V18M0 9H26" stroke="#C8102E" strokeWidth="3" />
+          <circle cx="44" cy="8" r="2.2" fill="#CC142B" stroke="#FFFFFF" strokeWidth="0.9" />
+          <circle cx="37" cy="16" r="2" fill="#CC142B" stroke="#FFFFFF" strokeWidth="0.9" />
+          <circle cx="51" cy="15" r="2" fill="#CC142B" stroke="#FFFFFF" strokeWidth="0.9" />
+          <circle cx="44" cy="27" r="2.4" fill="#CC142B" stroke="#FFFFFF" strokeWidth="0.9" />
+        </svg>
+      );
+    case "germany":
+      return (
+        <svg viewBox="0 0 60 36" className="w-full h-full" aria-hidden="true">
+          <rect width="60" height="12" fill="#111827" />
+          <rect y="12" width="60" height="12" fill="#DD0000" />
+          <rect y="24" width="60" height="12" fill="#FFCE00" />
+        </svg>
+      );
+    case "ireland":
+      return (
+        <svg viewBox="0 0 60 36" className="w-full h-full" aria-hidden="true">
+          <rect width="20" height="36" fill="#169B62" />
+          <rect x="20" width="20" height="36" fill="#FFFFFF" />
+          <rect x="40" width="20" height="36" fill="#FF883E" />
+        </svg>
+      );
+    case "netherlands":
+      return (
+        <svg viewBox="0 0 60 36" className="w-full h-full" aria-hidden="true">
+          <rect width="60" height="12" fill="#AE1C28" />
+          <rect y="12" width="60" height="12" fill="#FFFFFF" />
+          <rect y="24" width="60" height="12" fill="#21468B" />
+        </svg>
+      );
+    case "finland":
+      return (
+        <svg viewBox="0 0 60 36" className="w-full h-full" aria-hidden="true">
+          <rect width="60" height="36" fill="#FFFFFF" />
+          <rect x="17" width="9" height="36" fill="#003580" />
+          <rect y="13.5" width="60" height="9" fill="#003580" />
+        </svg>
+      );
+    case "dubai":
+      return (
+        <svg viewBox="0 0 60 36" className="w-full h-full" aria-hidden="true">
+          <rect x="15" width="45" height="12" fill="#00732F" />
+          <rect x="15" y="12" width="45" height="12" fill="#FFFFFF" />
+          <rect x="15" y="24" width="45" height="12" fill="#111827" />
+          <rect width="15" height="36" fill="#FF0000" />
+        </svg>
+      );
+    case "czech_republic":
+      return (
+        <svg viewBox="0 0 60 36" className="w-full h-full" aria-hidden="true">
+          <rect width="60" height="18" fill="#FFFFFF" />
+          <rect y="18" width="60" height="18" fill="#D7141A" />
+          <polygon points="0,0 30,18 0,36" fill="#11457E" />
+        </svg>
+      );
   }
 }
 
-function DestinationLandmark({
-  country,
-}: {
-  country: "uk" | "usa" | "canada" | "australia" | "europe" | "india";
-}) {
+function DestinationLandmark({ country }: { country: DestinationKey }) {
   switch (country) {
     case "uk":
       return (
@@ -311,6 +388,157 @@ function DestinationLandmark({
           <polygon points="88,142 132,142 146,170 74,170" fill="#93C5FD" fillOpacity="0.55" />
         </svg>
       );
+    case "new_zealand":
+      return (
+        <svg viewBox="0 0 220 170" className="w-full h-full object-cover" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyNz" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#9ED0F5" />
+              <stop offset="100%" stopColor="#E6F4FA" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="170" fill="url(#skyNz)" />
+          {/* Distant Alps */}
+          <polygon points="0,142 42,88 86,142" fill="#6E8CA8" />
+          <polygon points="30,104 42,88 54,104" fill="#FFFFFF" />
+          <polygon points="128,142 174,82 220,142" fill="#5E7B96" />
+          <polygon points="161,99 174,82 187,99" fill="#FFFFFF" />
+          {/* Auckland Sky Tower */}
+          <rect x="106" y="48" width="8" height="96" fill="#CBD5E1" stroke="#475569" strokeWidth="1" />
+          <ellipse cx="110" cy="54" rx="18" ry="5.5" fill="#1E3A5F" />
+          <ellipse cx="110" cy="49" rx="12" ry="3.5" fill="#D6AD60" />
+          <line x1="110" y1="45" x2="110" y2="16" stroke="#1E3A5F" strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="0" y="142" width="220" height="28" fill="#1D628B" fillOpacity="0.8" />
+        </svg>
+      );
+    case "germany":
+      return (
+        <svg viewBox="0 0 220 170" className="w-full h-full object-cover" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyDe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#B8D5F2" />
+              <stop offset="100%" stopColor="#F4EFE6" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="170" fill="url(#skyDe)" />
+          {/* Brandenburg Gate */}
+          <rect x="34" y="64" width="152" height="16" fill="#D7C4A3" stroke="#9A8462" strokeWidth="1" />
+          <rect x="86" y="48" width="48" height="16" fill="#CBB38E" />
+          <circle cx="110" cy="40" r="7" fill="#D6AD60" />
+          {[44, 70, 96, 120, 146, 170].map((x) => (
+            <rect key={x} x={x} y="80" width="9" height="62" fill="#E3D3B8" stroke="#9A8462" strokeWidth="0.9" />
+          ))}
+          <rect x="26" y="140" width="168" height="10" fill="#B5A181" />
+          <rect x="0" y="148" width="220" height="22" fill="#475569" fillOpacity="0.72" />
+        </svg>
+      );
+    case "ireland":
+      return (
+        <svg viewBox="0 0 220 170" className="w-full h-full object-cover" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyIe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#B2DCF2" />
+              <stop offset="100%" stopColor="#E6F5EC" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="170" fill="url(#skyIe)" />
+          {/* Georgian Riverside Buildings */}
+          <rect x="18" y="88" width="36" height="50" fill="#C77D58" />
+          <rect x="56" y="80" width="34" height="58" fill="#4E7A65" />
+          <rect x="132" y="84" width="34" height="54" fill="#D9A86C" />
+          <rect x="168" y="92" width="34" height="46" fill="#5B869E" />
+          {/* Ha'penny Bridge Arch */}
+          <path d="M36 138 Q110 92 184 138" stroke="#FFFFFF" strokeWidth="6" fill="none" />
+          <path d="M36 138 Q110 92 184 138" stroke="#1E3A5F" strokeWidth="2.5" fill="none" />
+          <rect x="0" y="138" width="220" height="32" fill="#2A6F8E" fillOpacity="0.82" />
+        </svg>
+      );
+    case "netherlands":
+      return (
+        <svg viewBox="0 0 220 170" className="w-full h-full object-cover" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyNl" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#ADD6F4" />
+              <stop offset="100%" stopColor="#EDF5FC" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="170" fill="url(#skyNl)" />
+          {/* Canal Houses */}
+          <rect x="22" y="82" width="32" height="58" fill="#B84A39" />
+          <polygon points="22,82 38,62 54,82" fill="#8C3123" />
+          <rect x="56" y="76" width="32" height="64" fill="#2E4A6F" />
+          <polygon points="56,76 72,58 88,76" fill="#1D3350" />
+          {/* Dutch Windmill */}
+          <polygon points="146,140 156,76 172,76 182,140" fill="#7D5A44" />
+          <polygon points="154,76 164,62 174,76" fill="#4A3427" />
+          <line x1="134" y1="54" x2="194" y2="114" stroke="#F8FAFC" strokeWidth="3.5" />
+          <line x1="194" y1="54" x2="134" y2="114" stroke="#F8FAFC" strokeWidth="3.5" />
+          <circle cx="164" cy="84" r="4" fill="#D6AD60" />
+          <rect x="0" y="140" width="220" height="30" fill="#2A6592" fillOpacity="0.82" />
+        </svg>
+      );
+    case "finland":
+      return (
+        <svg viewBox="0 0 220 170" className="w-full h-full object-cover" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyFi" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#94C5EC" />
+              <stop offset="100%" stopColor="#EAF4FC" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="170" fill="url(#skyFi)" />
+          {/* Helsinki Cathedral */}
+          <rect x="52" y="96" width="116" height="40" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
+          <rect x="94" y="64" width="32" height="34" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1" />
+          <path d="M90 64 Q110 34 130 64 Z" fill="#3B8C75" />
+          <path d="M58 96 Q68 78 78 96 Z" fill="#3B8C75" />
+          <path d="M142 96 Q152 78 162 96 Z" fill="#3B8C75" />
+          <polygon points="36,144 54,136 166,136 184,144" fill="#CBD5E1" />
+          <rect x="0" y="144" width="220" height="26" fill="#2C699A" fillOpacity="0.78" />
+        </svg>
+      );
+    case "dubai":
+      return (
+        <svg viewBox="0 0 220 170" className="w-full h-full object-cover" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyAe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#FCE0B2" />
+              <stop offset="100%" stopColor="#D6ECFA" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="170" fill="url(#skyAe)" />
+          <circle cx="170" cy="42" r="14" fill="#D6AD60" fillOpacity="0.55" />
+          {/* Dubai Skyline + Burj Khalifa */}
+          <rect x="26" y="102" width="22" height="44" fill="#5D7FA3" />
+          <rect x="54" y="88" width="22" height="58" fill="#46688D" />
+          <rect x="142" y="94" width="22" height="52" fill="#4C7096" />
+          <rect x="170" y="108" width="22" height="38" fill="#6789AD" />
+          <polygon points="107,12 113,12 126,146 94,146" fill="#E2E8F0" stroke="#475569" strokeWidth="1" />
+          <line x1="110" y1="6" x2="110" y2="18" stroke="#1E293B" strokeWidth="2" />
+          <rect x="0" y="144" width="220" height="26" fill="#1D689B" fillOpacity="0.82" />
+        </svg>
+      );
+    case "czech_republic":
+      return (
+        <svg viewBox="0 0 220 170" className="w-full h-full object-cover" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyCz" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#B8D5F2" />
+              <stop offset="100%" stopColor="#F5ECE3" />
+            </linearGradient>
+          </defs>
+          <rect width="220" height="170" fill="url(#skyCz)" />
+          {/* Prague Spires & Castle */}
+          <rect x="44" y="88" width="132" height="42" fill="#E6D5B8" />
+          <polygon points="56,88 64,54 72,88" fill="#4B6A62" />
+          <polygon points="98,88 110,36 122,88" fill="#3D5A52" />
+          <polygon points="148,88 156,56 164,88" fill="#4B6A62" />
+          {/* Charles Bridge */}
+          <rect x="12" y="124" width="196" height="14" fill="#B59B78" />
+          <path d="M26 148 Q50 128 74 148 M86 148 Q110 128 134 148 M146 148 Q170 128 194 148" fill="#326C96" />
+          <rect x="0" y="144" width="220" height="26" fill="#2A628F" fillOpacity="0.82" />
+        </svg>
+      );
   }
 }
 
@@ -372,14 +600,21 @@ const COVER_ITEMS = [
 
 const DESTINATIONS: Array<{
   name: string;
-  key: "uk" | "usa" | "canada" | "australia" | "europe" | "india";
+  key: DestinationKey;
 }> = [
+  { name: "India", key: "india" },
   { name: "UK", key: "uk" },
   { name: "USA", key: "usa" },
   { name: "Canada", key: "canada" },
   { name: "Australia", key: "australia" },
   { name: "Europe", key: "europe" },
-  { name: "India", key: "india" },
+  { name: "New Zealand", key: "new_zealand" },
+  { name: "Germany", key: "germany" },
+  { name: "Ireland", key: "ireland" },
+  { name: "Netherlands", key: "netherlands" },
+  { name: "Finland", key: "finland" },
+  { name: "Dubai", key: "dubai" },
+  { name: "Czech Republic", key: "czech_republic" },
 ];
 
 export function EducationLoanSections() {
@@ -649,7 +884,7 @@ export function EducationLoanSections() {
             />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-5">
             {DESTINATIONS.map((dest, idx) => (
               <motion.div
                 key={dest.key}
@@ -812,15 +1047,31 @@ export function EducationLoanSections() {
                   )}
                 </AnimatePresence>
 
-                <p className="flex items-center gap-2 text-xs sm:text-sm text-ink-muted pt-1">
-                  <Info
-                    className="w-4 h-4 text-navy-primary shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    Final checklist depends on lender and applicant profile.
-                  </span>
-                </p>
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <p className="flex items-center gap-2 text-xs sm:text-sm text-ink-muted">
+                    <Info
+                      className="w-4 h-4 text-navy-primary shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>
+                      Final checklist depends on lender and applicant profile.
+                    </span>
+                  </p>
+
+                  <a
+                    href={withBasePath(
+                      "/documents/unsecured-education-loan-document-list.pdf"
+                    )}
+                    download="Unsecured-Education-Loan-Document-List.pdf"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark border border-gold/45 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-[0_10px_24px_rgba(16,35,63,0.16)] transition-all duration-200 hover:-translate-y-0.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <Download
+                      className="w-4 h-4 text-gold-light"
+                      aria-hidden="true"
+                    />
+                    <span>Download Required Document List</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

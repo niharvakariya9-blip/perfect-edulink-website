@@ -1,7 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Compass, FileCheck2, Calculator, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  Calculator,
+  Compass,
+  FileCheck2,
+  ShieldCheck,
+} from "lucide-react";
+import { withBasePath } from "@/lib/basePath";
 
 export function HeroFinancialIllustration() {
   return (
@@ -84,17 +91,36 @@ export function HeroFinancialIllustration() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 rounded-xl bg-white/75 backdrop-blur-sm border border-slate-200/80 px-4 py-3">
-            <div className="w-9 h-9 rounded-lg bg-navy-primary flex items-center justify-center shrink-0">
-              <FileCheck2 className="w-4 h-4 text-gold-light" aria-hidden="true" />
+          <a
+            href={withBasePath(
+              "/documents/unsecured-education-loan-document-list.pdf"
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Required Document List PDF"
+            className="group flex items-center justify-between gap-3.5 rounded-xl bg-white/75 backdrop-blur-sm border border-slate-200/80 px-4 py-3 hover:border-gold hover:bg-white transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <div className="flex items-center gap-3.5 min-w-0">
+              <div className="w-9 h-9 rounded-lg bg-navy-primary flex items-center justify-center shrink-0">
+                <FileCheck2
+                  className="w-4 h-4 text-gold-light"
+                  aria-hidden="true"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-navy-primary group-hover:text-[#9E7424] transition-colors">
+                  Documentation Readiness
+                </p>
+                <p className="text-xs text-ink-muted">
+                  Organized checklists before lender submission (Click to open PDF)
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-sm font-semibold text-navy-primary">Documentation Readiness</p>
-              <p className="text-xs text-ink-muted">
-                Organized checklists before lender submission
-              </p>
-            </div>
-          </div>
+            <ArrowUpRight
+              className="w-4 h-4 text-[#9E7424] shrink-0 opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+              aria-hidden="true"
+            />
+          </a>
 
           <div className="flex items-center gap-3.5 rounded-xl bg-white/75 backdrop-blur-sm border border-slate-200/80 px-4 py-3">
             <div className="w-9 h-9 rounded-lg bg-navy-primary flex items-center justify-center shrink-0">
