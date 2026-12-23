@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  AlertCircle,
   CheckCircle2,
   Lock,
   MessageCircle,
@@ -14,6 +15,11 @@ import { COMPANY_INFO } from "@/data/company";
 import { INDIA_STATES, INDIA_STATES_CITIES } from "@/data/indiaLocations";
 import { SectionHeading } from "@/components/SectionHeading";
 import { formatINR } from "@/lib/emi";
+import {
+  buildWhatsAppWebUrl,
+  sendEnquiryDirectToWhatsApp,
+  type WhatsAppDeliveryResult,
+} from "@/lib/whatsappDelivery";
 import type { EnquiryFormData } from "@/types";
 
 const LOAN_TYPE_OPTIONS = [
@@ -209,9 +215,7 @@ function buildEnquirySummary(data: EnquiryFormData): string {
 }
 
 function buildWhatsAppLink(whatsappDigits: string, data: EnquiryFormData): string {
-  return `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-    buildEnquirySummary(data)
-  )}`;
+  return buildWhatsAppWebUrl(whatsappDigits, buildEnquirySummary(data));
 }
 
 export function EnquiryFormSection({
@@ -225,6 +229,9 @@ export function EnquiryFormSection({
   });
   const [customCity, setCustomCity] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [deliveryResult, setDeliveryResult] =
+    useState<WhatsAppDeliveryResult | null>(null);
   const [submittedData, setSubmittedData] = useState<EnquiryFormData | null>(
     null
   );
@@ -271,8 +278,9 @@ export function EnquiryFormSection({
     });
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     const resolvedData: EnquiryFormData = {
       ...formData,
       city: isOtherCity ? customCity.trim() : formData.city,
@@ -283,10 +291,20 @@ export function EnquiryFormSection({
       return;
     }
     setErrors({});
-    setSubmittedData(resolvedData);
-
-    const whatsappUrl = buildWhatsAppLink(suratHq.whatsappDigits, resolvedData);
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setSubmitting(true);
+    try {
+      const outcome = await sendEnquiryDirectToWhatsApp({
+        source: "enquiry",
+        summaryText: buildEnquirySummary(resolvedData),
+        customerName: resolvedData.fullName.trim(),
+        customerPhone: `+91 ${normalizeIndianMobile(resolvedData.mobileNumber)}`,
+        loanType: resolvedData.loanType,
+      });
+      setDeliveryResult(outcome);
+      setSubmittedData(resolvedData);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleCopySummary = async () => {
@@ -306,6 +324,7 @@ export function EnquiryFormSection({
     setFormData({ ...INITIAL_FORM, loanType: defaultLoanType });
     setCustomCity("");
     setErrors({});
+    setDeliveryResult(null);
     setSubmittedData(null);
     setCopied(false);
   };
@@ -360,41 +379,76 @@ export function EnquiryFormSection({
           {submittedData ? (
             <div role="status" aria-live="polite" className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-b border-slate-200/80 pb-6">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-                  <CheckCircle2
-                    className="w-6 h-6 text-emerald-600"
-                    aria-hidden="true"
-                  />
+                <div
+                  className={`w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 ${
+                    deliveryResult?.status === "sent"
+                      ? "bg-emerald-50 border-emerald-200"
+                      : "bg-amber-50 border-amber-200"
+                  }`}
+                >
+                  {deliveryResult?.status === "sent" ? (
+                    <CheckCircle2
+                      className="w-6 h-6 text-emerald-600"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <AlertCircle
+                      className="w-6 h-6 text-amber-600"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
                 <div>
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-navy-primary">
-                    Ready to Send on WhatsApp
+                    {deliveryResult?.status === "sent"
+                      ? "Enquiry Sent Directly to WhatsApp"
+                      : "Direct Auto-Send Not Configured Yet"}
                   </h3>
                   <p className="text-sm text-ink-muted mt-1">
-                    Thank you, {submittedData.fullName}. WhatsApp has been
-                    opened with your pre-filled enquiry for{" "}
-                    <strong className="text-navy-primary">
-                      {suratHq.label} ({suratHq.phoneDisplay})
-                    </strong>{" "}
-                    (tap Send inside WhatsApp to deliver).
+                    {deliveryResult?.status === "sent" ? (
+                      <>
+                        Thank you, {submittedData.fullName}. Your enquiry has
+                        been delivered automatically to{" "}
+                        <strong className="text-navy-primary">
+                          {suratHq.label} ({suratHq.phoneDisplay})
+                        </strong>
+                        {deliveryResult.messageId
+                          ? ` (Ref: ${deliveryResult.messageId})`
+                          : ""}
+                        .
+                      </>
+                    ) : (
+                      <>
+                        {deliveryResult?.errorMessage ||
+                          "WhatsApp Cloud API / Twilio server credentials are not active on this host yet."}{" "}
+                        Use the fallback button below to send via WhatsApp App /
+                        Web so your enquiry reaches{" "}
+                        <strong className="text-navy-primary">
+                          {suratHq.phoneDisplay}
+                        </strong>
+                        .
+                      </>
+                    )}
                   </p>
                 </div>
               </div>
 
-              {/* Direct WhatsApp Button for Surat HQ */}
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={buildWhatsAppLink(suratHq.whatsappDigits, submittedData)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 text-sm font-semibold shadow-sm transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  <span>
-                    Send on WhatsApp ({suratHq.phoneDisplay})
-                  </span>
-                </a>
-              </div>
+              {/* Fallback WhatsApp Button when direct API is not configured or failed */}
+              {deliveryResult?.status !== "sent" && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={buildWhatsAppLink(suratHq.whatsappDigits, submittedData)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 text-sm font-semibold shadow-sm transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>
+                      Open WhatsApp Fallback ({suratHq.phoneDisplay})
+                    </span>
+                  </a>
+                </div>
+              )}
 
               {/* Structured Summary */}
               <div className="rounded-2xl border border-slate-200/80 bg-white/75 backdrop-blur-md p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
@@ -1253,8 +1307,8 @@ export function EnquiryFormSection({
                         </strong>{" "}
                         provides loan consultancy and application assistance,
                         that final loan approval and terms are decided by the
-                        respective lender, and that submitting will open
-                        WhatsApp with my enquiry summary.{" "}
+                        respective lender, and that submitting will send my
+                        enquiry details to the consultancy&apos;s WhatsApp desk.{" "}
                         <span className="text-red-600">*</span>
                       </span>
                     </label>
@@ -1279,13 +1333,18 @@ export function EnquiryFormSection({
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_10px_28px_rgba(16,35,63,0.18)] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
+                  disabled={submitting}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark disabled:opacity-60 disabled:cursor-not-allowed px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_10px_28px_rgba(16,35,63,0.18)] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer"
                 >
                   <MessageCircle
                     className="w-4 h-4 text-gold-light"
                     aria-hidden="true"
                   />
-                  <span>Submit &amp; Send on WhatsApp</span>
+                  <span>
+                    {submitting
+                      ? "Sending to WhatsApp..."
+                      : "Submit & Send on WhatsApp"}
+                  </span>
                 </button>
               </div>
             </form>
