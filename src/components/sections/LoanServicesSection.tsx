@@ -24,7 +24,7 @@ export function LoanServicesSection() {
 
         <div
           id="services-heading"
-          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="mt-12 flex flex-wrap justify-center gap-6"
         >
           {LOAN_SERVICES.map((service, index) => (
             <motion.article
@@ -34,7 +34,7 @@ export function LoanServicesSection() {
               viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.4, delay: index * 0.04 }}
               whileHover={{ y: -4 }}
-              className="group relative flex flex-col justify-between rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 shadow-[0_12px_34px_rgba(16,35,63,0.06)] hover:shadow-[0_18px_42px_rgba(16,35,63,0.12)] hover:border-gold/70 hover:bg-white/80 transition-all duration-300"
+              className="group relative w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] flex flex-col justify-between rounded-2xl border border-white/80 bg-white/65 backdrop-blur-xl p-6 shadow-[0_12px_34px_rgba(16,35,63,0.06)] hover:shadow-[0_18px_42px_rgba(16,35,63,0.12)] hover:border-gold/70 hover:bg-white/80 transition-all duration-300"
             >
               <div>
                 {/* Icon Badge */}
