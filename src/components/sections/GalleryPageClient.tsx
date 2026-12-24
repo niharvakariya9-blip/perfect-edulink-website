@@ -19,11 +19,6 @@ import { withBasePath } from "@/lib/basePath";
 
 const TABS: Array<{ key: GalleryCategoryKey; label: string; folderHint: string }> = [
   {
-    key: "achievement",
-    label: "ACHIEVEMENT",
-    folderHint: "public/awards",
-  },
-  {
     key: "activity",
     label: "ACTIVITY",
     folderHint: "public/gallery-photos/activity",
@@ -36,7 +31,7 @@ const TABS: Array<{ key: GalleryCategoryKey; label: string; folderHint: string }
 ];
 
 export function GalleryPageClient() {
-  const [activeTab, setActiveTab] = useState<GalleryCategoryKey>("happy-clients");
+  const [activeTab, setActiveTab] = useState<GalleryCategoryKey>("activity");
   const [data, setData] = useState<GalleryCategoriesData>(
     STATIC_GALLERY_CATEGORIES
   );
@@ -57,9 +52,6 @@ export function GalleryPageClient() {
             "happy-clients": Array.isArray(json["happy-clients"])
               ? json["happy-clients"]
               : [],
-            achievement: Array.isArray(json.achievement)
-              ? json.achievement
-              : STATIC_GALLERY_CATEGORIES.achievement,
           };
         }
       } catch {
@@ -100,7 +92,7 @@ export function GalleryPageClient() {
   };
 
   const photos = data[activeTab];
-  const currentTabMeta = TABS.find((t) => t.key === activeTab) ?? TABS[1];
+  const currentTabMeta = TABS.find((t) => t.key === activeTab) ?? TABS[0];
   const selectedPhoto =
     selectedIndex !== null && photos[selectedIndex]
       ? photos[selectedIndex]
@@ -149,7 +141,7 @@ export function GalleryPageClient() {
       {/* Tabs + Photo-Only Grid */}
       <section className="pb-16 sm:pb-24 bg-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {/* Tab Strip (ACHIEVEMENT | ACTIVITY | HAPPY CLIENTS) + Sync */}
+          {/* Tab Strip (ACTIVITY | HAPPY CLIENTS) + Sync */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 relative">
             <div
               role="tablist"

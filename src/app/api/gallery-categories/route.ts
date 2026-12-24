@@ -11,17 +11,10 @@ export const dynamic = "force-dynamic";
 
 const ALLOWED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif"]);
 
-function getCategoryFolder(category: GalleryCategoryKey): string {
-  if (category === "achievement") {
-    return path.join(process.cwd(), "public", "awards");
-  }
-  return path.join(process.cwd(), "public", "gallery-photos", category);
-}
-
 async function readCategoryPhotos(
   category: GalleryCategoryKey
 ): Promise<CategoryPhotoItem[]> {
-  const dir = getCategoryFolder(category);
+  const dir = path.join(process.cwd(), "public", "gallery-photos", category);
   try {
     const entries = await fs.readdir(dir, { withFileTypes: true });
     const files = entries
@@ -54,16 +47,14 @@ async function readCategoryPhotos(
 }
 
 export async function GET() {
-  const [activity, happyClients, achievement] = await Promise.all([
+  const [activity, happyClients] = await Promise.all([
     readCategoryPhotos("activity"),
     readCategoryPhotos("happy-clients"),
-    readCategoryPhotos("achievement"),
   ]);
 
   const payload: GalleryCategoriesData = {
     activity,
     "happy-clients": happyClients,
-    achievement,
   };
 
   return NextResponse.json(payload, {

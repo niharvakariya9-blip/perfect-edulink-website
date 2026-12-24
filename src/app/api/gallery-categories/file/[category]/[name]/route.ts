@@ -16,9 +16,6 @@ function resolveFolder(category: string): string | null {
   if (category === "activity" || category === "happy-clients") {
     return path.join(process.cwd(), "public", "gallery-photos", category);
   }
-  if (category === "achievement") {
-    return path.join(process.cwd(), "public", "awards");
-  }
   return null;
 }
 
