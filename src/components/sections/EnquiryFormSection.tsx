@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   AlertCircle,
   CheckCircle2,
@@ -38,31 +38,6 @@ const LOAN_TYPE_OPTIONS = [
   "Agriculture Loan",
 ];
 
-const EMPLOYMENT_OPTIONS = [
-  "Salaried",
-  "Self-Employed Professional",
-  "Business Owner / MSME",
-  "Student / Parent Co-Applicant",
-  "Farmer / Agri-Enterprise",
-  "Other",
-];
-
-const GUARDIAN_RELATION_OPTIONS = [
-  "Father",
-  "Mother",
-  "Legal Guardian",
-  "Spouse",
-  "Sibling / Other Relative",
-];
-
-const GUARDIAN_OCCUPATION_OPTIONS = [
-  "Salaried",
-  "Business / Self-Employed",
-  "Farmer / Agriculture",
-  "Retired / Pensioner",
-  "Other",
-];
-
 const CONTACT_METHOD_OPTIONS = ["WhatsApp", "Phone Call", "Email"];
 
 const INITIAL_FORM: EnquiryFormData = {
@@ -71,15 +46,8 @@ const INITIAL_FORM: EnquiryFormData = {
   email: "",
   city: "",
   state: "",
-  guardianName: "",
-  guardianRelation: "",
-  guardianMobile: "",
-  guardianOccupation: "",
-  guardianMonthlyIncome: "",
   loanType: "",
   requiredAmount: "",
-  employmentType: "",
-  monthlyIncome: "",
   preferredContactMethod: "",
   message: "",
   consent: false,
@@ -111,7 +79,8 @@ function validateEnquiryForm(data: EnquiryFormData): FormErrors {
       "Enter a valid 10-digit Indian mobile number starting with 6–9.";
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) {
+  const trimmedEmail = data.email.trim();
+  if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
     errors.email = "Please enter a valid email address.";
   }
 
@@ -127,33 +96,6 @@ function validateEnquiryForm(data: EnquiryFormData): FormErrors {
     errors.loanType = "Please select a loan type.";
   }
 
-  if (data.loanType === "Education Loan") {
-    if (!data.guardianName.trim() || data.guardianName.trim().length < 2) {
-      errors.guardianName =
-        "Please enter guardian / co-applicant full name (at least 2 characters).";
-    }
-    if (!data.guardianRelation) {
-      errors.guardianRelation = "Please select relationship with student.";
-    }
-    const normalizedGuardianMobile = normalizeIndianMobile(data.guardianMobile);
-    if (!/^[6-9]\d{9}$/.test(normalizedGuardianMobile)) {
-      errors.guardianMobile =
-        "Enter a valid 10-digit guardian mobile number starting with 6–9.";
-    }
-    if (!data.guardianOccupation) {
-      errors.guardianOccupation = "Please select guardian occupation.";
-    }
-    const gIncomeVal = Number(data.guardianMonthlyIncome);
-    if (
-      !data.guardianMonthlyIncome.trim() ||
-      !Number.isFinite(gIncomeVal) ||
-      gIncomeVal < 0
-    ) {
-      errors.guardianMonthlyIncome =
-        "Please enter a valid guardian monthly income (₹).";
-    }
-  }
-
   const amountVal = Number(data.requiredAmount);
   if (
     !data.requiredAmount.trim() ||
@@ -162,21 +104,6 @@ function validateEnquiryForm(data: EnquiryFormData): FormErrors {
   ) {
     errors.requiredAmount =
       "Enter a valid required loan amount (minimum ₹10,000).";
-  }
-
-  if (!data.employmentType) {
-    errors.employmentType = "Please select your employment type.";
-  }
-
-  if (data.loanType !== "Education Loan") {
-    const incomeVal = Number(data.monthlyIncome);
-    if (
-      !data.monthlyIncome.trim() ||
-      !Number.isFinite(incomeVal) ||
-      incomeVal < 0
-    ) {
-      errors.monthlyIncome = "Please enter a valid monthly income figure (₹).";
-    }
   }
 
   if (!data.preferredContactMethod) {
@@ -192,34 +119,17 @@ function validateEnquiryForm(data: EnquiryFormData): FormErrors {
 }
 
 function buildEnquirySummary(data: EnquiryFormData): string {
-  const isEducation = data.loanType === "Education Loan";
+  const emailDisplay = data.email.trim() || "Not provided";
   return [
     "PERFECT EDULINK PVT. LTD. — NEW LOAN ENQUIRY",
     "",
-    `Full Name: ${data.fullName.trim()}`,
+    `Student / Applicant Name: ${data.fullName.trim()}`,
     `Mobile Number: +91 ${normalizeIndianMobile(data.mobileNumber)}`,
-    `Email Address: ${data.email.trim()}`,
-    `City / State: ${data.city.trim()}, ${data.state.trim()}`,
-    ...(isEducation
-      ? [
-          "",
-          "Guardian / Co-Applicant Details:",
-          `Guardian Name: ${data.guardianName.trim()}`,
-          `Relationship: ${data.guardianRelation}`,
-          `Guardian Mobile: +91 ${normalizeIndianMobile(data.guardianMobile)}`,
-          `Guardian Occupation: ${data.guardianOccupation}`,
-          `Guardian Monthly Income: ${formatINR(
-            Number(data.guardianMonthlyIncome)
-          )}`,
-        ]
-      : []),
+    `Email Address: ${emailDisplay}`,
+    `State / City: ${data.state.trim()}, ${data.city.trim()}`,
     "",
     `Loan Type: ${data.loanType}`,
     `Required Loan Amount: ${formatINR(Number(data.requiredAmount))}`,
-    `Employment Type: ${data.employmentType}`,
-    ...(!isEducation
-      ? [`Monthly Income: ${formatINR(Number(data.monthlyIncome))}`]
-      : []),
     `Preferred Contact Method: ${data.preferredContactMethod}`,
     data.message.trim() ? `Message: ${data.message.trim()}` : "",
   ]
@@ -228,33 +138,15 @@ function buildEnquirySummary(data: EnquiryFormData): string {
 }
 
 function buildEmailFields(data: EnquiryFormData): Record<string, string> {
-  const isEducation = data.loanType === "Education Loan";
   const fields: Record<string, string> = {
-    "Full Name": data.fullName.trim(),
+    "Student / Applicant Name": data.fullName.trim(),
     "Mobile Number": `+91 ${normalizeIndianMobile(data.mobileNumber)}`,
-    "Email Address": data.email.trim(),
-    "City / State": `${data.city.trim()}, ${data.state.trim()}`,
+    "Email Address": data.email.trim() || "Not provided",
+    "State / City": `${data.state.trim()}, ${data.city.trim()}`,
     "Loan Type": data.loanType,
     "Required Loan Amount": formatINR(Number(data.requiredAmount)),
-    "Employment Type": data.employmentType,
     "Preferred Contact Method": data.preferredContactMethod,
   };
-
-  if (!isEducation) {
-    fields["Monthly Income"] = formatINR(Number(data.monthlyIncome));
-  }
-
-  if (isEducation) {
-    fields["Guardian Name"] = data.guardianName.trim();
-    fields["Relationship with Student"] = data.guardianRelation;
-    fields["Guardian Mobile"] = `+91 ${normalizeIndianMobile(
-      data.guardianMobile
-    )}`;
-    fields["Guardian Occupation"] = data.guardianOccupation;
-    fields["Guardian Monthly Income"] = formatINR(
-      Number(data.guardianMonthlyIncome)
-    );
-  }
 
   if (data.message.trim()) {
     fields["Message"] = data.message.trim();
@@ -283,7 +175,6 @@ export function EnquiryFormSection({
   );
   const [copied, setCopied] = useState(false);
 
-  const isEducationLoan = formData.loanType === "Education Loan";
   const availableCities = formData.state
     ? INDIA_STATES_CITIES[formData.state] ?? []
     : [];
@@ -298,9 +189,6 @@ export function EnquiryFormSection({
       if (field === "state") {
         next.city = "";
       }
-      if (field === "loanType" && value === "Education Loan") {
-        next.monthlyIncome = "";
-      }
       return next;
     });
     if (field === "state") {
@@ -314,17 +202,6 @@ export function EnquiryFormSection({
       delete next[field];
       if (field === "state") {
         delete next.city;
-      }
-      if (field === "loanType") {
-        if (value === "Education Loan") {
-          delete next.monthlyIncome;
-        } else {
-          delete next.guardianName;
-          delete next.guardianRelation;
-          delete next.guardianMobile;
-          delete next.guardianOccupation;
-          delete next.guardianMonthlyIncome;
-        }
       }
       return next;
     });
@@ -558,7 +435,7 @@ export function EnquiryFormSection({
                     Email Address
                   </span>
                   <span className="font-semibold text-navy-primary break-all">
-                    {submittedData.email}
+                    {submittedData.email.trim() || "Not provided"}
                   </span>
                 </div>
                 <div>
@@ -567,49 +444,6 @@ export function EnquiryFormSection({
                     {submittedData.city}, {submittedData.state}
                   </span>
                 </div>
-
-                {submittedData.loanType === "Education Loan" && (
-                  <>
-                    <div className="sm:col-span-2 pt-2 border-t border-slate-200/80">
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#9E7424]">
-                        Guardian / Co-Applicant Details
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-ink-muted block">
-                        Guardian Name &amp; Relation
-                      </span>
-                      <span className="font-semibold text-navy-primary">
-                        {submittedData.guardianName} (
-                        {submittedData.guardianRelation})
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-ink-muted block">
-                        Guardian Mobile
-                      </span>
-                      <span className="font-semibold text-navy-primary">
-                        +91 {normalizeIndianMobile(submittedData.guardianMobile)}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-ink-muted block">
-                        Guardian Occupation
-                      </span>
-                      <span className="font-semibold text-navy-primary">
-                        {submittedData.guardianOccupation}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-xs text-ink-muted block">
-                        Guardian Monthly Income
-                      </span>
-                      <span className="font-semibold text-navy-primary">
-                        {formatINR(Number(submittedData.guardianMonthlyIncome))}
-                      </span>
-                    </div>
-                  </>
-                )}
 
                 <div className="sm:col-span-2 pt-2 border-t border-slate-200/80">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#9E7424]">
@@ -630,26 +464,12 @@ export function EnquiryFormSection({
                     {formatINR(Number(submittedData.requiredAmount))}
                   </span>
                 </div>
-                <div>
+                <div className="sm:col-span-2">
                   <span className="text-xs text-ink-muted block">
-                    Employment Type
+                    Preferred Contact Method
                   </span>
                   <span className="font-semibold text-navy-primary">
-                    {submittedData.employmentType}
-                  </span>
-                </div>
-                <div>
-                  <span className="text-xs text-ink-muted block">
-                    {submittedData.loanType === "Education Loan"
-                      ? "Preferred Contact Method"
-                      : "Monthly Income & Contact"}
-                  </span>
-                  <span className="font-semibold text-navy-primary">
-                    {submittedData.loanType === "Education Loan"
-                      ? submittedData.preferredContactMethod
-                      : `${formatINR(Number(submittedData.monthlyIncome))} · ${
-                          submittedData.preferredContactMethod
-                        }`}
+                    {submittedData.preferredContactMethod}
                   </span>
                 </div>
                 {submittedData.message.trim() && (
@@ -715,7 +535,8 @@ export function EnquiryFormSection({
                       htmlFor="enquiry-fullName"
                       className="block text-sm font-semibold text-navy-primary mb-1.5"
                     >
-                      Full Name <span className="text-red-600">*</span>
+                      Student / Applicant Name{" "}
+                      <span className="text-red-600">*</span>
                     </label>
                     <input
                       id="enquiry-fullName"
@@ -781,7 +602,7 @@ export function EnquiryFormSection({
                       htmlFor="enquiry-email"
                       className="block text-sm font-semibold text-navy-primary mb-1.5"
                     >
-                      Email Address <span className="text-red-600">*</span>
+                      Email Address (Optional)
                     </label>
                     <input
                       id="enquiry-email"
@@ -989,80 +810,7 @@ export function EnquiryFormSection({
                     )}
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="enquiry-employmentType"
-                      className="block text-sm font-semibold text-navy-primary mb-1.5"
-                    >
-                      Employment Type <span className="text-red-600">*</span>
-                    </label>
-                    <select
-                      id="enquiry-employmentType"
-                      name="employmentType"
-                      value={formData.employmentType}
-                      onChange={(e) =>
-                        handleFieldChange("employmentType", e.target.value)
-                      }
-                      aria-invalid={Boolean(errors.employmentType)}
-                      aria-describedby={
-                        errors.employmentType ? "err-employmentType" : undefined
-                      }
-                      className={inputBaseClass(Boolean(errors.employmentType))}
-                    >
-                      <option value="">Select Employment Type</option>
-                      {EMPLOYMENT_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
-                          {opt}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.employmentType && (
-                      <p
-                        id="err-employmentType"
-                        className="mt-1.5 text-xs font-medium text-red-600"
-                      >
-                        {errors.employmentType}
-                      </p>
-                    )}
-                  </div>
-
-                  {!isEducationLoan && (
-                    <div>
-                      <label
-                        htmlFor="enquiry-monthlyIncome"
-                        className="block text-sm font-semibold text-navy-primary mb-1.5"
-                      >
-                        Monthly Income (₹){" "}
-                        <span className="text-red-600">*</span>
-                      </label>
-                      <input
-                        id="enquiry-monthlyIncome"
-                        name="monthlyIncome"
-                        type="number"
-                        min={0}
-                        placeholder="e.g., 75000"
-                        value={formData.monthlyIncome}
-                        onChange={(e) =>
-                          handleFieldChange("monthlyIncome", e.target.value)
-                        }
-                        aria-invalid={Boolean(errors.monthlyIncome)}
-                        aria-describedby={
-                          errors.monthlyIncome ? "err-monthlyIncome" : undefined
-                        }
-                        className={inputBaseClass(Boolean(errors.monthlyIncome))}
-                      />
-                      {errors.monthlyIncome && (
-                        <p
-                          id="err-monthlyIncome"
-                          className="mt-1.5 text-xs font-medium text-red-600"
-                        >
-                          {errors.monthlyIncome}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  <div className={isEducationLoan ? "" : "sm:col-span-2"}>
+                  <div className="sm:col-span-2">
                     <label
                       htmlFor="enquiry-contactMethod"
                       className="block text-sm font-semibold text-navy-primary mb-1.5"
@@ -1108,244 +856,6 @@ export function EnquiryFormSection({
                   </div>
                 </div>
               </div>
-
-              {/* Conditional Guardian / Co-Applicant Section for Education Loan */}
-              <AnimatePresence initial={false}>
-                {isEducationLoan && (
-                  <motion.div
-                    key="guardian-details-block"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="rounded-2xl border border-gold/55 bg-white/75 backdrop-blur-md p-5 sm:p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80 mb-5">
-                        <div className="flex items-center gap-3">
-                          <span className="w-7 h-7 rounded-lg bg-gold text-navy-dark text-xs font-bold flex items-center justify-center">
-                            ED
-                          </span>
-                          <h3 className="font-heading text-lg font-bold text-navy-primary">
-                            Guardian / Co-Applicant Details
-                          </h3>
-                        </div>
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-light bg-navy-primary px-2.5 py-1 rounded-full">
-                          Required for Education Loan
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        <div className="sm:col-span-2">
-                          <label
-                            htmlFor="enquiry-guardianName"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
-                          >
-                            Guardian / Parent Full Name{" "}
-                            <span className="text-red-600">*</span>
-                          </label>
-                          <input
-                            id="enquiry-guardianName"
-                            name="guardianName"
-                            type="text"
-                            placeholder="Enter guardian or co-applicant full name"
-                            value={formData.guardianName}
-                            onChange={(e) =>
-                              handleFieldChange("guardianName", e.target.value)
-                            }
-                            aria-invalid={Boolean(errors.guardianName)}
-                            aria-describedby={
-                              errors.guardianName ? "err-guardianName" : undefined
-                            }
-                            className={inputBaseClass(
-                              Boolean(errors.guardianName)
-                            )}
-                          />
-                          {errors.guardianName && (
-                            <p
-                              id="err-guardianName"
-                              className="mt-1.5 text-xs font-medium text-red-600"
-                            >
-                              {errors.guardianName}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="enquiry-guardianRelation"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
-                          >
-                            Relationship with Student{" "}
-                            <span className="text-red-600">*</span>
-                          </label>
-                          <select
-                            id="enquiry-guardianRelation"
-                            name="guardianRelation"
-                            value={formData.guardianRelation}
-                            onChange={(e) =>
-                              handleFieldChange(
-                                "guardianRelation",
-                                e.target.value
-                              )
-                            }
-                            aria-invalid={Boolean(errors.guardianRelation)}
-                            aria-describedby={
-                              errors.guardianRelation
-                                ? "err-guardianRelation"
-                                : undefined
-                            }
-                            className={inputBaseClass(
-                              Boolean(errors.guardianRelation)
-                            )}
-                          >
-                            <option value="">Select Relationship</option>
-                            {GUARDIAN_RELATION_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>
-                                {opt}
-                              </option>
-                            ))}
-                          </select>
-                          {errors.guardianRelation && (
-                            <p
-                              id="err-guardianRelation"
-                              className="mt-1.5 text-xs font-medium text-red-600"
-                            >
-                              {errors.guardianRelation}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="enquiry-guardianMobile"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
-                          >
-                            Guardian Mobile Number{" "}
-                            <span className="text-red-600">*</span>
-                          </label>
-                          <input
-                            id="enquiry-guardianMobile"
-                            name="guardianMobile"
-                            type="tel"
-                            placeholder="10-digit guardian mobile number"
-                            value={formData.guardianMobile}
-                            onChange={(e) =>
-                              handleFieldChange(
-                                "guardianMobile",
-                                e.target.value
-                              )
-                            }
-                            aria-invalid={Boolean(errors.guardianMobile)}
-                            aria-describedby={
-                              errors.guardianMobile
-                                ? "err-guardianMobile"
-                                : undefined
-                            }
-                            className={inputBaseClass(
-                              Boolean(errors.guardianMobile)
-                            )}
-                          />
-                          {errors.guardianMobile && (
-                            <p
-                              id="err-guardianMobile"
-                              className="mt-1.5 text-xs font-medium text-red-600"
-                            >
-                              {errors.guardianMobile}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="enquiry-guardianOccupation"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
-                          >
-                            Guardian Occupation{" "}
-                            <span className="text-red-600">*</span>
-                          </label>
-                          <select
-                            id="enquiry-guardianOccupation"
-                            name="guardianOccupation"
-                            value={formData.guardianOccupation}
-                            onChange={(e) =>
-                              handleFieldChange(
-                                "guardianOccupation",
-                                e.target.value
-                              )
-                            }
-                            aria-invalid={Boolean(errors.guardianOccupation)}
-                            aria-describedby={
-                              errors.guardianOccupation
-                                ? "err-guardianOccupation"
-                                : undefined
-                            }
-                            className={inputBaseClass(
-                              Boolean(errors.guardianOccupation)
-                            )}
-                          >
-                            <option value="">Select Guardian Occupation</option>
-                            {GUARDIAN_OCCUPATION_OPTIONS.map((opt) => (
-                              <option key={opt} value={opt}>
-                                {opt}
-                              </option>
-                            ))}
-                          </select>
-                          {errors.guardianOccupation && (
-                            <p
-                              id="err-guardianOccupation"
-                              className="mt-1.5 text-xs font-medium text-red-600"
-                            >
-                              {errors.guardianOccupation}
-                            </p>
-                          )}
-                        </div>
-
-                        <div>
-                          <label
-                            htmlFor="enquiry-guardianIncome"
-                            className="block text-sm font-semibold text-navy-primary mb-1.5"
-                          >
-                            Guardian Monthly Income (₹){" "}
-                            <span className="text-red-600">*</span>
-                          </label>
-                          <input
-                            id="enquiry-guardianIncome"
-                            name="guardianMonthlyIncome"
-                            type="number"
-                            min={0}
-                            placeholder="e.g., 80000"
-                            value={formData.guardianMonthlyIncome}
-                            onChange={(e) =>
-                              handleFieldChange(
-                                "guardianMonthlyIncome",
-                                e.target.value
-                              )
-                            }
-                            aria-invalid={Boolean(errors.guardianMonthlyIncome)}
-                            aria-describedby={
-                              errors.guardianMonthlyIncome
-                                ? "err-guardianIncome"
-                                : undefined
-                            }
-                            className={inputBaseClass(
-                              Boolean(errors.guardianMonthlyIncome)
-                            )}
-                          />
-                          {errors.guardianMonthlyIncome && (
-                            <p
-                              id="err-guardianIncome"
-                              className="mt-1.5 text-xs font-medium text-red-600"
-                            >
-                              {errors.guardianMonthlyIncome}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
 
               {/* Section 3: Additional Details */}
               <div>

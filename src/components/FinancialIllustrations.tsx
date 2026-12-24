@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -76,17 +77,29 @@ export function HeroFinancialIllustration() {
 
         {/* 3 Clean Light Glass Pillar Rows */}
         <div className="space-y-3">
-          <div className="flex items-center gap-3.5 rounded-xl bg-white/75 backdrop-blur-sm border border-slate-200/80 px-4 py-3">
-            <div className="w-9 h-9 rounded-lg bg-navy-primary flex items-center justify-center shrink-0">
-              <Compass className="w-4 h-4 text-gold-light" aria-hidden="true" />
+          <Link
+            href="/#services"
+            aria-label="Explore Consultancy Across Focused Loan Categories"
+            className="group flex items-center justify-between gap-3.5 rounded-xl bg-white/75 backdrop-blur-sm border border-slate-200/80 px-4 py-3 hover:border-gold hover:bg-white transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-9 h-9 rounded-lg bg-navy-primary flex items-center justify-center shrink-0">
+                <Compass className="w-4 h-4 text-gold-light" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-navy-primary group-hover:text-navy-dark">
+                  Category Assessment
+                </p>
+                <p className="text-xs text-ink-muted">
+                  Aligning loan structures with your financial goal
+                </p>
+              </div>
             </div>
-            <div>
-              <p className="text-sm font-semibold text-navy-primary">Category Assessment</p>
-              <p className="text-xs text-ink-muted">
-                Aligning loan structures with your financial goal
-              </p>
-            </div>
-          </div>
+            <ArrowUpRight
+              className="w-4 h-4 text-[#9E7424] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </Link>
 
           <a
             href={withBasePath(

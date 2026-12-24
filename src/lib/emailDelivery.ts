@@ -113,7 +113,9 @@ export async function sendEnquiryDirectToEmail(
             access_key: web3Key,
             subject: payload.subject,
             from_name: payload.senderName,
-            replyto: payload.senderEmail,
+            ...(payload.senderEmail.trim()
+              ? { replyto: payload.senderEmail.trim() }
+              : {}),
             ...payload.fields,
           }),
         },
@@ -148,7 +150,9 @@ export async function sendEnquiryDirectToEmail(
         },
         body: JSON.stringify({
           _subject: payload.subject,
-          _replyto: payload.senderEmail,
+          ...(payload.senderEmail.trim()
+            ? { _replyto: payload.senderEmail.trim() }
+            : {}),
           _template: "table",
           _captcha: "false",
           ...payload.fields,

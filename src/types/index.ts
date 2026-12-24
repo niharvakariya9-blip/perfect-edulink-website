@@ -63,15 +63,8 @@ export interface EnquiryFormData {
   email: string;
   city: string;
   state: string;
-  guardianName: string;
-  guardianRelation: string;
-  guardianMobile: string;
-  guardianOccupation: string;
-  guardianMonthlyIncome: string;
   loanType: string;
   requiredAmount: string;
-  employmentType: string;
-  monthlyIncome: string;
   preferredContactMethod: string;
   message: string;
   consent: boolean;
