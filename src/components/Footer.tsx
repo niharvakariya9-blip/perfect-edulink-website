@@ -190,10 +190,17 @@ export function Footer() {
 
         {/* Bottom Legal & Copyright Bar */}
         <div className="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
-          <p>
-            &copy; {currentYear} {COMPANY_INFO.fullName} All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="text-center sm:text-left space-y-1">
+            <p>
+              &copy; {currentYear} {COMPANY_INFO.fullName} All rights reserved.
+            </p>
+            <p className="text-[11px] text-ink-muted/90">
+              Official Website — Personalized Education, Home, Mortgage,
+              Agriculture &amp; Government Loan (4%) Consultancy (Surat HQ &amp;
+              Ahmedabad).
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-6 shrink-0">
             <Link
               href="/privacy-policy"
               className="hover:text-navy-primary transition-colors"

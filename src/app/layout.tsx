@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s | Perfect Edulink Pvt. Ltd.",
   },
   description:
-    "Perfect Edulink Pvt. Ltd. provides personalized loan consultancy, documentation guidance, and application assistance across education, home, mortgage, and agriculture loan categories.",
+    "Official website of Perfect EduLink Pvt. Ltd. (Surat & Ahmedabad) — trusted consultancy for Education, Home, Mortgage, Agriculture & Government Loan (4%).",
   keywords: [
     "Perfect Edulink Pvt. Ltd.",
     "Loan Consultancy India",
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     siteName: "Perfect Edulink Pvt. Ltd.",
     title: "Perfect Edulink Pvt. Ltd. | Reach Your Dream With Loan",
     description:
-      "Simplify your loan journey with personalized consultancy, documentation checklists, EMI planning, and dedicated application assistance.",
+      "Official website of Perfect EduLink Pvt. Ltd. (Surat & Ahmedabad) — personalized loan consultancy, documentation checklists, EMI planning, and application assistance.",
   },
 };
 
