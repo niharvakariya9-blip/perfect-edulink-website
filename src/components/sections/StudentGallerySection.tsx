@@ -128,19 +128,19 @@ export function StudentGallerySection() {
       className="scroll-mt-28 py-14 sm:py-20 bg-transparent border-t border-navy-primary/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header + Horizontal Scroll Controls */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        {/* Centered Header + Scroll Controls */}
+        <div className="space-y-6">
           <SectionHeading
             eyebrow="Student Gallery"
             title="Education Loan Milestones"
             subtitle="Swipe or scroll horizontally and click any photo to inspect it in full view."
-            align="left"
+            align="center"
             theme="light"
           />
 
           <div
             id="gallery-heading"
-            className="flex items-center gap-2.5 self-start md:self-end"
+            className="flex items-center justify-center sm:justify-end gap-2.5"
           >
             <button
               type="button"

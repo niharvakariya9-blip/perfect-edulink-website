@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { Mail, MapPin, Clock, ShieldAlert } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Clock,
+  ShieldAlert,
+  MessageCircle,
+  Globe,
+  Phone,
+} from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { COMPANY_INFO } from "@/data/company";
 import { LOAN_SERVICES } from "@/data/services";
@@ -32,6 +40,36 @@ export function Footer() {
             </p>
             <div className="inline-flex items-center gap-2 rounded-lg border border-gold/45 bg-gold/15 backdrop-blur-md px-3.5 py-2 text-xs font-medium text-navy-primary">
               <span>Loan Consultancy &amp; Application Assistance</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href={COMPANY_INFO.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp Perfect EduLink Pvt. Ltd."
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white/80 hover:border-gold px-3 py-1.5 text-xs font-semibold text-navy-primary transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={COMPANY_INFO.branches[0].mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Google Business Profile"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white/80 hover:border-gold px-3 py-1.5 text-xs font-semibold text-navy-primary transition-colors"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#9E7424]" aria-hidden="true" />
+                <span>Google Profile</span>
+              </a>
+              <a
+                href={COMPANY_INFO.contact.phoneHref}
+                aria-label="Call Surat Head Office"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/90 bg-white/80 hover:border-gold px-3 py-1.5 text-xs font-semibold text-navy-primary transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#9E7424]" aria-hidden="true" />
+                <span>Call HQ</span>
+              </a>
             </div>
           </div>
 
