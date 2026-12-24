@@ -1,0 +1,4 @@
+:HL["/perfect-edulink-website/_next/static/css/350f905dc777014d.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"privacy-policy","h":64,"c":"$Q2"}]]
+0:{"b":"ZhFIsW-aZbJ95_lbkDYt4","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
