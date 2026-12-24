@@ -79,6 +79,18 @@ export function HeroFinancialIllustration() {
         <div className="space-y-3">
           <Link
             href="/#services"
+            onClick={(e) => {
+              const target = document.getElementById("services");
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+                window.history.replaceState(
+                  null,
+                  "",
+                  `${window.location.pathname}#services`
+                );
+              }
+            }}
             aria-label="Explore Consultancy Across Focused Loan Categories"
             className="group flex items-center justify-between gap-3.5 rounded-xl bg-white/75 backdrop-blur-sm border border-slate-200/80 px-4 py-3 hover:border-gold hover:bg-white transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
