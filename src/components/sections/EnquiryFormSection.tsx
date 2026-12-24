@@ -28,7 +28,7 @@ const LOAN_TYPE_OPTIONS = [
   "Home Loan",
   "Mortgage Loan",
   "Agriculture Loan",
-  "Government Loan",
+  "Government Loan (4%)",
 ];
 
 const CONTACT_METHOD_OPTIONS = ["WhatsApp", "Phone Call", "Email"];

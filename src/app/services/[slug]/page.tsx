@@ -54,7 +54,7 @@ export default async function ServiceDetailPage({
   const isEducationLoan = service.slug === "education-loan";
   const isGovernmentLoan = service.slug === "government-loan";
   const heroHeading = isGovernmentLoan
-    ? "Gujarat Government 4% Loan"
+    ? "Government Loan (4%)"
     : service.title;
 
   return (
@@ -81,7 +81,7 @@ export default async function ServiceDetailPage({
                 </div>
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9E7424]">
                   {isGovernmentLoan
-                    ? "Home / Gujarat Government 4% Loan"
+                    ? "Home / Government Loan (4%)"
                     : "Loan Consultancy Service"}
                 </span>
               </div>

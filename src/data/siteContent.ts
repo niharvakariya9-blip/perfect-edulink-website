@@ -48,7 +48,7 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
     id: "multiple-categories",
     title: "Multiple Loan Categories",
     description:
-      "From education and home loans to mortgage, agriculture, and government loan schemes, explore guidance across five focused categories in one place.",
+      "From education and home loans to mortgage, agriculture, and Government Loan (4%) schemes, explore guidance across five focused categories in one place.",
     iconName: "grid",
   },
   {
@@ -116,7 +116,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "which-loan-services",
     question: "Which loan services are available?",
     answer:
-      "We offer consultancy and application assistance across five focused categories: Education Loan, Home Loan, Mortgage Loan, Agriculture Loan, and Government Loan (Gujarat Government 4% Education Loan scheme).",
+      "We offer consultancy and application assistance across five focused categories: Education Loan, Home Loan, Mortgage Loan, Agriculture Loan, and Government Loan (4%) (Gujarat Government 4% Education Loan scheme).",
   },
   {
     id: "what-documents-required",

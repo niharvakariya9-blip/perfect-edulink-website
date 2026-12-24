@@ -18,7 +18,7 @@ export function LoanServicesSection() {
         <SectionHeading
           eyebrow="Loan Solutions"
           title="Consultancy Across Focused Loan Categories"
-          subtitle="Explore structured guidance and documentation assistance across Education, Home, Mortgage, Agriculture, and Government Loan solutions."
+          subtitle="Explore structured guidance and documentation assistance across Education, Home, Mortgage, Agriculture, and Government Loan (4%) solutions."
           theme="light"
         />
 

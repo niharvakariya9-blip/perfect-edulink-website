@@ -151,8 +151,8 @@ export const LOAN_SERVICES: LoanService[] = [
   },
   {
     slug: "government-loan",
-    title: "Government Loan",
-    shortTitle: "Government Loan",
+    title: "Government Loan (4%)",
+    shortTitle: "Government Loan (4%)",
     icon: "landmark",
     tagline: "Gujarat Government 4% Education Loan Scheme",
     shortDescription:

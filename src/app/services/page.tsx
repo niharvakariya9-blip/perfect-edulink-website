@@ -7,7 +7,7 @@ import { ServiceIcon } from "@/components/ServiceIcon";
 export const metadata: Metadata = {
   title: "Loan Services",
   description:
-    "Explore our loan consultancy categories at Perfect Edulink Pvt. Ltd.: Education Loan, Home Loan, Mortgage Loan, Agriculture Loan, and Government Loan.",
+    "Explore our loan consultancy categories at Perfect Edulink Pvt. Ltd.: Education Loan, Home Loan, Mortgage Loan, Agriculture Loan, and Government Loan (4%).",
 };
 
 export default function ServicesOverviewPage() {

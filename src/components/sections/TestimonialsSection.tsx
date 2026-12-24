@@ -222,17 +222,17 @@ export function TestimonialsSection() {
       className="py-16 sm:py-24 bg-transparent border-t border-navy-primary/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header + Google Rating Badge + Scroll Controls (matches Education Loan Milestones) */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3">
+        {/* Centered Header + Google Rating Badge + Scroll Controls */}
+        <div className="space-y-6">
+          <div className="flex flex-col items-center text-center space-y-4">
             <SectionHeading
               eyebrow="Google Reviews"
               title="Customer Feedback Showcase"
               subtitle="Verified Google Business Profile reviews from students and borrowers assisted by Perfect EduLink Pvt. Ltd."
-              align="left"
+              align="center"
               theme="light"
             />
-            <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/85 bg-white/75 backdrop-blur-md px-4 py-1.5 text-xs sm:text-sm shadow-sm">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-white/85 bg-white/75 backdrop-blur-md px-4 py-1.5 text-xs sm:text-sm shadow-sm">
               <GoogleBadgeIcon />
               <span className="font-bold text-navy-primary">
                 {state.rating !== null ? state.rating.toFixed(1) : "5.0"}
@@ -246,7 +246,7 @@ export function TestimonialsSection() {
 
           <div
             id="testimonials-heading"
-            className="flex flex-wrap items-center gap-2.5 self-start md:self-end"
+            className="flex flex-wrap items-center justify-center sm:justify-end gap-2.5"
           >
             <a
               href={state.googleMapsUrl}

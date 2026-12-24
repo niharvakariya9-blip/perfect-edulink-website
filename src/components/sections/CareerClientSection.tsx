@@ -12,15 +12,10 @@ import {
   FileText,
   Mail,
   MapPin,
-  Pencil,
-  Plus,
   Send,
-  Settings2,
-  Trash2,
   TrendingUp,
   Upload,
   Users,
-  X,
 } from "lucide-react";
 import careerJobsFallback from "../../../public/data/career-jobs.json";
 import { COMPANY_INFO } from "@/data/company";
@@ -96,23 +91,6 @@ function normalizeIndianMobile(raw: string): string {
 
 export function CareerClientSection() {
   const [jobs, setJobs] = useState<CareerJob[]>(careerJobsFallback.jobs);
-
-  // Admin Vacancy Manager State
-  const [adminOpen, setAdminOpen] = useState(false);
-  const [adminKey, setAdminKey] = useState("");
-  const [editingJobId, setEditingJobId] = useState<string | null>(null);
-  const [jobDraft, setJobDraft] = useState({
-    title: "",
-    location: "Surat Head Office / Ahmedabad Branch",
-    employmentType: "Full-Time",
-    experience: "",
-    description: "",
-  });
-  const [adminBusy, setAdminBusy] = useState(false);
-  const [adminMessage, setAdminMessage] = useState<{
-    type: "ok" | "err";
-    text: string;
-  } | null>(null);
 
   // Application Form State
   const [formData, setFormData] = useState<ApplicationFormState>({
@@ -362,118 +340,6 @@ export function CareerClientSection() {
     }
   };
 
-  const resetJobDraft = () => {
-    setEditingJobId(null);
-    setJobDraft({
-      title: "",
-      location: "Surat Head Office / Ahmedabad Branch",
-      employmentType: "Full-Time",
-      experience: "",
-      description: "",
-    });
-  };
-
-  const handleSaveVacancy = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (adminBusy) return;
-    setAdminMessage(null);
-    setAdminBusy(true);
-    try {
-      const headers: Record<string, string> = {
-        "Content-Type": "application/json",
-      };
-      if (adminKey.trim()) {
-        headers["x-admin-key"] = adminKey.trim();
-      }
-      const method = editingJobId ? "PUT" : "POST";
-      const body = editingJobId
-        ? { id: editingJobId, ...jobDraft }
-        : jobDraft;
-      const res = await fetch(withBasePath("/api/career/jobs"), {
-        method,
-        headers,
-        body: JSON.stringify(body),
-      });
-      const ct = res.headers.get("content-type") || "";
-      if (!ct.includes("application/json")) {
-        setAdminMessage({
-          type: "err",
-          text: "Vacancy management API requires a running Node/Next.js server (edit public/data/career-jobs.json directly for static hosting).",
-        });
-        return;
-      }
-      const data = (await res.json()) as {
-        ok?: boolean;
-        jobs?: CareerJob[];
-        error?: string;
-      };
-      if (!res.ok || !data.ok) {
-        setAdminMessage({
-          type: "err",
-          text: data.error || "Failed to update job openings.",
-        });
-        return;
-      }
-      if (Array.isArray(data.jobs)) {
-        setJobs(data.jobs);
-      }
-      setAdminMessage({
-        type: "ok",
-        text: editingJobId
-          ? "Vacancy updated successfully."
-          : "New vacancy added successfully.",
-      });
-      resetJobDraft();
-    } catch {
-      setAdminMessage({
-        type: "err",
-        text: "Unable to connect to the Vacancy Admin API.",
-      });
-    } finally {
-      setAdminBusy(false);
-    }
-  };
-
-  const handleDeleteVacancy = async (id: string) => {
-    if (adminBusy) return;
-    setAdminMessage(null);
-    setAdminBusy(true);
-    try {
-      const headers: Record<string, string> = {};
-      if (adminKey.trim()) {
-        headers["x-admin-key"] = adminKey.trim();
-      }
-      const res = await fetch(
-        withBasePath(`/api/career/jobs?id=${encodeURIComponent(id)}`),
-        { method: "DELETE", headers }
-      );
-      const data = (await res.json().catch(() => null)) as {
-        ok?: boolean;
-        jobs?: CareerJob[];
-        error?: string;
-      } | null;
-      if (!res.ok || !data?.ok) {
-        setAdminMessage({
-          type: "err",
-          text: data?.error || "Failed to remove vacancy.",
-        });
-        return;
-      }
-      if (Array.isArray(data.jobs)) {
-        setJobs(data.jobs);
-      }
-      if (editingJobId === id) resetJobDraft();
-      setAdminMessage({ type: "ok", text: "Vacancy removed." });
-    } catch {
-      setAdminMessage({
-        type: "err",
-        text: "Unable to connect to the Vacancy Admin API.",
-      });
-    } finally {
-      setAdminBusy(false);
-    }
-  };
-
   const inputClass = (hasError: boolean) =>
     `w-full rounded-xl border bg-white/85 backdrop-blur-md px-4 py-2.5 text-sm text-navy-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 transition-colors ${
       hasError
@@ -567,203 +433,21 @@ export function CareerClientSection() {
         </div>
       </section>
 
-      {/* 3. Current Job Openings (Manageable via Admin Vacancy Manager) */}
+      {/* 3. Current Job Openings */}
       <section
         id="openings"
         className="scroll-mt-28 py-14 sm:py-20 bg-transparent border-t border-navy-primary/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#9E7424]">
-                <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Current Job Openings</span>
-              </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-primary">
-                Open Positions
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setAdminOpen((prev) => !prev);
-                setAdminMessage(null);
-              }}
-              className="inline-flex items-center gap-2 self-start sm:self-auto rounded-xl border border-navy-primary/20 bg-white/80 hover:bg-white hover:border-gold px-4 py-2.5 text-xs font-semibold text-navy-primary shadow-sm transition-colors cursor-pointer"
-            >
-              <Settings2
-                className="w-4 h-4 text-[#9E7424]"
-                aria-hidden="true"
-              />
-              <span>
-                {adminOpen ? "Close Admin Panel" : "Manage Vacancies (Admin)"}
-              </span>
-            </button>
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#9E7424]">
+              <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Current Job Openings</span>
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-navy-primary">
+              Open Positions
+            </h2>
           </div>
-
-          {/* Admin Panel for Adding / Editing / Removing Vacancies */}
-          {adminOpen && (
-            <div className="rounded-3xl border border-gold/55 bg-white/85 backdrop-blur-xl p-6 sm:p-8 shadow-[0_18px_45px_rgba(16,35,63,0.1)] space-y-6">
-              <div className="flex items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
-                <div>
-                  <h3 className="font-heading text-lg font-bold text-navy-primary">
-                    Admin Vacancy Manager
-                  </h3>
-                  <p className="text-xs text-ink-muted">
-                    Add, edit, or remove job openings cleanly. Changes update{" "}
-                    <code className="font-mono">public/data/career-jobs.json</code>.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setAdminOpen(false)}
-                  aria-label="Close admin panel"
-                  className="w-8 h-8 rounded-lg border border-slate-200 flex items-center justify-center text-navy-primary hover:border-gold cursor-pointer"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-
-              {adminMessage && (
-                <div
-                  className={`rounded-xl px-4 py-3 text-xs sm:text-sm font-medium border ${
-                    adminMessage.type === "ok"
-                      ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                      : "bg-red-50 border-red-200 text-red-700"
-                  }`}
-                >
-                  {adminMessage.text}
-                </div>
-              )}
-
-              <form onSubmit={handleSaveVacancy} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-navy-primary mb-1">
-                      Job Title *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g., Education Loan Counsellor"
-                      value={jobDraft.title}
-                      onChange={(e) =>
-                        setJobDraft((d) => ({ ...d, title: e.target.value }))
-                      }
-                      className={inputClass(false)}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-navy-primary mb-1">
-                      Location *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g., Surat / Ahmedabad"
-                      value={jobDraft.location}
-                      onChange={(e) =>
-                        setJobDraft((d) => ({ ...d, location: e.target.value }))
-                      }
-                      className={inputClass(false)}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-navy-primary mb-1">
-                      Employment Type *
-                    </label>
-                    <select
-                      value={jobDraft.employmentType}
-                      onChange={(e) =>
-                        setJobDraft((d) => ({
-                          ...d,
-                          employmentType: e.target.value,
-                        }))
-                      }
-                      className={inputClass(false)}
-                    >
-                      <option value="Full-Time">Full-Time</option>
-                      <option value="Part-Time">Part-Time</option>
-                      <option value="Internship">Internship</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-navy-primary mb-1">
-                      Experience Requirement *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g., 0–3 Years Experience"
-                      value={jobDraft.experience}
-                      onChange={(e) =>
-                        setJobDraft((d) => ({
-                          ...d,
-                          experience: e.target.value,
-                        }))
-                      }
-                      className={inputClass(false)}
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="sm:col-span-2">
-                    <label className="block text-xs font-semibold text-navy-primary mb-1">
-                      Short Role Summary (Optional)
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Brief summary of responsibilities..."
-                      value={jobDraft.description}
-                      onChange={(e) =>
-                        setJobDraft((d) => ({
-                          ...d,
-                          description: e.target.value,
-                        }))
-                      }
-                      className={inputClass(false)}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-navy-primary mb-1">
-                      Admin Passcode (Optional on localhost)
-                    </label>
-                    <input
-                      type="password"
-                      placeholder="Set CAREER_ADMIN_KEY if remote"
-                      value={adminKey}
-                      onChange={(e) => setAdminKey(e.target.value)}
-                      className={inputClass(false)}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="submit"
-                    disabled={adminBusy}
-                    className="inline-flex items-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark text-white px-5 py-2.5 text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    <Plus className="w-4 h-4 text-gold-light" aria-hidden="true" />
-                    <span>
-                      {editingJobId ? "Update Vacancy" : "Add Vacancy"}
-                    </span>
-                  </button>
-                  {editingJobId && (
-                    <button
-                      type="button"
-                      onClick={resetJobDraft}
-                      className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-navy-primary hover:bg-slate-50 cursor-pointer"
-                    >
-                      Cancel Edit
-                    </button>
-                  )}
-                </div>
-              </form>
-            </div>
-          )}
 
           {/* Job Opening Cards */}
           {jobs.length === 0 ? (
@@ -788,36 +472,6 @@ export function CareerClientSection() {
                           {job.title}
                         </h3>
                       </div>
-
-                      {adminOpen && (
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingJobId(job.id);
-                              setJobDraft({
-                                title: job.title,
-                                location: job.location,
-                                employmentType: job.employmentType,
-                                experience: job.experience,
-                                description: job.description || "",
-                              });
-                            }}
-                            aria-label={`Edit ${job.title}`}
-                            className="w-8 h-8 rounded-lg border border-slate-200 bg-white text-navy-primary hover:border-gold flex items-center justify-center cursor-pointer"
-                          >
-                            <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => void handleDeleteVacancy(job.id)}
-                            aria-label={`Remove ${job.title}`}
-                            className="w-8 h-8 rounded-lg border border-red-200 bg-white text-red-600 hover:bg-red-50 flex items-center justify-center cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          </button>
-                        </div>
-                      )}
                     </div>
 
                     {job.description && (
