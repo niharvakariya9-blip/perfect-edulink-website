@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { HeroFinancialIllustration } from "@/components/FinancialIllustrations";
+import { scrollToPageSection } from "@/lib/scrollToSection";
 
 const TRUST_HIGHLIGHTS = [
   "Personalized Loan Guidance",
@@ -58,6 +59,7 @@ export function HeroSection() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
               <Link
                 href="#services"
+                onClick={(e) => scrollToPageSection(e, "services")}
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-navy-primary/90 hover:bg-navy-dark backdrop-blur-md border border-gold/45 px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-[0_12px_28px_rgba(16,35,63,0.18)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <span>Explore Loan Options</span>
@@ -66,6 +68,7 @@ export function HeroSection() {
 
               <Link
                 href="#emi-calculator"
+                onClick={(e) => scrollToPageSection(e, "emi-calculator")}
                 className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/80 bg-white/65 backdrop-blur-md px-6 py-3.5 text-sm sm:text-base font-semibold text-navy-primary shadow-[0_8px_24px_rgba(16,35,63,0.07)] hover:bg-white/90 hover:border-gold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
               >
                 <Calculator className="w-4 h-4 text-[#9E7424]" aria-hidden="true" />

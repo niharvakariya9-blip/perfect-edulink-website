@@ -3,6 +3,7 @@ import {
   GraduationCap,
   Building2,
   Sprout,
+  Landmark,
 } from "lucide-react";
 import type { LoanIconKey } from "@/types";
 
@@ -21,5 +22,7 @@ export function ServiceIcon({ icon, className = "w-6 h-6" }: ServiceIconProps) {
       return <Building2 className={className} aria-hidden="true" />;
     case "sprout":
       return <Sprout className={className} aria-hidden="true" />;
+    case "landmark":
+      return <Landmark className={className} aria-hidden="true" />;
   }
 }

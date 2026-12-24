@@ -18,13 +18,13 @@ export function LoanServicesSection() {
         <SectionHeading
           eyebrow="Loan Solutions"
           title="Consultancy Across Focused Loan Categories"
-          subtitle="Explore structured guidance and documentation assistance across Education, Home, Mortgage, and Agriculture Loan solutions."
+          subtitle="Explore structured guidance and documentation assistance across Education, Home, Mortgage, Agriculture, and Government Loan solutions."
           theme="light"
         />
 
         <div
           id="services-heading"
-          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {LOAN_SERVICES.map((service, index) => (
             <motion.article

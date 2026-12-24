@@ -9,6 +9,7 @@ import { BrandLogo } from "./BrandLogo";
 import { BankTickerBar } from "./BankTickerBar";
 import { ServiceIcon } from "./ServiceIcon";
 import { LOAN_SERVICES } from "@/data/services";
+import { scrollToPageSection } from "@/lib/scrollToSection";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -121,7 +122,10 @@ export function Navbar() {
                       href={item.href}
                       aria-expanded={servicesOpen}
                       aria-haspopup="menu"
-                      onClick={() => setServicesOpen(false)}
+                      onClick={(e) => {
+                        setServicesOpen(false);
+                        scrollToPageSection(e, "services");
+                      }}
                       className={`relative inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 py-2 group ${
                         isActive || servicesOpen
                           ? "text-navy-primary font-semibold"
@@ -227,10 +231,16 @@ export function Navbar() {
                 );
               }
 
+              const hashId = item.href.startsWith("/#")
+                ? item.href.slice(2)
+                : null;
               return (
                 <Link
                   key={item.label}
                   href={item.href}
+                  onClick={(e) => {
+                    if (hashId) scrollToPageSection(e, hashId);
+                  }}
                   className={`relative text-sm font-medium transition-colors duration-200 py-1 group ${
                     isActive
                       ? "text-navy-primary font-semibold"
@@ -252,6 +262,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               href="/#apply-now"
+              onClick={(e) => scrollToPageSection(e, "apply-now")}
               className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-navy-primary/90 hover:bg-navy-dark backdrop-blur-md border border-gold/40 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_22px_rgba(16,35,63,0.16)] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span>Apply Now</span>

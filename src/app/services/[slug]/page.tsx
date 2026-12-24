@@ -14,6 +14,7 @@ import { LOAN_SERVICES, getServiceBySlug } from "@/data/services";
 import { COMPANY_INFO } from "@/data/company";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { EducationLoanSections } from "@/components/EducationLoanSections";
+import { GovernmentLoanSections } from "@/components/GovernmentLoanSections";
 import { EmiCalculatorSection } from "@/components/sections/EmiCalculatorSection";
 import { EnquiryFormSection } from "@/components/sections/EnquiryFormSection";
 
@@ -51,6 +52,10 @@ export default async function ServiceDetailPage({
 
   const mappedFormType = service.title;
   const isEducationLoan = service.slug === "education-loan";
+  const isGovernmentLoan = service.slug === "government-loan";
+  const heroHeading = isGovernmentLoan
+    ? "Gujarat Government 4% Loan"
+    : service.title;
 
   return (
     <div className="pt-26 sm:pt-28 bg-transparent">
@@ -75,12 +80,14 @@ export default async function ServiceDetailPage({
                   />
                 </div>
                 <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9E7424]">
-                  Loan Consultancy Service
+                  {isGovernmentLoan
+                    ? "Home / Gujarat Government 4% Loan"
+                    : "Loan Consultancy Service"}
                 </span>
               </div>
 
               <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy-primary">
-                {service.title}
+                {heroHeading}
               </h1>
               <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
                 {service.overview}
@@ -101,6 +108,7 @@ export default async function ServiceDetailPage({
       </section>
 
       {isEducationLoan && <EducationLoanSections />}
+      {isGovernmentLoan && <GovernmentLoanSections />}
 
       {/* Detail Grid */}
       <section className="py-12 sm:py-16 bg-transparent border-t border-navy-primary/10">

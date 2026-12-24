@@ -149,6 +149,43 @@ export const LOAN_SERVICES: LoanService[] = [
     defaultCalculatorTenureYears: 5,
     defaultCalculatorRate: 9.0,
   },
+  {
+    slug: "government-loan",
+    title: "Government Loan",
+    shortTitle: "Government Loan",
+    icon: "landmark",
+    tagline: "Gujarat Government 4% Education Loan Scheme",
+    shortDescription:
+      "Guidance for eligible Gujarat students applying under the subsidized 4% Gujarat Government Education Loan scheme for India and abroad.",
+    overview:
+      "The Gujarat Government 4% Education Loan is a financial assistance scheme provided by the Gujarat Government to help students from economically weaker sections pursue higher education in India and abroad. Sanctioned amount and eligibility remain subject to official government norms and verification.",
+    whoItHelps: [
+      "Gujarat territory residents holding a valid Gujarat Government ration card",
+      "Students with minimum 60% and above in HSC or diploma seeking undergraduate or higher studies",
+      "Families with annual family income up to ₹6 lakh planning education in India or abroad",
+    ],
+    consultancySupport: [
+      "Guidance on Gujarat Government 4% loan eligibility, income cap, and gap criteria",
+      "Checklist support for ration card, academic records, and property collateral documents (₹22.50 lakh+ valuation)",
+      "Understanding simple interest calculation and Study Period + 1 year moratorium norms",
+      "Assistance tracking documentation readiness ahead of VISA and scheme verification stages",
+    ],
+    indicativeDocuments: [
+      "Gujarat Government ration card and Gujarat domicile / resident proof",
+      "HSC / Diploma mark sheets (minimum 60%+) and admission / VISA documents",
+      "Official family income certificate (up to ₹6 lakh annual income)",
+      "Compulsory property collateral papers (registered sale deed or 7-12 extract, valuation ₹22.50 lakh+)",
+    ],
+    typicalUseCases: [
+      "Higher education in India, Russia, Europe & other countries",
+      "Undergraduate and eligible higher study courses",
+      "Education financing up to ₹15 lakh under 4% simple interest",
+      "Moratorium coverage during study period plus 1 year",
+    ],
+    defaultCalculatorAmount: 1500000,
+    defaultCalculatorTenureYears: 7,
+    defaultCalculatorRate: 4.0,
+  },
 ];
 
 export function getServiceBySlug(slug: string): LoanService | undefined {

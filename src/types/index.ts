@@ -2,7 +2,8 @@ export type LoanIconKey =
   | "home"
   | "graduation"
   | "building"
-  | "sprout";
+  | "sprout"
+  | "landmark";
 
 export interface LoanService {
   slug: string;
