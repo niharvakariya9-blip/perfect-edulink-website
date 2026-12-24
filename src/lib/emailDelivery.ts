@@ -97,8 +97,10 @@ export async function sendEnquiryDirectToEmail(
     // Fall through to client-side static email providers
   }
 
-  // 2. If NEXT_PUBLIC_WEB3FORMS_KEY is configured, send cleanly on any static or dynamic host
-  const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+  // 2. Send cleanly via Web3Forms on any static or dynamic host
+  const web3Key =
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ||
+    "8cc7892e-0c3d-4b3e-a7b9-6ddf647d19da";
   if (web3Key) {
     try {
       const web3Res = await fetchWithTimeout(

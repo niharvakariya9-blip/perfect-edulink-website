@@ -123,7 +123,7 @@ export function CareerClientSection() {
   const [errors, setErrors] = useState<ApplicationErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState<{
-    status: "stored" | "fallback";
+    status: "stored" | "emailed" | "fallback";
     applicationId?: string;
     applicantName: string;
     position: string;
@@ -292,13 +292,61 @@ export function CareerClientSection() {
         }
       }
 
+      // Static host fallback: submit application fields directly via Web3Forms
+      const web3Key =
+        process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ||
+        "8cc7892e-0c3d-4b3e-a7b9-6ddf647d19da";
+      const w3Res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3Key,
+          subject: `Career Application (${formData.jobPosition.trim()}) — ${formData.fullName.trim()}`,
+          from_name: formData.fullName.trim(),
+          replyto: formData.email.trim(),
+          "Full Name": formData.fullName.trim(),
+          "Email Address": formData.email.trim(),
+          "Mobile Number": formData.mobileNumber.trim(),
+          "Job Position": formData.jobPosition.trim(),
+          Qualification: formData.qualification.trim(),
+          "Work Experience": formData.workExperience.trim(),
+          "Resume PDF": resumeFile
+            ? `${resumeFile.name} (${(resumeFile.size / 1024).toFixed(0)} KB)`
+            : "Attached",
+          ...(formData.coverMessage.trim()
+            ? { "Cover Message": formData.coverMessage.trim() }
+            : {}),
+        }),
+      });
+      const w3Data = (await w3Res.json().catch(() => null)) as {
+        success?: boolean;
+      } | null;
+
+      if (w3Res.ok && w3Data?.success) {
+        setSubmitResult({
+          status: "emailed",
+          applicantName: formData.fullName.trim(),
+          position: formData.jobPosition.trim(),
+          resumeName: resumeFile?.name || "resume.pdf",
+        });
+        setFormData({
+          ...INITIAL_APPLICATION,
+          jobPosition: jobs[0]?.title || "General Application",
+        });
+        setResumeFile(null);
+        return;
+      }
+
       setSubmitResult({
         status: "fallback",
         applicantName: formData.fullName.trim(),
         position: formData.jobPosition.trim(),
         resumeName: resumeFile?.name || "resume.pdf",
         errorDetail:
-          "Static hosting mode does not run a live backend database. Please send your PDF resume directly to our HR email below.",
+          "Could not complete automated submission right now. Please send your PDF resume directly to our HR email below.",
       });
     } catch {
       setSubmitResult({
@@ -843,13 +891,16 @@ export function CareerClientSection() {
                   </div>
                   <div>
                     <h3 className="font-heading text-xl font-bold text-navy-primary">
-                      {submitResult.status === "stored"
+                      {submitResult.status === "stored" ||
+                      submitResult.status === "emailed"
                         ? "Application Submitted Successfully"
                         : "Application Ready for Email Submission"}
                     </h3>
                     <p className="text-sm text-ink-muted mt-1">
                       {submitResult.status === "stored"
                         ? `Thank you, ${submitResult.applicantName}. Your application (${submitResult.applicationId}) for ${submitResult.position} and PDF resume (${submitResult.resumeName}) have been stored securely.`
+                        : submitResult.status === "emailed"
+                        ? `Thank you, ${submitResult.applicantName}. Your application for ${submitResult.position} (${submitResult.resumeName}) has been sent successfully via Web3Forms.`
                         : submitResult.errorDetail}
                     </p>
                   </div>

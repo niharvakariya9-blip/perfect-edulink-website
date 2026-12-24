@@ -177,6 +177,48 @@ export async function POST(request: Request) {
     }
   }
 
+  // Forward application summary via Web3Forms if SMTP wasn't used
+  if (!emailed) {
+    const web3Key =
+      process.env.WEB3FORMS_ACCESS_KEY?.trim() ||
+      process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ||
+      "8cc7892e-0c3d-4b3e-a7b9-6ddf647d19da";
+    if (web3Key) {
+      try {
+        const w3Res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `Career Application (${jobPosition}) — ${fullName}`,
+            from_name: fullName,
+            replyto: email,
+            "Application ID": applicationId,
+            "Full Name": fullName,
+            "Email Address": email,
+            "Mobile Number": `+91 ${normalizedMobile}`,
+            "Job Position": jobPosition,
+            Qualification: qualification,
+            "Work Experience": workExperience,
+            "Resume File": `${resumeEntry.name} (${(resumeEntry.size / 1024).toFixed(0)} KB — stored on server)`,
+            ...(coverMessage ? { "Cover Message": coverMessage } : {}),
+          }),
+        });
+        const w3Data = (await w3Res.json().catch(() => null)) as {
+          success?: boolean;
+        } | null;
+        if (w3Res.ok && w3Data?.success) {
+          emailed = true;
+        }
+      } catch {
+        // Keep storedInDatabase state intact
+      }
+    }
+  }
+
   if (!storedInDatabase && !emailed) {
     return NextResponse.json(
       {
