@@ -6,7 +6,6 @@ import {
   AlertCircle,
   Phone,
   MessageCircle,
-  MessageSquare,
   Mail,
   MapPin,
   Clock,
@@ -21,13 +20,6 @@ import {
   sendEnquiryDirectToEmail,
   type EmailDeliveryResult,
 } from "@/lib/emailDelivery";
-import {
-  TARGET_SMS_DIGITS,
-  TARGET_SMS_DISPLAY,
-  buildSmsHref,
-  sendEnquiryDirectToSms,
-  type SmsDeliveryResult,
-} from "@/lib/smsDelivery";
 
 interface ContactFormState {
   name: string;
@@ -51,7 +43,6 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
   const [submitting, setSubmitting] = useState(false);
   const [deliveryResult, setDeliveryResult] =
     useState<EmailDeliveryResult | null>(null);
-  const [smsResult, setSmsResult] = useState<SmsDeliveryResult | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const buildContactSummaryText = (state: ContactFormState) =>
@@ -90,29 +81,22 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
     setSubmitting(true);
     try {
       const summaryText = buildContactSummaryText(form);
-      const [emailOutcome, smsOutcome] = await Promise.all([
-        sendEnquiryDirectToEmail({
-          source: "contact",
-          subject: `Contact Message: ${form.subject.trim()} — ${form.name.trim()}`,
-          senderName: form.name.trim(),
-          senderEmail: form.email.trim(),
-          replyTo: form.email.trim(),
-          summaryText,
-          fields: {
-            Name: form.name.trim(),
-            Email: form.email.trim(),
-            Phone: form.phone.trim() || "Not provided",
-            Subject: form.subject.trim(),
-            Message: form.message.trim(),
-          },
-        }),
-        sendEnquiryDirectToSms({
-          source: "contact",
-          summaryText,
-        }),
-      ]);
+      const emailOutcome = await sendEnquiryDirectToEmail({
+        source: "contact",
+        subject: `Contact Message: ${form.subject.trim()} — ${form.name.trim()}`,
+        senderName: form.name.trim(),
+        senderEmail: form.email.trim(),
+        replyTo: form.email.trim(),
+        summaryText,
+        fields: {
+          Name: form.name.trim(),
+          Email: form.email.trim(),
+          Phone: form.phone.trim() || "Not provided",
+          Subject: form.subject.trim(),
+          Message: form.message.trim(),
+        },
+      });
       setDeliveryResult(emailOutcome);
-      setSmsResult(smsOutcome);
       setSubmitted(true);
     } finally {
       setSubmitting(false);
@@ -374,8 +358,7 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                 className="rounded-2xl bg-white/80 border border-slate-200/80 p-6 space-y-4"
               >
                 <div className="flex items-center gap-3">
-                  {deliveryResult?.status === "sent" ||
-                  smsResult?.status === "sent" ? (
+                  {deliveryResult?.status === "sent" ? (
                     <CheckCircle2
                       className="w-6 h-6 text-emerald-600 shrink-0"
                       aria-hidden="true"
@@ -387,74 +370,37 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                     />
                   )}
                   <h4 className="font-heading text-lg font-bold text-navy-primary">
-                    {deliveryResult?.status === "sent" &&
-                    smsResult?.status === "sent"
-                      ? "Message Sent via Email & SMS"
-                      : deliveryResult?.status === "sent"
-                      ? "Message Sent to Email"
-                      : smsResult?.status === "sent"
-                      ? `Message Sent via SMS (${TARGET_SMS_DISPLAY})`
+                    {deliveryResult?.status === "sent"
+                      ? "Message Sent Successfully"
                       : deliveryResult?.status === "activation_pending"
                       ? "One-Time Email Activation Required"
-                      : "Direct Email / SMS Delivery Pending Setup"}
+                      : "Email Delivery Pending"}
                   </h4>
                 </div>
-                <div className="text-xs sm:text-sm text-ink-muted leading-relaxed space-y-1">
-                  <p>
-                    <strong className="text-navy-primary">
-                      Email ({TARGET_ENQUIRY_EMAIL}):
-                    </strong>{" "}
-                    {deliveryResult?.status === "sent"
-                      ? "Sent automatically."
-                      : deliveryResult?.status === "activation_pending"
-                      ? "Open inbox once to click FormSubmit's activation link."
-                      : deliveryResult?.errorMessage ||
-                        "SMTP / Resend / Web3Forms key required for automatic inbox delivery."}
-                  </p>
-                  <p>
-                    <strong className="text-navy-primary">
-                      SMS ({TARGET_SMS_DISPLAY}):
-                    </strong>{" "}
-                    {smsResult?.status === "sent"
-                      ? "Text message delivered automatically."
-                      : smsResult?.errorMessage ||
-                        "SMS Gateway API key (Fast2SMS / MSG91 / Twilio) required for automatic SMS."}
-                  </p>
-                </div>
-                {(deliveryResult?.status !== "sent" ||
-                  smsResult?.status !== "sent") && (
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                  {deliveryResult?.status === "sent"
+                    ? "Your message has been submitted successfully to our official email."
+                    : deliveryResult?.status === "activation_pending"
+                    ? "Open inbox once to click the activation link."
+                    : deliveryResult?.errorMessage ||
+                      "Unable to reach the automated email service right now."}
+                </p>
+                {deliveryResult?.status !== "sent" && (
                   <div className="flex flex-wrap gap-2.5">
-                    {deliveryResult?.status !== "sent" && (
-                      <a
-                        href={buildMailtoUrl(
-                          TARGET_ENQUIRY_EMAIL,
-                          `Contact Message: ${form.subject} — ${form.name}`,
-                          buildContactSummaryText(form)
-                        )}
-                        className="inline-flex items-center gap-2 rounded-xl bg-navy-primary px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-navy-dark transition-colors"
-                      >
-                        <Mail
-                          className="w-4 h-4 text-gold-light"
-                          aria-hidden="true"
-                        />
-                        <span>Send via Email App ({TARGET_ENQUIRY_EMAIL})</span>
-                      </a>
-                    )}
-                    {smsResult?.status !== "sent" && (
-                      <a
-                        href={buildSmsHref(
-                          TARGET_SMS_DIGITS,
-                          buildContactSummaryText(form)
-                        )}
-                        className="inline-flex items-center gap-2 rounded-xl border border-navy-primary/25 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-navy-primary hover:bg-slate-50 transition-colors"
-                      >
-                        <MessageSquare
-                          className="w-4 h-4 text-[#9E7424]"
-                          aria-hidden="true"
-                        />
-                        <span>Send SMS Fallback ({TARGET_SMS_DISPLAY})</span>
-                      </a>
-                    )}
+                    <a
+                      href={buildMailtoUrl(
+                        TARGET_ENQUIRY_EMAIL,
+                        `Contact Message: ${form.subject} — ${form.name}`,
+                        buildContactSummaryText(form)
+                      )}
+                      className="inline-flex items-center gap-2 rounded-xl bg-navy-primary px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-navy-dark transition-colors"
+                    >
+                      <Mail
+                        className="w-4 h-4 text-gold-light"
+                        aria-hidden="true"
+                      />
+                      <span>Send via Email App ({TARGET_ENQUIRY_EMAIL})</span>
+                    </a>
                   </div>
                 )}
                 <button
@@ -462,7 +408,6 @@ export function ContactSection({ standalone = false }: { standalone?: boolean })
                   onClick={() => {
                     setForm(INITIAL_CONTACT);
                     setDeliveryResult(null);
-                    setSmsResult(null);
                     setSubmitted(false);
                   }}
                   className="rounded-xl bg-navy-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-dark transition-colors cursor-pointer"

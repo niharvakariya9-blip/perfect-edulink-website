@@ -135,6 +135,14 @@ export async function sendEnquiryDirectToEmail(
           provider: "web3forms",
         };
       }
+
+      if (web3Data?.message) {
+        return {
+          status: "failed",
+          recipient: TARGET_ENQUIRY_EMAIL,
+          errorMessage: web3Data.message,
+        };
+      }
     } catch {
       // Fall through to FormSubmit attempt below
     }
