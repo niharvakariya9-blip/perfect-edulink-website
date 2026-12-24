@@ -42,7 +42,7 @@ export const COMPANY_INFO = {
       whatsappDigits: "919723074141",
       hours: "Mon–Sat: 9:30 AM – 8:00 PM",
       mapsUrl:
-        "https://www.google.com/maps/search/?api=1&query=Millennium+Business+Hub-1+817+Varachha+Main+Rd+Sarthana+Jakat+Naka+Surat+Gujarat+395013",
+        "https://www.google.com/maps/dir/?api=1&destination=21.2291261,72.8993563",
     },
     {
       id: "ahmedabad",
@@ -74,9 +74,8 @@ export const COMPANY_INFO = {
       "Click below to open Surat Head Office or Ahmedabad Branch directions on Google Maps.",
   },
   aboutPlaceholders: {
-    cinOrRegistrationNote:
-      "[Company CIN / Registration Details — Insert Verified Corporate Information]",
-    foundedYearNote: "[Year of Incorporation Placeholder]",
+    cinOrRegistrationNote: "U85500GJ2024PTC151130",
+    foundedYearNote: "2024",
     serviceCoverageNote: "Surat (Head Office) & Ahmedabad Branch, Gujarat",
   },
 } as const;

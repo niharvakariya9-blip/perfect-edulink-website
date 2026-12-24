@@ -24,7 +24,10 @@ export const BANK_TICKER_ITEMS: BankTickerItem[] = [
   { name: "Yes Bank", category: "Private Bank" },
   { name: "Bajaj Finserv", category: "NBFC / Specialist" },
   { name: "Tata Capital", category: "NBFC / Specialist" },
-  { name: "HDFC Credila", category: "NBFC / Specialist" },
+  { name: "Credila", category: "NBFC / Specialist" },
+  { name: "InCred Finance", category: "NBFC / Specialist" },
+  { name: "Poonawalla Fincorp", category: "NBFC / Specialist" },
+  { name: "IDBI Bank", category: "Public Bank" },
   { name: "Avanse Financial", category: "NBFC / Specialist" },
   { name: "Auxilo Finserve", category: "NBFC / Specialist" },
 ];

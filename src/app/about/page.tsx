@@ -136,7 +136,7 @@ export default function AboutPage() {
             {/* Editable Corporate Placeholders Box */}
             <div className="rounded-2xl border border-gold/45 bg-white/75 backdrop-blur-md p-5 space-y-2.5 text-xs sm:text-sm">
               <p className="font-heading font-bold text-[#9E7424] uppercase tracking-wider text-xs">
-                Corporate Details (Editable Placeholders)
+                Corporate Details
               </p>
               <p className="text-ink-muted">
                 <strong className="text-navy-primary">Incorporation:</strong>{" "}
