@@ -115,3 +115,15 @@ input[type="range"].emi-slider::-moz-range-thumb {
 .bank-marquee-wrapper:hover .bank-marquee-track {
   animation-play-state: paused;
 }
+
+/* Subtle, balanced frosted-glass sheen across cards, sections, navbar & footer */
+:is(div, section, article, aside, header, footer, a, button):not(input):not(select):not(textarea):is([class*="bg-white/6"], [class*="bg-white/7"]) {
+  background-color: rgba(255, 255, 255, 0.56);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 12px 34px rgba(16, 35, 63, 0.07);
+}
+
+:is(div, section, article, aside, header, footer, a, button):not(input):not(select):not(textarea):is([class*="bg-white/6"], [class*="bg-white/7"]):hover {
+  background-color: rgba(255, 255, 255, 0.72);
+}
