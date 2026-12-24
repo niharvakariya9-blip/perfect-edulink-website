@@ -314,12 +314,12 @@ export function Navbar() {
           >
             <nav
               aria-label="Mobile Navigation"
-              className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-1 max-h-[75vh] overflow-y-auto"
+              className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain touch-pan-y"
             >
               {NAV_LINKS.map((item) => {
                 if (item.hasDropdown) {
                   return (
-                    <div key={item.label} className="rounded-xl overflow-hidden">
+                    <div key={item.label} className="rounded-xl">
                       <button
                         type="button"
                         onClick={() =>
@@ -338,13 +338,13 @@ export function Navbar() {
                       </button>
 
                       {mobileServicesOpen && (
-                        <div className="pl-3 pr-1 pb-2 space-y-1">
+                        <div className="pl-3 pr-1 pb-2 space-y-1.5">
                           {LOAN_SERVICES.map((service) => (
                             <Link
                               key={service.slug}
                               href={`/services/${service.slug}`}
                               onClick={() => setMobileOpen(false)}
-                              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-navy-primary bg-white/75 hover:bg-white border border-slate-200/80 transition-colors"
+                              className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-navy-primary bg-white/75 hover:bg-white border border-slate-200/80 transition-colors"
                             >
                               <ServiceIcon
                                 icon={service.icon}
@@ -356,7 +356,7 @@ export function Navbar() {
                           <Link
                             href="/services"
                             onClick={() => setMobileOpen(false)}
-                            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-navy-primary bg-gold/20 border border-gold/45 hover:bg-gold/30 transition-colors"
+                            className="flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold text-navy-primary bg-gold/20 border border-gold/45 hover:bg-gold/30 transition-colors"
                           >
                             <span>All Loan Services</span>
                             <ArrowRight className="w-3.5 h-3.5 text-[#9E7424]" aria-hidden="true" />
@@ -367,12 +367,18 @@ export function Navbar() {
                   );
                 }
 
+                const mobileHashId = item.href.startsWith("/#")
+                  ? item.href.slice(2)
+                  : null;
                 return (
                   <Link
                     key={item.label}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="px-3 py-3 rounded-xl text-base font-medium text-navy-primary hover:bg-navy-primary/5 transition-colors"
+                    onClick={(e) => {
+                      setMobileOpen(false);
+                      if (mobileHashId) scrollToPageSection(e, mobileHashId);
+                    }}
+                    className="block px-3 py-3 rounded-xl text-base font-medium text-navy-primary hover:bg-navy-primary/5 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -382,7 +388,10 @@ export function Navbar() {
               <div className="pt-3 mt-2 border-t border-slate-200/80">
                 <Link
                   href="/#apply-now"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => {
+                    setMobileOpen(false);
+                    scrollToPageSection(e, "apply-now");
+                  }}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-navy-primary hover:bg-navy-dark px-5 py-3 text-sm font-semibold text-white transition-colors"
                 >
                   <span>Apply Now</span>
