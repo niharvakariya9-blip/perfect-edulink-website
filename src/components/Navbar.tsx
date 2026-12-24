@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { label: "Achievements", href: "/achievements" },
   { label: "EMI Calculator", href: "/#emi-calculator" },
   { label: "Career", href: "/career" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -95,6 +96,8 @@ export function Navbar() {
                   ? pathname === "/achievements"
                   : item.href === "/career"
                   ? pathname === "/career"
+                  : item.href === "/gallery"
+                  ? pathname === "/gallery"
                   : item.href === "/contact"
                   ? pathname === "/contact"
                   : item.hasDropdown

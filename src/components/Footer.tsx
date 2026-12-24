@@ -18,6 +18,7 @@ const QUICK_LINKS = [
   { label: "All Loan Services", href: "/services" },
   { label: "Achievements", href: "/achievements" },
   { label: "Career", href: "/career" },
+  { label: "Gallery", href: "/gallery" },
   { label: "EMI Calculator", href: "/#emi-calculator" },
   { label: "Apply Now", href: "/#apply-now" },
   { label: "FAQ", href: "/about#faq" },
